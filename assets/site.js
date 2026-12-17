@@ -1,6 +1,5 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const WA='393913834154';
 
 /* menu */
 const bg=$('.burger');
@@ -36,50 +35,57 @@ if(bg){bg.addEventListener('click',()=>toggle(!document.body.classList.contains(
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))toggle(false)});
 menu&&menu.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))toggle(false)});
 
-/* ---------- studio: recolour the real car, laid with a squeegee ---------- */
+/* ---------- studio: recolour real cars, laid with a squeegee ---------- */
 const stu=$('#studio');
 if(stu){
-  const COL=[['Originale',null],['Oltremare','#2230f0'],['Rosso corsa','#c8102e'],['Verde inglese','#1f4d3a'],['Bianco perla','#efeee9'],['Grigio Nardo','#8e9196'],['Arancio','#ff6a1f'],['Viola','#5b2a86']];
+  const CARS=JSON.parse($('#stu-cars').textContent);
+  const COL=[['Originale',null],['Oltremare','#2230f0'],['Rosso corsa','#c8102e'],['Verde inglese','#1f4d3a'],['Bianco perla','#efeee9'],['Grigio Nardo','#8e9196'],['Arancio','#ff6a1f'],['Viola','#5b2a86'],['Nero','#141518']];
   const FIN=[['gloss','Lucido'],['satin','Satinato'],['matte','Opaco']];
-  const st={c:2,f:'satin'};let L=null,M=null,base=null,W=0,H=0;
-  const cv=$('#stu-new',stu),cx=cv.getContext('2d'),grip=$('.grip',stu),lab=$('#stu-l'),cta=$('#stu-wa');
+  const st={car:0,c:2,f:'satin'};let L=null,M=null,base=null,W=0,H=0,busy=0;
+  const area=$('.ph-img',stu),cv=$('#stu-new',stu),old=$('#stu-old',stu),cx=cv.getContext('2d'),grip=$('.grip',stu),lab=$('#stu-l'),pic=$('img',area);
+  $('#stu-car').innerHTML=CARS.map((c,i)=>`<button type="button" data-car="${i}" aria-pressed="${i===st.car}">${c.n}</button>`).join('');
   $('#stu-c').innerHTML=COL.map(([n,c],i)=>`<button class="dot${c?'':' orig'}" type="button" data-i="${i}" style="${c?'background:'+c:''}" aria-label="${n}" title="${n}" aria-pressed="${i===st.c}"></button>`).join('');
   $('#stu-f').innerHTML=FIN.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===st.f}">${n}</button>`).join('');
   const load=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
-  function paint(){if(!L)return;const c=COL[st.c][1],img=cx.createImageData(W,H),o=img.data;
-    if(!c){o.set(base);cx.putImageData(img,0,0);return}
-    const C=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),lu=.2126*C[0]+.7152*C[1]+.0722*C[2];
-    const [ex,sp,th]={gloss:[1.3,2.2,.5],satin:[1,.8,.6],matte:[.85,.15,.72]}[st.f],b0=.14+.4*lu*lu,g=1.15-.42*lu;
-    for(let i=0,j=0;i<L.length;i++,j+=4){const m=M[i];if(m===0){o[j]=base[j];o[j+1]=base[j+1];o[j+2]=base[j+2];o[j+3]=255;continue}
-      let t=(L[i]-.04)/.62;t=t<0?0:t>1?1:t;const s=t**ex,h=t>th?((t-th)**2)*sp*4:0,a=m/255;
-      for(let k=0;k<3;k++){let v=(C[k]*(b0+g*s)+h)*255;v=v>255?255:v;o[j+k]=base[j+k]*(1-a)+v*a}o[j+3]=255}
-    cx.putImageData(img,0,0)}
-  let pos=0,raf=0;const setPos=p=>{pos=Math.max(0,Math.min(1,p));stu.style.setProperty('--x',(pos*100).toFixed(2)+'%')};
+  const lum=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
+  function setLum(C,l){let d=l-lum(C),c=C.map(v=>v+d),Lc=lum(c),n=Math.min(...c),x=Math.max(...c);
+    if(n<0)c=c.map(v=>Lc+(v-Lc)*Lc/(Lc-n||1e-6));if(x>1)c=c.map(v=>Lc+(v-Lc)*(1-Lc)/(x-Lc||1e-6));return c.map(v=>Math.max(0,Math.min(1,v)))}
+  function paint(){if(!L)return;const hex=COL[st.c][1],img=cx.createImageData(W,H),o=img.data;
+    if(!hex){o.set(base);cx.putImageData(img,0,0);return}
+    const C=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),Cl=lum(C),med=CARS[st.car].med;
+    const k={gloss:1.35,satin:1,matte:.72}[st.f]*(1-.55*Cl*Cl);
+    const N=1024,lut=new Uint8ClampedArray(N*3);for(let q=0;q<N;q++){const v=setLum(C,q/(N-1));lut[q*3]=v[0]*255;lut[q*3+1]=v[1]*255;lut[q*3+2]=v[2]*255}
+    for(let i=0,j=0;i<L.length;i++,j+=4){const m=M[i];o[j+3]=255;if(m===0){o[j]=base[j];o[j+1]=base[j+1];o[j+2]=base[j+2];continue}
+      const l=L[i];let r=l/med;r=r>6?6:r;let ln=Cl*r**k;
+      if(st.f==='gloss'){const e=l-med*1.8;if(e>0)ln+=e*.6}else if(st.f==='matte')ln=ln*.9+Cl*.1;
+      if(ln>1)ln=1;const q=(ln*(N-1))|0,a=m/255;
+      o[j]=base[j]+(lut[q*3]-base[j])*a;o[j+1]=base[j+1]+(lut[q*3+1]-base[j+1])*a;o[j+2]=base[j+2]+(lut[q*3+2]-base[j+2])*a}
+    cx.putImageData(img,0,0);stu.style.setProperty('--film',hex)}
+  let pos=0,raf=0;const setPos=p=>{pos=Math.max(0,Math.min(1,p));stu.style.setProperty('--x',(pos*100).toFixed(2)+'%');stu.classList.toggle('laying',pos>0&&pos<1)};
   const sweep=()=>{cancelAnimationFrame(raf);if(RM.matches){setPos(1);return}const t0=performance.now();
-    const f=t=>{let p=Math.min(1,(t-t0)/1300);p=1-(1-p)**3;setPos(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-  const say=()=>{const n=COL[st.c][0],fn=FIN.find(f=>f[0]===st.f)[1];lab.textContent=COL[st.c][1]?`${n} · ${fn.toLowerCase()}`:'Originale · come uscita dallo studio';
-    cta.href=`https://wa.me/${WA}?text=${encodeURIComponent(`Ciao Wrapping Creative! Ho provato sul vostro sito il colore ${n}${COL[st.c][1]?', finitura '+fn.toLowerCase():''}. Posso avere un preventivo per la mia auto?`)}`};
-  const apply=()=>{$('#stu-old',stu).getContext('2d').drawImage(cv,0,0);paint();setPos(0);sweep();say()};
-  stu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.i){st.c=+b.dataset.i;$$('#stu-c button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
-    else if(b.dataset.f){st.f=b.dataset.f;$$('#stu-f button').forEach(x=>x.setAttribute('aria-pressed',x===b))}else return;
-    $('#stu-f').classList.toggle('off',!COL[st.c][1]);apply()});
-  /* drag the squeegee */
-  const area=$('.ph-img',stu);let drag=false;
-  const at=e=>{const r=area.getBoundingClientRect();setPos((e.clientX-r.left)/r.width)};
-  grip.addEventListener('pointerdown',e=>{drag=true;cancelAnimationFrame(raf);grip.setPointerCapture(e.pointerId);stu.classList.add('drag')});
-  grip.addEventListener('pointermove',e=>{if(drag)at(e)});
-  grip.addEventListener('pointerup',()=>{drag=false;stu.classList.remove('drag')});
-  grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cancelAnimationFrame(raf);setPos(pos+(e.key==='ArrowLeft'?-.05:.05))}});
-  Promise.all([load(stu.dataset.img),load(stu.dataset.mask)]).then(([im,mk])=>{W=im.naturalWidth;H=im.naturalHeight;
-    for(const c of [cv,$('#stu-old',stu)]){c.width=W;c.height=H}
+    const f=t=>{let p=Math.min(1,(t-t0)/1500);p=p<.5?2*p*p:1-(-2*p+2)**2/2;setPos(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  const say=()=>{const n=COL[st.c][0],fn=FIN.find(f=>f[0]===st.f)[1];lab.textContent=COL[st.c][1]?`${n} · ${fn.toLowerCase()}`:'Originale, com’è uscita dallo studio'};
+  const apply=()=>{old.getContext('2d').drawImage(cv,0,0);paint();setPos(0);sweep();say()};
+  async function useCar(i){const my=++busy,c=CARS[i];stu.classList.remove('ready');
+    const [im,mk]=await Promise.all([load(c.img),load(c.mask)]);if(my!==busy)return;
+    W=im.naturalWidth;H=im.naturalHeight;for(const k of [cv,old]){k.width=W;k.height=H}
     const t=document.createElement('canvas');t.width=W;t.height=H;const tx=t.getContext('2d',{willReadFrequently:true});
     tx.drawImage(im,0,0);base=tx.getImageData(0,0,W,H).data;tx.clearRect(0,0,W,H);tx.drawImage(mk,0,0,W,H);const md=tx.getImageData(0,0,W,H).data;
     L=new Float32Array(W*H);M=new Uint8Array(W*H);
-    for(let i=0,j=0;i<L.length;i++,j+=4){L[i]=(.2126*base[j]+.7152*base[j+1]+.0722*base[j+2])/255;M[i]=md[j]}
-    $('#stu-old',stu).getContext('2d').drawImage(im,0,0);paint();say();stu.classList.add('ready');
-    const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(sweep,500);go.disconnect()}});go.observe(area)
-  }).catch(()=>{stu.classList.add('ready','nocv')});
+    for(let q=0,j=0;q<L.length;q++,j+=4){L[q]=(.2126*base[j]+.7152*base[j+1]+.0722*base[j+2])/255;M[q]=md[j]}
+    pic.src=c.img;pic.alt=c.alt;$('.cap',area).textContent=c.cap;area.style.setProperty('--pos',c.pos);
+    old.getContext('2d').drawImage(im,0,0);paint();say();stu.classList.add('ready');setPos(0);return true}
+  stu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b===grip)return;
+    if(b.dataset.car){st.car=+b.dataset.car;$$('#stu-car button').forEach(x=>x.setAttribute('aria-pressed',x===b));useCar(st.car).then(ok=>ok&&sweep());return}
+    if(b.dataset.i){st.c=+b.dataset.i;$$('#stu-c button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    else if(b.dataset.f){st.f=b.dataset.f;$$('#stu-f button').forEach(x=>x.setAttribute('aria-pressed',x===b))}else return;
+    $('#stu-f').classList.toggle('off',!COL[st.c][1]);apply()});
+  let drag=false;const at=e=>{const r=area.getBoundingClientRect();setPos((e.clientX-r.left)/r.width)};
+  grip.addEventListener('pointerdown',e=>{drag=true;cancelAnimationFrame(raf);grip.setPointerCapture(e.pointerId);stu.classList.add('drag')});
+  grip.addEventListener('pointermove',e=>{if(drag)at(e)});
+  grip.addEventListener('pointerup',()=>{drag=false;stu.classList.remove('drag');setPos(pos)});
+  grip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cancelAnimationFrame(raf);setPos(pos+(e.key==='ArrowLeft'?-.05:.05))}});
+  useCar(0).then(()=>{const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(sweep,450);go.disconnect()}});go.observe(area)}).catch(()=>stu.classList.add('ready','nocv'));
 }
 
 /* gallery (lavori) */
@@ -116,14 +122,14 @@ if(pp){let on=true;const film=$('.film',pp),paint=$('.paint',pp),msg=$('#ppf-msg
     film.classList.add('peel');setTimeout(()=>{film.innerHTML='';film.classList.remove('peel');film.classList.add('off');on=false;tg.setAttribute('aria-pressed',false);tg.textContent='Senza pellicola';say('Sotto, la vernice è intatta. La pellicola si sostituisce, la carrozzeria resta originale.')},900)});
 }
 
-/* quote form → WhatsApp / email */
+/* quote form → email */
 const qf=$('#qf');
-if(qf){const wa=$('#qf-wa'),ml=$('#qf-mail'),pv=$('#qf-prev');
+if(qf){const ml=$('#qf-mail'),pv=$('#qf-prev');
   const build=()=>{const g=i=>($('#'+i)?.value||'').trim();
-    const l=[`Ciao Wrapping Creative, sono ${g('nome')||'…'}.`,`Servizio: ${g('servizio')}`,g('mezzo')&&`Cosa: ${g('mezzo')}`,g('finitura')&&`Finitura: ${g('finitura')}`,g('quando')&&`Quando: ${g('quando')}`,g('msg')].filter(Boolean).join('\n');
-    pv.textContent=l;wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(l)}`;ml.href=`mailto:info@wrappingcreative.it?subject=${encodeURIComponent('Richiesta preventivo — '+g('servizio'))}&body=${encodeURIComponent(l)}`};
-  qf.addEventListener('input',build);qf.addEventListener('change',build);qf.addEventListener('submit',e=>{e.preventDefault();wa.click()});
-  const pre=new URLSearchParams(location.search).get('s')||location.hash.slice(1);
+    const l=[`Buongiorno Wrapping Creative, sono ${g('nome')||'…'}.`,`Servizio: ${g('servizio')}`,g('mezzo')&&`Cosa: ${g('mezzo')}`,g('finitura')&&`Finitura: ${g('finitura')}`,g('quando')&&`Quando: ${g('quando')}`,g('tel')&&`Recapito: ${g('tel')}`,g('msg')].filter(Boolean).join('\n');
+    pv.textContent=l;ml.href=`mailto:info@wrappingcreative.it?subject=${encodeURIComponent('Richiesta preventivo — '+g('servizio'))}&body=${encodeURIComponent(l)}`};
+  qf.addEventListener('input',build);qf.addEventListener('change',build);qf.addEventListener('submit',e=>{e.preventDefault();ml.click()});
+  const pre=location.hash.slice(1);
   if(pre){const o=[...$('#servizio').options].find(o=>o.dataset.k===pre);if(o)o.selected=true}
   build()}
 }

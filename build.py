@@ -2,10 +2,10 @@
 """Genera le pagine statiche del sito Wrapping Creative (header/footer condivisi)."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "4"
+V = "5"
 
-WA = "https://wa.me/393913834154"
-WAI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>'
+WA = "tel:+39010311881"
+WAI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
 
 NAV = [("auto-moto.html", "Auto & Moto", "Wrapping totale o parziale"),
        ("nautica.html", "Nautica", "Scafi, sovrastrutture, interni"),
@@ -27,53 +27,53 @@ def head(file, title, desc, search, css=""):
 <meta name="claude:search" content="{search}">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#f4f3ef">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Wrapping Creative">
 <meta property="og:title" content="{title}"><meta property="og:image" content="img/og.jpg"><meta property="og:description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@500&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="assets/site.css?v={V}">
 {('<style>' + css + '</style>') if css else ''}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Wrapping Creative, home"><i></i>wrapping<span>creative</span></a>
+<a class="brand" href="index.html" aria-label="Wrapping Creative, home"><img src="img/logo-w-s.png" alt="" width="46" height="29"><span class="wm">Wrapping<br>Creative</span></a>
 <nav aria-label="Principale">{nav}</nav>
 <a class="btn" href="contatti.html">Preventivo</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
-<div class="menu" id="menu"><nav class="ml" aria-label="Menu">{mnav}</nav><div class="mf"><a class="btn white" href="{WA}">{WAI}WhatsApp</a><a class="btn line" style="color:#fff;border-color:#ffffff80" href="tel:+39010311881">010 311881</a><span>Via Marcello Staglieno 6A r. · Genova</span></div></div><div class="curl" hidden></div><div class="shade" hidden></div>
+<div class="menu" id="menu"><nav class="ml" aria-label="Menu">{mnav}</nav><div class="mf"><a class="btn white" href="{WA}">{WAI}Chiama 010 311881</a><a class="btn line" style="color:#fff;border-color:#ffffff80" href="mailto:info@wrappingcreative.it">info@wrappingcreative.it</a><span>Via Marcello Staglieno 6A r. · Genova</span></div></div><div class="curl" hidden></div><div class="shade" hidden></div>
 <main>
 '''
 
-def cta(title="Raccontaci <em>cosa</em> vuoi cambiare.", lead="Mandaci due foto e un’idea su WhatsApp: ti rispondiamo con materiali, tempi e un preventivo."):
+def cta(title="Raccontaci <em>cosa</em> vuoi cambiare.", lead="Chiamaci o scrivici con due foto e un’idea: ti rispondiamo con materiali, tempi e un preventivo."):
     return f'''<section class="cta blue"><div class="wrap">
 <span class="kick">Preventivo</span>
 <h2 class="rv">{title}</h2>
 <p class="lead rv">{lead}</p>
-<div class="btns rv"><a class="btn white" href="{WA}">{WAI}Scrivici su WhatsApp</a><a class="btn line" style="color:#fff;border-color:#fff" href="contatti.html">Compila la richiesta</a></div>
+<div class="btns rv"><a class="btn white" href="{WA}">{WAI}Chiama 010 311881</a><a class="btn line" style="color:#fff;border-color:#fff" href="contatti.html">Compila la richiesta</a></div>
 </div></section>
 '''
 
 FOOT = f'''</main>
 <footer class="foot"><div class="wrap">
 <div class="g">
-<div><a class="brand" href="index.html"><i></i>wrapping<span>creative</span></a><p>Wrapping per auto, moto, barche, flotte e interni a Genova. Da un’idea di NonSoloMusica, oltre dieci anni di car wrapping.</p></div>
+<div><a class="brand" href="index.html" aria-label="Wrapping Creative, home"><b class="chipw"><img src="img/logo-w-s.png" alt="" width="46" height="29"></b><span class="wm">Wrapping<br>Creative</span></a><p>Wrapping per auto, moto, barche, flotte e interni a Genova. Da un’idea di NonSoloMusica, oltre dieci anni di car wrapping.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="auto-moto.html">Auto &amp; Moto</a></li><li><a href="nautica.html">Nautica</a></li><li><a href="interior.html">Interior &amp; Vetri</a></li><li><a href="ppf.html">PPF XPEL</a></li><li><a href="flotte-racing.html">Flotte &amp; Racing</a></li></ul></div>
 <div><h4>Studio</h4><ul><li>Via Marcello Staglieno 6A rosso</li><li>16129 Genova</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Marcello+Staglieno+6A+16129+Genova">Apri in Google Maps</a></li></ul></div>
-<div><h4>Contatti</h4><ul><li><a href="tel:+39010311881">010 311881</a></li><li><a href="{WA}">391 383 4154 · WhatsApp</a></li><li><a href="mailto:info@wrappingcreative.it">info@wrappingcreative.it</a></li><li><a href="https://www.instagram.com/wrappingcreative/">Instagram</a> · <a href="https://www.facebook.com/wrappingcreative">Facebook</a></li></ul></div>
+<div><h4>Contatti</h4><ul><li><a href="tel:+39010311881">010 311881</a></li><li><a href="mailto:info@wrappingcreative.it">info@wrappingcreative.it</a></li><li><a href="https://www.instagram.com/wrappingcreative/">Instagram</a> · <a href="https://www.facebook.com/wrappingcreative">Facebook</a></li></ul></div>
 </div>
 <div class="legal"><span>© <span data-year>2026</span> NonSoloMusica Genova s.r.l. · P.IVA e C.F. 02176240998 · REA GE465812</span><span>È ora di cambiare pelle.</span></div>
 </div></footer>
-<a class="fwa" href="{WA}" aria-label="Scrivici su WhatsApp">{WAI}</a>
+<a class="fwa" href="{WA}" aria-label="Chiama 010 311881">{WAI}</a>
 '''
 
 def end(extra=""):
     return FOOT + extra + f'<script src="assets/site.js?v={V}"></script>\n</body>\n</html>\n'
 
 def page(file, title, desc, search, crumb, h1, lead, visual, body, css="", btns=None, extra=""):
-    b = btns or f'<a class="btn wa" href="{WA}">{WAI}Preventivo su WhatsApp</a><a class="btn line" href="lavori.html">Guarda i lavori</a>'
+    b = btns or f'<a class="btn" href="{WA}">{WAI}Chiama 010 311881</a><a class="btn line" href="lavori.html">Guarda i lavori</a>'
     hero = f'''<section class="ph"><div class="wrap g">
 <div><div class="crumb"><a href="index.html">Home</a><span>/</span><span>{crumb}</span></div>
 <h1>{h1}</h1><p class="lead">{lead}</p><div class="btns">{b}</div></div>
@@ -88,6 +88,7 @@ def faq(items):
 BRANDS = ["3M", "3M Di-Noc", "Avery Dennison", "Hexis", "XPEL", "Inozetek", "Cover Styl’", "APA", "SolarScreen"]
 
 # ---------------------------------------------------------------- HOME
+CARS_JSON = '''[{"n":"Panamera","img":"img/panamera.jpg","mask":"img/panamera-paint.png","med":0.196,"cap":"Porsche Panamera · un nostro lavoro","alt":"Porsche Panamera nera in un porto, lavoro di Wrapping Creative","pos":"50% 94%"},{"n":"Audi S3","img":"img/audi.jpg","mask":"img/audi-paint.png","med":0.329,"cap":"Audi S3 · un nostro lavoro","alt":"Audi S3 blu opaco davanti a un murale, lavoro di Wrapping Creative","pos":"60% 80%"}]'''
 HOME_CSS = """
 .hero{padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
 .hero .t{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:22px 56px;margin-bottom:clamp(28px,4vw,44px)}
@@ -109,7 +110,7 @@ HOME_CSS = """
 .grip:hover span,.drag .grip span{transform:translate(-50%,-50%) scale(1.08)}
 .ph-img .cap{position:absolute;right:var(--g);top:18px;z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #0008}
 .ph-img .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #000a;white-space:nowrap}
-.dock{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:20px 36px;align-items:center;padding:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:22px}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:20px 36px;align-items:center;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .dock h3{font-size:19px}.dock p{color:var(--mute);font-size:14.5px;margin-top:4px}
 #stu-c{display:flex;flex-wrap:wrap;gap:8px}
 .dot.orig{background:conic-gradient(#18191c 0 50%,#4a4c52 0)}
@@ -123,6 +124,23 @@ HOME_CSS = """
 .dock small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-8px}
 @media(max-width:1180px){.dock{grid-template-columns:minmax(0,1fr) auto}.dock .row{grid-column:1/-1;justify-content:space-between;text-align:left}}
 @media(max-width:820px){.ph-img{height:auto;min-height:0;aspect-ratio:4/3.3}.ph-img>img,.ph-img canvas{object-position:38% 80%}.dock{grid-template-columns:1fr}.dock .row{grid-column:auto}}
+#stu-car{margin-top:10px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.seg button{min-height:38px;padding:0 12px;border:0;border-radius:5px;background:none;color:var(--ink);font:600 13.5px var(--h);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ph-img>img,.ph-img canvas{object-position:var(--pos,50% 90%)!important}
+.ph-img .edge{position:absolute;top:0;bottom:0;left:var(--x);width:46px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+background:linear-gradient(90deg,#0000 0,#0000004d 2px,#e9ecf6 6px,#fff 16px,#c9cfe0 30px,#8f97b5 40px,#00000040 41px,#0000 46px)}
+.laying .edge,.drag .edge{opacity:.92}
+.laying .grip span,.drag .grip span{transform:translate(-50%,-50%) scale(1.08)}
+.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(90px,10vw,150px);gap:12px}
+.mos a{position:relative;overflow:hidden;border-radius:6px;background:#222;text-decoration:none;color:#fff}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.mos a:hover img{transform:scale(1.05)}
+.mos span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(0deg,#000c,#0000);font-size:14.5px;font-weight:600}
+.mos span small{display:block;font-weight:500;color:#ddd;font-size:13px}
+.k1{grid-column:span 7;grid-row:span 4}.k2{grid-column:span 5;grid-row:span 2}.k3{grid-column:span 5;grid-row:span 2}.k4{grid-column:span 4;grid-row:span 3}.k5{grid-column:span 4;grid-row:span 3}.k6{grid-column:span 4;grid-row:span 3}
+@media(max-width:820px){.mos{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.mos a{grid-column:span 1!important;grid-row:span 2!important}.mos .k1{grid-column:span 2!important;grid-row:span 3!important}}
 .man{padding:clamp(90px,12vw,180px) 0;position:relative;overflow:hidden}
 .man h2{font-size:clamp(48px,7.2vw,110px);line-height:.92;letter-spacing:-.055em;max-width:12ch}
 .man h2 em{color:#9aa2ff}
@@ -138,6 +156,7 @@ HOME_CSS = """
 .camp span{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:4px;background:#111218e6;color:#efeee9;font-size:13px;font-weight:600}
 @media(max-width:900px){.story .g{grid-template-columns:1fr}}
 """
+PH = {"Car wrapping": ' style="background:#222 url(img/audi.jpg) 38% 70%/cover"', "Nautica": ' style="background:#222 url(img/barca.jpg) 40% 50%/cover"', "Pellicole vetri": ' style="background:#222 url(img/lego.jpg) 50% 50%/cover"', "Auto da corsa": ' style="background:#222 url(img/mercedes.jpg) 50% 60%/cover"'}
 svx_items = [("auto-moto.html", "m-gloss", "Car wrapping", "Totale o parziale, per un look nuovo senza riverniciare."),
              ("auto-moto.html#moto", "m-satin", "Moto wrapping", "Stile e una pellicola che protegge da graffi e urti."),
              ("nautica.html", "m-sea", "Nautica", "Materiali resistenti ad acqua, urti, usura e abrasione."),
@@ -146,24 +165,25 @@ svx_items = [("auto-moto.html", "m-gloss", "Car wrapping", "Totale o parziale, p
              ("ppf.html", "m-ppf", "PPF XPEL", "La pellicola trasparente che protegge la vernice."),
              ("flotte-racing.html", "m-van", "Veicoli commerciali", "Loghi, testi e grafiche per la flotta aziendale."),
              ("flotte-racing.html#racing", "m-race", "Auto da corsa", "Livree storiche e moderne, fino alle repliche ex-works.")]
-svx = '<div class="svx">' + "".join(f'<a class="rv" href="{h}"><div class="sw {m}"></div><h3>{t}</h3><p>{d}</p><span class="go">→</span></a>' for h, m, t, d in svx_items) + "</div>"
+svx = '<div class="svx">' + "".join(f'<a class="rv" href="{h}"><div class="sw {m}"{PH.get(t,"")}></div><h3>{t}</h3><p>{d}</p><span class="go">→</span></a>' for h, m, t, d in svx_items) + "</div>"
 mq = '<div class="mq" aria-label="Marchi delle pellicole che usiamo"><div>' + "".join('<span aria-hidden="' + ("true" if k else "false") + '">' + "".join(f"{b}<i></i>" for b in BRANDS) + "</span>" for k in (0, 1)) + "</div></div>"
 
 home = head("index.html", "Wrapping Creative — Car wrapping e pellicole a Genova",
             "Wrapping Creative, Genova: car wrapping, moto, nautica, interior design, pellicole vetri, PPF XPEL, flotte e livree racing.",
-            "Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare, menu che si apre come un foglio di pellicola. In apertura la foto reale di una Porsche nera su cui si sceglie un colore e lo si stende trascinando una spatola. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo via WhatsApp.",
+            "Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare, menu che si apre come un foglio di pellicola. In apertura la foto reale di una Porsche nera su cui si sceglie un colore e lo si stende trascinando una spatola. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo per telefono o email.",
             HOME_CSS) + f'''<section class="hero" style="padding-bottom:clamp(28px,3vw,40px)"><div class="wrap">
 <div class="t"><h1>È ora di cambiare <em>pelle</em>.</h1>
 <div class="side"><p class="lead">Wrapping per auto, moto, barche, flotte e interni a Genova. Pellicole dei migliori marchi, applicate a mano da chi lo fa da oltre dieci anni.</p>
-<div class="btns"><a class="btn wa" href="{WA}">{WAI}Preventivo su WhatsApp</a><a class="btn line" href="#servizi">I servizi</a></div></div></div>
+<div class="btns"><a class="btn" href="{WA}">{WAI}Chiama 010 311881</a><a class="btn line" href="#servizi">I servizi</a></div></div></div>
 </div></section>
-<section id="studio" style="padding:0" data-img="img/panamera.jpg" data-mask="img/panamera-paint.png">
+<section id="studio" style="padding:0">
+<script type="application/json" id="stu-cars">{CARS_JSON}</script>
 <div class="ph-img"><img src="img/panamera.jpg" alt="Porsche Panamera nera in un porto, lavoro di Wrapping Creative" fetchpriority="high"><canvas id="stu-old" aria-hidden="true"></canvas><canvas id="stu-new" aria-hidden="true"></canvas>
-<span class="cap">Porsche Panamera · un nostro lavoro</span><span class="hint">Trascina la spatola</span>
+<span class="cap">Porsche Panamera · un nostro lavoro</span><span class="hint">Trascina la spatola</span><i class="edge" aria-hidden="true"></i>
 <button class="grip" type="button" aria-label="Spatola: trascina o usa le frecce per stendere la pellicola"><span></span></button></div>
-<div class="wrap dock"><div><h3>Stendi una pelle nuova</h3><p>Scegli colore e finitura, poi passa la spatola sulla foto.</p></div>
+<div class="wrap dock"><div><h3>Stendi una pelle nuova</h3><div id="stu-car" class="seg" role="group" aria-label="Auto"></div></div>
 <div id="stu-c"></div><div id="stu-f" role="group" aria-label="Finitura"></div>
-<div class="row"><b id="stu-l" aria-live="polite"></b><a class="btn wa" id="stu-wa" href="{WA}">{WAI}Preventivo</a></div><small>Simulazione sulla foto reale: colori e riflessi sono indicativi.</small></div>
+<div class="row"><b id="stu-l" aria-live="polite"></b><a class="btn" href="{WA}">{WAI}Chiama</a></div><small>Simulazione sulla foto reale: colori e riflessi sono indicativi.</small></div>
 {mq}
 <section id="servizi"><div class="wrap">
 <div class="head"><div><span class="kick">Servizi</span><h2>Una pellicola per <em>ogni</em> superficie.</h2></div><p class="lead">Dalla carrozzeria allo scafo, dalla cucina alla vetrina del negozio: ogni superficie ha il suo film e il suo modo di essere posato.</p></div>
@@ -173,6 +193,16 @@ home = head("index.html", "Wrapping Creative — Car wrapping e pellicole a Geno
 <h2 class="rv">Non verniciamo. <em>Vestiamo.</em></h2>
 <div class="rv"><p class="lead">Una pellicola cambia il colore, protegge l’originale e se ne va quando decidi tu. Il resto è mestiere: la scelta del film, la preparazione, la mano di chi posa.</p><div class="btns"><a class="btn white" href="lavori.html">Guarda i lavori</a></div></div>
 </div></section>
+<section><div class="wrap">
+<div class="head"><div><span class="kick">Lavori</span><h2>Fatto a <em>mano</em>.</h2></div><p class="lead">Auto, barche e vetrine uscite dal nostro studio. Altri lavori sui nostri profili Instagram e Facebook.</p></div>
+<div class="mos rv">
+<a class="k1" href="lavori.html"><img src="img/audi.jpg" alt="Audi S3 blu opaco" loading="lazy" style="object-position:40% 70%"><span>Audi S3<small>Blu opaco</small></span></a>
+<a class="k2" href="lavori.html"><img src="img/mercedes.jpg" alt="Mercedes in cromo argento" loading="lazy"><span>Mercedes<small>Cromo argento</small></span></a>
+<a class="k3" href="lavori.html"><img src="img/barca.jpg" alt="Scafo a vela con grafica rossa e bianca" loading="lazy" style="object-position:40% 45%"><span>Barca a vela<small>Grafica sullo scafo</small></span></a>
+<a class="k4" href="lavori.html"><img src="img/lego.jpg" alt="Vetrine del negozio LEGO decorate" loading="lazy"><span>Vetrine LEGO Store<small>Grafiche per vetri</small></span></a>
+<a class="k5" href="lavori.html"><img src="img/yamamay.jpg" alt="Vetrine Yamamay" loading="lazy" style="object-position:70% 50%"><span>Vetrine Yamamay<small>Pellicole per vetrine</small></span></a>
+<a class="k6" href="lavori.html"><img src="img/panamera.jpg" alt="Porsche Panamera nera" loading="lazy" style="object-position:55% 80%"><span>Porsche Panamera<small>Nero</small></span></a>
+</div></div></section>
 <section class="alt why"><div class="wrap">
 <div class="head"><div><span class="kick">Perché il wrapping</span><h2>Cambi tutto. <em>Rimuovi</em> quando vuoi.</h2></div></div>
 <div class="stats rv"><div><b>10+</b><span>anni di esperienza nel wrapping</span></div><div><b>1–5</b><span>giorni di applicazione, secondo il lavoro</span></div><div><b>100%</b><span>rimovibile: torna la superficie originale</span></div><div><b>{len(BRANDS)}</b><span>marchi di pellicole selezionati</span></div></div>
@@ -193,7 +223,7 @@ home = head("index.html", "Wrapping Creative — Car wrapping e pellicole a Geno
 <div class="m-wood"><span>Legno Di-Noc</span></div><div class="m-matte"><span>Opaco</span></div><div class="m-marble"><span>Marmo</span></div></div>
 </div></section>
 <section><div class="wrap">
-<div class="head"><div><span class="kick">Come lavoriamo</span><h2>Dall’idea alla <em>consegna</em>.</h2></div><p class="lead">Ti seguiamo in ogni passaggio, dalla prima foto su WhatsApp all’ultimo bordo rifinito.</p></div>
+<div class="head"><div><span class="kick">Come lavoriamo</span><h2>Dall’idea alla <em>consegna</em>.</h2></div><p class="lead">Ti seguiamo in ogni passaggio, dalla prima telefonata all’ultimo bordo rifinito.</p></div>
 <ol class="steps rv">
 <li><b>Ascolto</b><p>Ci racconti cosa vuoi ottenere, ci mandi qualche foto.</p></li>
 <li><b>Film e design</b><p>Ti consigliamo pellicola, finitura e grafica adatte all’uso.</p></li>
@@ -229,7 +259,7 @@ page("auto-moto.html", "Car e moto wrapping — Wrapping Creative Genova",
      "Pagina del servizio di wrapping per auto e moto di uno studio di Genova. Fondo chiaro, accento blu oltremare, griglia di finiture disegnate (lucido, satinato, opaco, metallizzato, perlato, cromo, carbonio, camo), elenco dei vantaggi, sezione moto e domande frequenti.",
      "Auto &amp; Moto", "Un’auto <em>nuova</em>, senza riverniciarla.",
      "Wrapping totale o parziale con pellicole viniliche: cambi colore e carattere della tua auto o della tua moto, proteggi la vernice e torni all’originale quando vuoi.",
-     '<figure class="shot sheet rv"><img src="img/panamera.jpg" alt="Porsche Panamera nera, lavoro di Wrapping Creative"><figcaption>Porsche Panamera · un nostro lavoro</figcaption></figure><div class="fins mini rv">' + "".join(f'<div class="{m}"><span>{n}</span></div>' for m, n in [("m-gloss", "Lucido"), ("m-satin", "Satinato"), ("m-matte", "Opaco"), ("m-metal", "Metallizzato"), ("m-pearl", "Perlato"), ("m-chrome", "Cromo")]) + "</div>",
+     '<figure class="shot sheet rv"><img src="img/audi.jpg" alt="Audi S3 blu opaco, lavoro di Wrapping Creative" style="object-position:40% 70%"><figcaption>Audi S3 blu opaco · un nostro lavoro</figcaption></figure><div class="fins mini rv">' + "".join(f'<div class="{m}"><span>{n}</span></div>' for m, n in [("m-gloss", "Lucido"), ("m-satin", "Satinato"), ("m-matte", "Opaco"), ("m-metal", "Metallizzato"), ("m-pearl", "Perlato"), ("m-chrome", "Cromo")]) + "</div>",
      f'''<section><div class="wrap">
 <div class="head"><div><span class="kick">Car wrapping</span><h2>Totale o <em>parziale</em>.</h2></div><p class="lead">Si può vestire l’intera carrozzeria o solo alcuni dettagli: tetto, cofano, specchietti, montanti, tetto e spoiler a contrasto.</p></div>
 <div class="cols">
@@ -244,8 +274,8 @@ page("auto-moto.html", "Car e moto wrapping — Wrapping Creative Genova",
 <div><span class="kick">Moto wrapping</span><h2 class="rv">Stile e <em>protezione</em>, su due ruote.</h2>
 <p class="lead rv">Serbatoio, carene e parafanghi si vestono con una pellicola che aggiunge personalità e difende la moto da graffi e piccoli urti.</p>
 <ul class="pts rv"><li>Colori, grafiche e numeri di gara</li><li>Protezione dei punti più esposti</li><li>Rimovibile senza segni sulla vernice</li></ul>
-<div class="btns rv"><a class="btn wa" href="{WA}">{WAI}Chiedi per la tua moto</a></div></div>
-<div class="fins rv" style="grid-template-columns:1fr 1fr"><div class="m-race" style="aspect-ratio:4/5"><span>Livrea</span></div><div class="m-matte" style="aspect-ratio:4/5"><span>Opaco</span></div></div>
+<div class="btns rv"><a class="btn" href="{WA}">{WAI}Chiedi per la tua moto</a></div></div>
+<figure class="shot rv" style="position:relative"><img src="img/mercedes.jpg" alt="Mercedes in cromo argento" style="aspect-ratio:3/2"><figcaption>Mercedes in cromo argento · un nostro lavoro</figcaption></figure>
 </div></section>
 <section class="alt"><div class="wrap">
 <div class="head"><div><span class="kick">Domande</span><h2>Su auto e <em>moto</em>.</h2></div></div>
@@ -258,16 +288,17 @@ page("auto-moto.html", "Car e moto wrapping — Wrapping Creative Genova",
 
 # ---------------------------------------------------------------- NAUTICA
 N_CSS = """
+.shot{margin:0;border-radius:12px;overflow:hidden;background:#ccc}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}.shot figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px #000a}
 .boat{background:linear-gradient(180deg,#cfe3f1 0,#e9f2f8 58%,#1c5a86 58%,#0f3f66 100%);border-radius:12px;overflow:hidden;aspect-ratio:5/3;position:relative}
 .boat svg{position:absolute;left:4%;right:4%;bottom:26%;width:92%}
 .boat .w{position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(170deg,#ffffff14 0 3px,#0000 3px 22px)}
 """
 page("nautica.html", "Wrapping nautico — Wrapping Creative Genova",
      "Wrapping per barche e yacht a Genova: pellicole resistenti ad acqua, urti, usura e abrasione, applicate anche in loco.",
-     "Pagina del servizio di wrapping per barche di uno studio di Genova. Fondo chiaro e blu oltremare, illustrazione di uno scafo sul mare con una fascia colorata, elenco delle proprietà dei materiali, cosa si può rivestire e domande frequenti.",
+     "Pagina del servizio di wrapping per barche di uno studio di Genova. Fondo chiaro e blu oltremare, foto di uno scafo a vela con grafica rossa e bianca, elenco delle proprietà dei materiali, cosa si può rivestire e domande frequenti.",
      "Nautica", "La tua barca, con una <em>pelle</em> nuova.",
      "Scafi, sovrastrutture e interni rivestiti con materiali adesivi pensati per il mare. Applichiamo anche dove la barca si trova, senza macchinari invasivi.",
-     '''<div class="boat rv" role="img" aria-label="Scafo di una barca con fascia blu sopra la linea di galleggiamento"><svg viewBox="0 0 600 200"><path d="M20,120 L560,108 C548,140 520,168 470,178 L90,182 C60,170 36,148 20,120 Z" fill="#f6f6f3"/><path d="M28,134 L556,122 C552,132 546,140 540,146 L40,150 Z" fill="#2230f0"/><path d="M60,166 L500,160 C490,170 480,176 470,178 L90,182 Z" fill="#0f1a2e"/><path d="M180,118 L210,70 L420,64 L470,110 Z" fill="#f6f6f3"/><path d="M228,104 L246,78 L400,74 L430,102 Z" fill="#1a1d24"/><path d="M250,96 L262,82 L330,80 L320,96 Z" fill="#fff" opacity=".25"/><path d="M300,64 L310,30 L322,30 L330,64 Z" fill="#d9dbe0"/></svg><div class="w"></div></div>''',
+     '''<figure class="shot sheet rv"><img src="img/barca.jpg" alt="Scafo di una barca a vela con grafica rossa, bianca e grigia" style="object-position:40% 50%"><figcaption>Grafica sullo scafo · un nostro lavoro</figcaption></figure>''',
      f'''<section><div class="wrap">
 <div class="head"><div><span class="kick">I materiali</span><h2>Fatti per il <em>mare</em>.</h2></div><p class="lead">Per la nautica usiamo materiali adesivi eco-sostenibili, ignifughi e resistenti ad acqua, urti, usura e abrasione.</p></div>
 <div class="stats rv"><div><b>Acqua</b><span>resistenza all’ambiente marino</span></div><div><b>Urti</b><span>tiene botta in ormeggio e manovra</span></div><div><b>Usura</b><span>e abrasione nel tempo</span></div><div><b>Ignifugo</b><span>ed eco-sostenibile</span></div></div>
@@ -286,6 +317,7 @@ page("nautica.html", "Wrapping nautico — Wrapping Creative Genova",
 
 # ---------------------------------------------------------------- INTERIOR & VETRI
 I_CSS = """
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(40px,5vw,64px)}.duo2 figure{margin:0;position:relative;border-radius:10px;overflow:hidden}.duo2 img{width:100%;aspect-ratio:3/2;object-fit:cover}.duo2 figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px #000c}@media(max-width:700px){.duo2{grid-template-columns:1fr}}
 .ba{position:relative;aspect-ratio:5/4;border-radius:12px;overflow:hidden;--p:50%;user-select:none;touch-action:pan-y;background:#ddd}
 .ba .kit{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1.2fr;gap:6px;padding:8% 7% 7%}
 .ba .kit i{border-radius:3px;box-shadow:inset 0 0 0 1px #0000001f,0 2px 0 #0000001a;position:relative}
@@ -337,6 +369,10 @@ page("interior.html", "Interior design wrapping e pellicole vetri — Wrapping C
 <div class="frame rv"><div class="win" id="win"><div class="sun"></div><div class="city"></div><div class="film"></div><div class="fr"></div></div>
 <div class="range"><input type="range" id="tint" min="0" max="100" value="50" aria-label="Quanto è scura la pellicola"><output id="tint-v">Equilibrio</output></div>
 <div class="cap"><span>Muovi per scurire la pellicola</span><span>Illustrazione</span></div></div>
+</div>
+<div class="wrap duo2">
+<figure class="rv"><img src="img/lego.jpg" alt="Vetrine del negozio LEGO con grafiche natalizie" loading="lazy"><figcaption>Vetrine LEGO Store · un nostro lavoro</figcaption></figure>
+<figure class="rv"><img src="img/yamamay.jpg" alt="Vetrine Yamamay con pellicola rossa e logo" loading="lazy"><figcaption>Vetrine Yamamay · un nostro lavoro</figcaption></figure>
 </div></section>
 ''' + cta("Che superficie vuoi <em>rinnovare</em>?"), I_CSS)
 
@@ -422,22 +458,22 @@ L_CSS = """
 #gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .gi{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .gv{aspect-ratio:4/3}
-.gi.big{grid-column:span 2;grid-row:span 2}.gi.big .gv{aspect-ratio:auto;height:calc(100% - 66px);min-height:300px;width:100%;object-fit:cover;object-position:45% 60%}img.gv{display:block;width:100%;object-fit:cover}
+.gi img.gv{aspect-ratio:4/3}.gi.big{grid-column:auto;grid-row:auto}img.gv{display:block;width:100%;object-fit:cover}
 @media(max-width:560px){.gi.big{grid-column:auto;grid-row:auto}.gi.big .gv{height:auto;aspect-ratio:4/3}}
 .gi figcaption{padding:14px 16px 16px}
 .gi b{display:block;font-size:17px}.gi span{color:var(--mute);font-size:14px}
 .note{font-size:14px;color:var(--mute);margin-top:-12px;margin-bottom:24px}
 @media(max-width:900px){#gal{grid-template-columns:1fr 1fr}}@media(max-width:560px){#gal{grid-template-columns:1fr}}
 """
-gal = [{"c": "Auto", "t": "Porsche Panamera", "f": "Foto reale", "img": "img/panamera.jpg"},
-       {"c": "Interior", "t": "Cucina in legno", "f": "3M Di-Noc", "m": "m-wood"},
-       {"c": "Racing", "t": "Livrea a fasce", "f": "Grafica stampata", "m": "m-race"},
-       {"c": "Interior", "t": "Bancone in marmo", "f": "Cover Styl’", "m": "m-marble"},
-       {"c": "Nautica", "t": "Fascia scafo", "f": "Pellicola marina", "m": "m-sea"},
-       {"c": "PPF", "t": "Frontale protetto", "f": "XPEL", "m": "m-ppf"},
-       {"c": "Vetri", "t": "Vetrina negozio", "f": "Pellicola solare", "m": "m-glass"},
-       {"c": "Flotte", "t": "Furgoni aziendali", "f": "Logo e fascia", "m": "m-van"},
-       {"c": "Auto", "t": "Carbon look", "f": "Carbonio", "m": "m-carbon"}]
+gal = [{"c": "Auto", "t": "Porsche Panamera", "f": "Nero", "img": "img/panamera.jpg"},
+       {"c": "Auto", "t": "Audi S3", "f": "Blu opaco", "img": "img/audi.jpg"},
+       {"c": "Auto", "t": "Mercedes", "f": "Cromo argento", "img": "img/mercedes.jpg"},
+       {"c": "Nautica", "t": "Barca a vela", "f": "Grafica sullo scafo", "img": "img/barca.jpg"},
+       {"c": "Vetri", "t": "Vetrine LEGO Store", "f": "Grafiche per vetri", "img": "img/lego.jpg"},
+       {"c": "Vetri", "t": "Vetrine Yamamay", "f": "Pellicole per vetrine", "img": "img/yamamay.jpg"},
+       {"c": "Interior", "t": "Cucina in legno", "f": "3M Di-Noc · illustrazione", "m": "m-wood"},
+       {"c": "PPF", "t": "Frontale protetto", "f": "XPEL · illustrazione", "m": "m-ppf"},
+       {"c": "Flotte", "t": "Furgoni aziendali", "f": "Logo e fascia · illustrazione", "m": "m-van"}]
 import json
 (OUT / "lavori.html").write_text(head("lavori.html", "I nostri lavori — Wrapping Creative",
      "Galleria dei lavori di Wrapping Creative: auto, racing, flotte, interni, nautica, PPF e vetri.",
@@ -447,7 +483,7 @@ import json
 <div class="btns"><a class="btn" href="https://www.instagram.com/wrappingcreative/">Instagram</a><a class="btn line" href="https://www.facebook.com/wrappingcreative">Facebook</a></div>
 </div></section>
 <section style="padding-top:clamp(40px,5vw,64px)"><div class="wrap">
-<p class="note">Anteprima: le schede illustrate vanno sostituite con le foto reali dei lavori.</p>
+<p class="note">Le schede segnate come illustrazione vanno sostituite con foto reali.</p>
 <div class="chips" id="gal-f"></div>
 <div id="gal"></div>
 <script type="application/json" id="gal-data">{json.dumps(gal, ensure_ascii=False)}</script>
@@ -475,10 +511,10 @@ opts = [("auto", "Car wrapping"), ("moto", "Moto wrapping"), ("nautica", "Wrappi
 HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 """
 (OUT / "contatti.html").write_text(head("contatti.html", "Contatti e preventivo — Wrapping Creative Genova",
-     "Richiedi un preventivo a Wrapping Creative: Via Marcello Staglieno 6A rosso, Genova. Telefono 010 311881, WhatsApp 391 383 4154.",
-     "Pagina contatti di uno studio di wrapping: modulo di richiesta preventivo che prepara il messaggio da inviare su WhatsApp o per email, con anteprima del testo, indirizzo dello studio, telefoni, email e profili social. Fondo chiaro e accento blu oltremare.", C_CSS) + f'''<section class="ph"><div class="wrap">
+     "Richiedi un preventivo a Wrapping Creative: Via Marcello Staglieno 6A rosso, Genova. Telefono 010 311881.",
+     "Pagina contatti di uno studio di wrapping: modulo di richiesta preventivo che prepara il messaggio da inviare per email, con anteprima del testo, indirizzo dello studio, telefoni, email e profili social. Fondo chiaro e accento blu oltremare.", C_CSS) + f'''<section class="ph"><div class="wrap">
 <div class="crumb"><a href="index.html">Home</a><span>/</span><span>Contatti</span></div>
-<h1>Parliamo del tuo <em>progetto</em>.</h1><p class="lead">Compila i campi: prepariamo noi il messaggio, tu lo invii su WhatsApp con le foto. Rispondiamo con materiali, tempi e preventivo.</p>
+<h1>Parliamo del tuo <em>progetto</em>.</h1><p class="lead">Compila i campi: prepariamo noi il testo, tu lo invii per email con qualche foto. Oppure chiamaci allo 010 311881.</p>
 </div></section>
 <section style="padding-top:clamp(48px,6vw,80px)"><div class="wrap cg">
 <form class="f" id="qf" novalidate>
@@ -486,15 +522,15 @@ HOT = """<script type="module">const h=self.claude?.hot,$=i=>document.getElement
 <div><label for="mezzo">Cosa rivestiamo</label><input id="mezzo" placeholder="Es. Golf 2019, gommone 6 m, cucina"></div>
 <div><label for="finitura">Finitura preferita</label><select id="finitura"><option value="">Non so ancora</option><option>Lucida</option><option>Satinata</option><option>Opaca</option><option>Carbonio</option><option>Legno, pietra o metallo</option><option>Grafica su misura</option><option>Trasparente (PPF)</option></select></div>
 <div><label for="quando">Quando</label><input id="quando" placeholder="Es. entro marzo"></div>
-<div class="full"><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>
+<div><label for="nome">Nome</label><input id="nome" autocomplete="name"></div><div><label for="tel">Telefono</label><input id="tel" type="tel" autocomplete="tel"></div>
 <div class="full"><label for="msg">Dettagli</label><textarea id="msg" placeholder="Colore, idea, foto di riferimento…"></textarea></div>
 <div class="full"><label>Anteprima del messaggio</label><p class="prev" id="qf-prev" aria-live="polite"></p></div>
-<div class="full btns" style="margin-top:4px"><a class="btn wa" id="qf-wa" href="{WA}">{WAI}Invia su WhatsApp</a><a class="btn line" id="qf-mail" href="mailto:info@wrappingcreative.it">Invia per email</a></div>
+<div class="full btns" style="margin-top:4px"><a class="btn" id="qf-mail" href="mailto:info@wrappingcreative.it">Invia per email</a><a class="btn line" href="{WA}">{WAI}Chiama 010 311881</a></div>
 </form>
 <div class="info">
 <div><b>Studio</b><span>Via Marcello Staglieno 6A rosso<br>16129 Genova</span></div>
 <div><b>Telefono</b><a href="tel:+39010311881">010 311881</a></div>
-<div><b>WhatsApp</b><a href="{WA}">391 383 4154</a></div>
+
 <div><b>Email</b><a href="mailto:info@wrappingcreative.it">info@wrappingcreative.it</a></div>
 <div><b>Social</b><a href="https://www.instagram.com/wrappingcreative/">Instagram</a> · <a href="https://www.facebook.com/wrappingcreative">Facebook</a></div>
 <div><b>Mappa</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Marcello+Staglieno+6A+16129+Genova">Apri in Google Maps →</a></div>
