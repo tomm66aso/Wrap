@@ -4,39 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wrapping Creative — Car wrapping e pellicole a Genova</title>
-<meta name="claude:search" content="Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare. In apertura un laboratorio di livree in cui si sceglie stile, colore e finitura e la pellicola viene stesa sull’auto disegnata. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo via WhatsApp.">
+<meta name="claude:search" content="Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare, menu che si apre come un foglio di pellicola. In apertura la foto reale di una Porsche nera su cui si sceglie un colore e lo si stende trascinando una spatola. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo via WhatsApp.">
 <meta name="description" content="Wrapping Creative, Genova: car wrapping, moto, nautica, interior design, pellicole vetri, PPF XPEL, flotte e livree racing.">
 <meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Wrapping Creative">
-<meta property="og:title" content="Wrapping Creative — Car wrapping e pellicole a Genova"><meta property="og:description" content="Wrapping Creative, Genova: car wrapping, moto, nautica, interior design, pellicole vetri, PPF XPEL, flotte e livree racing.">
+<meta property="og:title" content="Wrapping Creative — Car wrapping e pellicole a Genova"><meta property="og:image" content="img/og.jpg"><meta property="og:description" content="Wrapping Creative, Genova: car wrapping, moto, nautica, interior design, pellicole vetri, PPF XPEL, flotte e livree racing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
 .hero{padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
-.hero .t{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:22px 56px;margin-bottom:clamp(28px,4vw,44px)}
+.hero .t{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:22px 56px;margin-bottom:clamp(28px,4vw,44px)}
 @media(max-width:900px){.hero .t{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(50px,7.2vw,112px);line-height:.94;letter-spacing:-.05em}
+.hero h1{font-size:clamp(46px,6.2vw,96px);line-height:.95;letter-spacing:-.05em}
 .hero h1 em{color:var(--blue)}
 .hero .side{max-width:40ch}
 .hero .side .btns{margin-top:24px}
-#lab{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.stage{position:relative;padding:clamp(44px,4vw,56px) clamp(10px,2vw,28px) 10px;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card) 70%);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}
-.stage svg{width:min(100%,1020px);height:auto}
-.stage .bt{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.stage .tag{position:absolute;left:18px;top:16px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
-.stage .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fb855;box-shadow:0 0 0 4px #1fb85533}
-.ctl{padding:clamp(20px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr);gap:22px 32px;align-items:start}
-.ctl .out h3{font-size:21px;margin-bottom:12px}
-.ctl label{display:block;font-size:13.5px;font-weight:600;color:var(--mute);margin-bottom:10px}
-.ctl .out{border-left:1px solid var(--line);padding-left:28px}
-.ctl .out b{display:block;font-size:17px;margin-bottom:14px}
-.ctl .out .btn{width:100%}
-.ctl small{display:block;color:var(--mute);font-size:13px;margin-top:10px}
-#col{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:1080px){.ctl{grid-template-columns:1fr 1fr}}@media(max-width:620px){.ctl{grid-template-columns:1fr}.ctl .out{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}.stage{padding:40px 8px 34px}.hero .btns .btn{flex:1 1 100%}}
+#studio{margin-top:clamp(8px,2vw,20px);--x:0%}
+.ph-img{position:relative;width:100%;height:min(68svh,740px);min-height:440px;overflow:hidden;background:#cfd3d6}
+.ph-img>img,.ph-img canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 94%}
+#stu-new{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ph-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0006,#0000 32%),linear-gradient(180deg,#0003,#0000 22%)}
+.grip{position:absolute;top:0;bottom:0;left:clamp(30px,var(--x),calc(100% - 30px));width:60px;margin-left:-30px;z-index:3;cursor:ew-resize;touch-action:none;background:none;border:0;padding:0;opacity:0;transition:opacity .4s}
+.ready .grip{opacity:1}.nocv .grip{display:none}
+.grip::before{content:"";position:absolute;left:29px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 18px #fff,0 0 2px #0006}
+.grip span{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#121212;display:grid;place-items:center;box-shadow:0 10px 30px #0006;transition:transform .25s var(--ease)}
+.grip span::before{content:"";width:8px;height:30px;border-radius:3px;background:var(--blue);box-shadow:-10px 0 0 -2px #12121255,10px 0 0 -2px #12121255}
+.grip:hover span,.drag .grip span{transform:translate(-50%,-50%) scale(1.08)}
+.ph-img .cap{position:absolute;right:var(--g);top:18px;z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #0008}
+.ph-img .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #000a;white-space:nowrap}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:20px 36px;align-items:center;padding:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:22px}
+.dock h3{font-size:19px}.dock p{color:var(--mute);font-size:14.5px;margin-top:4px}
+#stu-c{display:flex;flex-wrap:wrap;gap:8px}
+.dot.orig{background:conic-gradient(#18191c 0 50%,#4a4c52 0)}
+#stu-f{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;padding:3px;gap:3px;transition:opacity .3s}
+#stu-f.off{opacity:.35;pointer-events:none}
+#stu-f button{min-height:40px;padding:0 14px;border:0;border-radius:5px;background:none;color:var(--ink);font:600 14px var(--h);cursor:pointer}
+#stu-f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dock .row{display:flex;align-items:center;justify-content:flex-end;gap:16px;text-align:right}
+.dock .row b{font-size:15.5px}
+.dock .btn{min-height:46px;padding:0 18px}
+.dock small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-8px}
+@media(max-width:1180px){.dock{grid-template-columns:minmax(0,1fr) auto}.dock .row{grid-column:1/-1;justify-content:space-between;text-align:left}}
+@media(max-width:820px){.ph-img{height:auto;min-height:0;aspect-ratio:4/3.3}.ph-img>img,.ph-img canvas{object-position:38% 80%}.dock{grid-template-columns:1fr}.dock .row{grid-column:auto}}
+.man{padding:clamp(90px,12vw,180px) 0;position:relative;overflow:hidden}
+.man h2{font-size:clamp(48px,7.2vw,110px);line-height:.92;letter-spacing:-.055em;max-width:12ch}
+.man h2 em{color:#9aa2ff}
+.man .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
+.man .lead{color:#c9c8c2}
+@media(max-width:860px){.man .g{grid-template-columns:1fr}}
 .why .stats{margin-bottom:clamp(48px,6vw,80px)}
 .story .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
 .story .lead+.lead{margin-top:18px}
@@ -54,25 +72,28 @@
 <a class="btn" href="contatti.html">Preventivo</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
-<div class="menu" id="menu"><a class="l" href="auto-moto.html">Auto & Moto<small>Wrapping totale o parziale</small></a><a class="l" href="nautica.html">Nautica<small>Scafi, sovrastrutture, interni</small></a><a class="l" href="interior.html">Interior & Vetri<small>Arredi, locali, pellicole vetri</small></a><a class="l" href="ppf.html">PPF XPEL<small>Protezione della vernice</small></a><a class="l" href="flotte-racing.html">Flotte & Racing<small>Veicoli aziendali, livree da corsa</small></a><a class="l" href="lavori.html">Lavori<small>Galleria per categoria</small></a><a class="l" href="contatti.html">Contatti<small>Preventivo e dove siamo</small></a><div class="btns"><a class="btn wa" href="https://wa.me/393913834154"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp</a><a class="btn line" href="tel:+39010311881">010 311881</a></div></div>
+<div class="menu" id="menu"><nav class="ml" aria-label="Menu"><a class="l" href="auto-moto.html">Auto & Moto<small>Wrapping totale o parziale</small></a><a class="l" href="nautica.html">Nautica<small>Scafi, sovrastrutture, interni</small></a><a class="l" href="interior.html">Interior & Vetri<small>Arredi, locali, pellicole vetri</small></a><a class="l" href="ppf.html">PPF XPEL<small>Protezione della vernice</small></a><a class="l" href="flotte-racing.html">Flotte & Racing<small>Veicoli aziendali, livree da corsa</small></a><a class="l" href="lavori.html">Lavori<small>Galleria per categoria</small></a><a class="l" href="contatti.html">Contatti<small>Preventivo e dove siamo</small></a></nav><div class="mf"><a class="btn white" href="https://wa.me/393913834154"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp</a><a class="btn line" style="color:#fff;border-color:#ffffff80" href="tel:+39010311881">010 311881</a><span>Via Marcello Staglieno 6A r. · Genova</span></div></div><div class="curl" hidden></div><div class="shade" hidden></div>
 <main>
-<section class="hero"><div class="wrap">
-<div class="t"><h1>È ora di<br>cambiare <em>pelle</em>.</h1>
+<section class="hero" style="padding-bottom:clamp(28px,3vw,40px)"><div class="wrap">
+<div class="t"><h1>È ora di cambiare <em>pelle</em>.</h1>
 <div class="side"><p class="lead">Wrapping per auto, moto, barche, flotte e interni a Genova. Pellicole dei migliori marchi, applicate a mano da chi lo fa da oltre dieci anni.</p>
 <div class="btns"><a class="btn wa" href="https://wa.me/393913834154"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Preventivo su WhatsApp</a><a class="btn line" href="#servizi">I servizi</a></div></div></div>
-<div id="lab">
-<div class="stage"><span class="tag">Livery lab</span><span class="bt"><span>Tocca uno stile, un colore, una finitura</span><span>Illustrazione</span></span></div>
-<div class="ctl">
-<div><label>Stile</label><div class="chips" id="sty"></div></div>
-<div><label>Colore</label><div id="col"></div></div>
-<div><label>Finitura</label><div class="chips" id="fin"></div></div>
-<div class="out"><h3>La tua pelle nuova</h3><b id="lab-out" aria-live="polite"></b><a class="btn wa" id="lab-wa" href="https://wa.me/393913834154"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Chiedi questa livrea</a><small>Simulazione indicativa: il progetto vero si disegna insieme in studio.</small></div>
-</div></div>
 </div></section>
+<section id="studio" style="padding:0" data-img="img/panamera.jpg" data-mask="img/panamera-paint.png">
+<div class="ph-img"><img src="img/panamera.jpg" alt="Porsche Panamera nera in un porto, lavoro di Wrapping Creative" fetchpriority="high"><canvas id="stu-old" aria-hidden="true"></canvas><canvas id="stu-new" aria-hidden="true"></canvas>
+<span class="cap">Porsche Panamera · un nostro lavoro</span><span class="hint">Trascina la spatola</span>
+<button class="grip" type="button" aria-label="Spatola: trascina o usa le frecce per stendere la pellicola"><span></span></button></div>
+<div class="wrap dock"><div><h3>Stendi una pelle nuova</h3><p>Scegli colore e finitura, poi passa la spatola sulla foto.</p></div>
+<div id="stu-c"></div><div id="stu-f" role="group" aria-label="Finitura"></div>
+<div class="row"><b id="stu-l" aria-live="polite"></b><a class="btn wa" id="stu-wa" href="https://wa.me/393913834154"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Preventivo</a></div><small>Simulazione sulla foto reale: colori e riflessi sono indicativi.</small></div>
 <div class="mq" aria-label="Marchi delle pellicole che usiamo"><div><span aria-hidden="false">3M<i></i>3M Di-Noc<i></i>Avery Dennison<i></i>Hexis<i></i>XPEL<i></i>Inozetek<i></i>Cover Styl’<i></i>APA<i></i>SolarScreen<i></i></span><span aria-hidden="true">3M<i></i>3M Di-Noc<i></i>Avery Dennison<i></i>Hexis<i></i>XPEL<i></i>Inozetek<i></i>Cover Styl’<i></i>APA<i></i>SolarScreen<i></i></span></div></div>
 <section id="servizi"><div class="wrap">
 <div class="head"><div><span class="kick">Servizi</span><h2>Una pellicola per <em>ogni</em> superficie.</h2></div><p class="lead">Dalla carrozzeria allo scafo, dalla cucina alla vetrina del negozio: ogni superficie ha il suo film e il suo modo di essere posato.</p></div>
 <div class="svx"><a class="rv" href="auto-moto.html"><div class="sw m-gloss"></div><h3>Car wrapping</h3><p>Totale o parziale, per un look nuovo senza riverniciare.</p><span class="go">→</span></a><a class="rv" href="auto-moto.html#moto"><div class="sw m-satin"></div><h3>Moto wrapping</h3><p>Stile e una pellicola che protegge da graffi e urti.</p><span class="go">→</span></a><a class="rv" href="nautica.html"><div class="sw m-sea"></div><h3>Nautica</h3><p>Materiali resistenti ad acqua, urti, usura e abrasione.</p><span class="go">→</span></a><a class="rv" href="interior.html"><div class="sw m-wood"></div><h3>Interior design</h3><p>Arredi e locali rinnovati senza ristrutturare.</p><span class="go">→</span></a><a class="rv" href="interior.html#vetri"><div class="sw m-glass"></div><h3>Pellicole vetri</h3><p>Per auto, barche, case, uffici e negozi.</p><span class="go">→</span></a><a class="rv" href="ppf.html"><div class="sw m-ppf"></div><h3>PPF XPEL</h3><p>La pellicola trasparente che protegge la vernice.</p><span class="go">→</span></a><a class="rv" href="flotte-racing.html"><div class="sw m-van"></div><h3>Veicoli commerciali</h3><p>Loghi, testi e grafiche per la flotta aziendale.</p><span class="go">→</span></a><a class="rv" href="flotte-racing.html#racing"><div class="sw m-race"></div><h3>Auto da corsa</h3><p>Livree storiche e moderne, fino alle repliche ex-works.</p><span class="go">→</span></a></div>
+</div></section>
+<section class="ink man"><div class="wrap g">
+<h2 class="rv">Non verniciamo. <em>Vestiamo.</em></h2>
+<div class="rv"><p class="lead">Una pellicola cambia il colore, protegge l’originale e se ne va quando decidi tu. Il resto è mestiere: la scelta del film, la preparazione, la mano di chi posa.</p><div class="btns"><a class="btn white" href="lavori.html">Guarda i lavori</a></div></div>
 </div></section>
 <section class="alt why"><div class="wrap">
 <div class="head"><div><span class="kick">Perché il wrapping</span><h2>Cambi tutto. <em>Rimuovi</em> quando vuoi.</h2></div></div>
@@ -123,6 +144,6 @@
 <div class="legal"><span>© <span data-year>2026</span> NonSoloMusica Genova s.r.l. · P.IVA e C.F. 02176240998 · REA GE465812</span><span>È ora di cambiare pelle.</span></div>
 </div></footer>
 <a class="fwa" href="https://wa.me/393913834154" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>

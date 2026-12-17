@@ -2,7 +2,7 @@
 """Genera le pagine statiche del sito Wrapping Creative (header/footer condivisi)."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "3"
+V = "4"
 
 WA = "https://wa.me/393913834154"
 WAI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>'
@@ -29,7 +29,7 @@ def head(file, title, desc, search, css=""):
 <meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Wrapping Creative">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:image" content="img/og.jpg"><meta property="og:description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
@@ -43,7 +43,7 @@ def head(file, title, desc, search, css=""):
 <a class="btn" href="contatti.html">Preventivo</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div></header>
-<div class="menu" id="menu">{mnav}<div class="btns"><a class="btn wa" href="{WA}">{WAI}WhatsApp</a><a class="btn line" href="tel:+39010311881">010 311881</a></div></div>
+<div class="menu" id="menu"><nav class="ml" aria-label="Menu">{mnav}</nav><div class="mf"><a class="btn white" href="{WA}">{WAI}WhatsApp</a><a class="btn line" style="color:#fff;border-color:#ffffff80" href="tel:+39010311881">010 311881</a><span>Via Marcello Staglieno 6A r. · Genova</span></div></div><div class="curl" hidden></div><div class="shade" hidden></div>
 <main>
 '''
 
@@ -90,27 +90,45 @@ BRANDS = ["3M", "3M Di-Noc", "Avery Dennison", "Hexis", "XPEL", "Inozetek", "Cov
 # ---------------------------------------------------------------- HOME
 HOME_CSS = """
 .hero{padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px)}
-.hero .t{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:22px 56px;margin-bottom:clamp(28px,4vw,44px)}
+.hero .t{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:22px 56px;margin-bottom:clamp(28px,4vw,44px)}
 @media(max-width:900px){.hero .t{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(50px,7.2vw,112px);line-height:.94;letter-spacing:-.05em}
+.hero h1{font-size:clamp(46px,6.2vw,96px);line-height:.95;letter-spacing:-.05em}
 .hero h1 em{color:var(--blue)}
 .hero .side{max-width:40ch}
 .hero .side .btns{margin-top:24px}
-#lab{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.stage{position:relative;padding:clamp(44px,4vw,56px) clamp(10px,2vw,28px) 10px;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card) 70%);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}
-.stage svg{width:min(100%,1020px);height:auto}
-.stage .bt{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.stage .tag{position:absolute;left:18px;top:16px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
-.stage .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fb855;box-shadow:0 0 0 4px #1fb85533}
-.ctl{padding:clamp(20px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr);gap:22px 32px;align-items:start}
-.ctl .out h3{font-size:21px;margin-bottom:12px}
-.ctl label{display:block;font-size:13.5px;font-weight:600;color:var(--mute);margin-bottom:10px}
-.ctl .out{border-left:1px solid var(--line);padding-left:28px}
-.ctl .out b{display:block;font-size:17px;margin-bottom:14px}
-.ctl .out .btn{width:100%}
-.ctl small{display:block;color:var(--mute);font-size:13px;margin-top:10px}
-#col{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:1080px){.ctl{grid-template-columns:1fr 1fr}}@media(max-width:620px){.ctl{grid-template-columns:1fr}.ctl .out{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}.stage{padding:40px 8px 34px}.hero .btns .btn{flex:1 1 100%}}
+#studio{margin-top:clamp(8px,2vw,20px);--x:0%}
+.ph-img{position:relative;width:100%;height:min(68svh,740px);min-height:440px;overflow:hidden;background:#cfd3d6}
+.ph-img>img,.ph-img canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 94%}
+#stu-new{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ph-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0006,#0000 32%),linear-gradient(180deg,#0003,#0000 22%)}
+.grip{position:absolute;top:0;bottom:0;left:clamp(30px,var(--x),calc(100% - 30px));width:60px;margin-left:-30px;z-index:3;cursor:ew-resize;touch-action:none;background:none;border:0;padding:0;opacity:0;transition:opacity .4s}
+.ready .grip{opacity:1}.nocv .grip{display:none}
+.grip::before{content:"";position:absolute;left:29px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 18px #fff,0 0 2px #0006}
+.grip span{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#121212;display:grid;place-items:center;box-shadow:0 10px 30px #0006;transition:transform .25s var(--ease)}
+.grip span::before{content:"";width:8px;height:30px;border-radius:3px;background:var(--blue);box-shadow:-10px 0 0 -2px #12121255,10px 0 0 -2px #12121255}
+.grip:hover span,.drag .grip span{transform:translate(-50%,-50%) scale(1.08)}
+.ph-img .cap{position:absolute;right:var(--g);top:18px;z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #0008}
+.ph-img .hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 10px #000a;white-space:nowrap}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:20px 36px;align-items:center;padding:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:22px}
+.dock h3{font-size:19px}.dock p{color:var(--mute);font-size:14.5px;margin-top:4px}
+#stu-c{display:flex;flex-wrap:wrap;gap:8px}
+.dot.orig{background:conic-gradient(#18191c 0 50%,#4a4c52 0)}
+#stu-f{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;padding:3px;gap:3px;transition:opacity .3s}
+#stu-f.off{opacity:.35;pointer-events:none}
+#stu-f button{min-height:40px;padding:0 14px;border:0;border-radius:5px;background:none;color:var(--ink);font:600 14px var(--h);cursor:pointer}
+#stu-f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dock .row{display:flex;align-items:center;justify-content:flex-end;gap:16px;text-align:right}
+.dock .row b{font-size:15.5px}
+.dock .btn{min-height:46px;padding:0 18px}
+.dock small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-8px}
+@media(max-width:1180px){.dock{grid-template-columns:minmax(0,1fr) auto}.dock .row{grid-column:1/-1;justify-content:space-between;text-align:left}}
+@media(max-width:820px){.ph-img{height:auto;min-height:0;aspect-ratio:4/3.3}.ph-img>img,.ph-img canvas{object-position:38% 80%}.dock{grid-template-columns:1fr}.dock .row{grid-column:auto}}
+.man{padding:clamp(90px,12vw,180px) 0;position:relative;overflow:hidden}
+.man h2{font-size:clamp(48px,7.2vw,110px);line-height:.92;letter-spacing:-.055em;max-width:12ch}
+.man h2 em{color:#9aa2ff}
+.man .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
+.man .lead{color:#c9c8c2}
+@media(max-width:860px){.man .g{grid-template-columns:1fr}}
 .why .stats{margin-bottom:clamp(48px,6vw,80px)}
 .story .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
 .story .lead+.lead{margin-top:18px}
@@ -133,24 +151,27 @@ mq = '<div class="mq" aria-label="Marchi delle pellicole che usiamo"><div>' + ""
 
 home = head("index.html", "Wrapping Creative — Car wrapping e pellicole a Genova",
             "Wrapping Creative, Genova: car wrapping, moto, nautica, interior design, pellicole vetri, PPF XPEL, flotte e livree racing.",
-            "Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare. In apertura un laboratorio di livree in cui si sceglie stile, colore e finitura e la pellicola viene stesa sull’auto disegnata. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo via WhatsApp.",
-            HOME_CSS) + f'''<section class="hero"><div class="wrap">
-<div class="t"><h1>È ora di<br>cambiare <em>pelle</em>.</h1>
+            "Sito di uno studio di wrapping: car wrapping, moto, barche, arredi, pellicole per vetri, PPF e grafiche per flotte e auto da corsa. Fondo chiaro color gesso, testo nero e accento blu oltremare, menu che si apre come un foglio di pellicola. In apertura la foto reale di una Porsche nera su cui si sceglie un colore e lo si stende trascinando una spatola. Elenco servizi, numeri, storia, processo, domande frequenti e preventivo via WhatsApp.",
+            HOME_CSS) + f'''<section class="hero" style="padding-bottom:clamp(28px,3vw,40px)"><div class="wrap">
+<div class="t"><h1>È ora di cambiare <em>pelle</em>.</h1>
 <div class="side"><p class="lead">Wrapping per auto, moto, barche, flotte e interni a Genova. Pellicole dei migliori marchi, applicate a mano da chi lo fa da oltre dieci anni.</p>
 <div class="btns"><a class="btn wa" href="{WA}">{WAI}Preventivo su WhatsApp</a><a class="btn line" href="#servizi">I servizi</a></div></div></div>
-<div id="lab">
-<div class="stage"><span class="tag">Livery lab</span><span class="bt"><span>Tocca uno stile, un colore, una finitura</span><span>Illustrazione</span></span></div>
-<div class="ctl">
-<div><label>Stile</label><div class="chips" id="sty"></div></div>
-<div><label>Colore</label><div id="col"></div></div>
-<div><label>Finitura</label><div class="chips" id="fin"></div></div>
-<div class="out"><h3>La tua pelle nuova</h3><b id="lab-out" aria-live="polite"></b><a class="btn wa" id="lab-wa" href="{WA}">{WAI}Chiedi questa livrea</a><small>Simulazione indicativa: il progetto vero si disegna insieme in studio.</small></div>
-</div></div>
 </div></section>
+<section id="studio" style="padding:0" data-img="img/panamera.jpg" data-mask="img/panamera-paint.png">
+<div class="ph-img"><img src="img/panamera.jpg" alt="Porsche Panamera nera in un porto, lavoro di Wrapping Creative" fetchpriority="high"><canvas id="stu-old" aria-hidden="true"></canvas><canvas id="stu-new" aria-hidden="true"></canvas>
+<span class="cap">Porsche Panamera · un nostro lavoro</span><span class="hint">Trascina la spatola</span>
+<button class="grip" type="button" aria-label="Spatola: trascina o usa le frecce per stendere la pellicola"><span></span></button></div>
+<div class="wrap dock"><div><h3>Stendi una pelle nuova</h3><p>Scegli colore e finitura, poi passa la spatola sulla foto.</p></div>
+<div id="stu-c"></div><div id="stu-f" role="group" aria-label="Finitura"></div>
+<div class="row"><b id="stu-l" aria-live="polite"></b><a class="btn wa" id="stu-wa" href="{WA}">{WAI}Preventivo</a></div><small>Simulazione sulla foto reale: colori e riflessi sono indicativi.</small></div>
 {mq}
 <section id="servizi"><div class="wrap">
 <div class="head"><div><span class="kick">Servizi</span><h2>Una pellicola per <em>ogni</em> superficie.</h2></div><p class="lead">Dalla carrozzeria allo scafo, dalla cucina alla vetrina del negozio: ogni superficie ha il suo film e il suo modo di essere posato.</p></div>
 {svx}
+</div></section>
+<section class="ink man"><div class="wrap g">
+<h2 class="rv">Non verniciamo. <em>Vestiamo.</em></h2>
+<div class="rv"><p class="lead">Una pellicola cambia il colore, protegge l’originale e se ne va quando decidi tu. Il resto è mestiere: la scelta del film, la preparazione, la mano di chi posa.</p><div class="btns"><a class="btn white" href="lavori.html">Guarda i lavori</a></div></div>
 </div></section>
 <section class="alt why"><div class="wrap">
 <div class="head"><div><span class="kick">Perché il wrapping</span><h2>Cambi tutto. <em>Rimuovi</em> quando vuoi.</h2></div></div>
@@ -193,6 +214,9 @@ home = head("index.html", "Wrapping Creative — Car wrapping e pellicole a Geno
 
 # ---------------------------------------------------------------- AUTO & MOTO
 AM_CSS = """
+.shot{margin:0;border-radius:12px;overflow:hidden;background:#ccc}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:45% 60%}.shot figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px #000a}
+.fins.mini{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}.fins.mini div{border-radius:6px}.fins.mini span{font-size:11.5px;left:6px;bottom:6px;padding:3px 6px}
+@media(max-width:560px){.fins.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fins div{aspect-ratio:1;border-radius:8px;position:relative;overflow:hidden}
 .fins span{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:4px;background:#111218e6;color:#efeee9;font-size:13px;font-weight:600}
@@ -205,7 +229,7 @@ page("auto-moto.html", "Car e moto wrapping — Wrapping Creative Genova",
      "Pagina del servizio di wrapping per auto e moto di uno studio di Genova. Fondo chiaro, accento blu oltremare, griglia di finiture disegnate (lucido, satinato, opaco, metallizzato, perlato, cromo, carbonio, camo), elenco dei vantaggi, sezione moto e domande frequenti.",
      "Auto &amp; Moto", "Un’auto <em>nuova</em>, senza riverniciarla.",
      "Wrapping totale o parziale con pellicole viniliche: cambi colore e carattere della tua auto o della tua moto, proteggi la vernice e torni all’originale quando vuoi.",
-     '<div class="fins rv">' + "".join(f'<div class="{m}"><span>{n}</span></div>' for m, n in [("m-gloss", "Lucido"), ("m-satin", "Satinato"), ("m-matte", "Opaco"), ("m-metal", "Metallizzato"), ("m-pearl", "Perlato"), ("m-chrome", "Cromo"), ("m-carbon", "Carbonio"), ("m-camo", "Camo"), ("m-race", "Grafica")]) + "</div>",
+     '<figure class="shot sheet rv"><img src="img/panamera.jpg" alt="Porsche Panamera nera, lavoro di Wrapping Creative"><figcaption>Porsche Panamera · un nostro lavoro</figcaption></figure><div class="fins mini rv">' + "".join(f'<div class="{m}"><span>{n}</span></div>' for m, n in [("m-gloss", "Lucido"), ("m-satin", "Satinato"), ("m-matte", "Opaco"), ("m-metal", "Metallizzato"), ("m-pearl", "Perlato"), ("m-chrome", "Cromo")]) + "</div>",
      f'''<section><div class="wrap">
 <div class="head"><div><span class="kick">Car wrapping</span><h2>Totale o <em>parziale</em>.</h2></div><p class="lead">Si può vestire l’intera carrozzeria o solo alcuni dettagli: tetto, cofano, specchietti, montanti, tetto e spoiler a contrasto.</p></div>
 <div class="cols">
@@ -318,8 +342,8 @@ page("interior.html", "Interior design wrapping e pellicole vetri — Wrapping C
 
 # ---------------------------------------------------------------- PPF
 P_CSS = """
-.hood{position:relative;aspect-ratio:5/4;border-radius:12px;overflow:hidden;background:linear-gradient(165deg,#ff7a4d 0,#e2401a 42%,#8f2006 100%)}
-.hood::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ffffff55 42%,#fff0 54%)}
+.hood{position:relative;aspect-ratio:5/4;border-radius:12px;overflow:hidden;background:#222 url(img/cofano.jpg) 50% 50%/cover}
+.hood::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ffffff22 42%,#fff0 54%)}
 .paint,.film{position:absolute;inset:0}
 .film{background:linear-gradient(160deg,#ffffff2e,#ffffff0a);box-shadow:inset 0 0 0 2px #ffffff55;transition:transform .9s var(--ease),opacity .9s;transform-origin:100% 0}
 .film.off{opacity:0;pointer-events:none}
@@ -333,7 +357,7 @@ P_CSS = """
 """
 page("ppf.html", "PPF XPEL — Pellicola protettiva per la vernice | Wrapping Creative",
      "Paint protection film XPEL a Genova: la pellicola trasparente che protegge la vernice dell’auto da sassi e graffi.",
-     "Pagina del servizio di pellicola protettiva trasparente per la vernice (PPF) di marca XPEL. Una prova interattiva su un cofano arancione: si lanciano sassolini con o senza pellicola e poi la si toglie per vedere la vernice. Elenco delle zone da proteggere, fondo chiaro e accento blu.",
+     "Pagina del servizio di pellicola protettiva trasparente per la vernice (PPF) di marca XPEL. Una prova interattiva sulla foto di un cofano nero: si lanciano sassolini con o senza pellicola e poi la si toglie per vedere la vernice. Elenco delle zone da proteggere, fondo chiaro e accento blu.",
      "PPF XPEL", "La vernice resta <em>com’è</em>.",
      "XPEL Paint Protection Film è una pellicola trasparente che si posa sulla carrozzeria e prende al posto della vernice sassi, graffi e sporco, anche nelle condizioni più dure.",
      '''<div class="frame rv"><div class="hood" id="ppf"><div class="paint"></div><div class="film"></div></div>
@@ -395,28 +419,25 @@ page("flotte-racing.html", "Grafiche per flotte e livree racing — Wrapping Cre
 # ---------------------------------------------------------------- LAVORI
 L_CSS = """
 #gal-f{margin-bottom:28px}
-#gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .gi{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .gv{aspect-ratio:4/3}
-.car-bg{display:flex;align-items:center;padding:6%;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card) 70%)}
-.car-bg svg{width:100%}
+.gi.big{grid-column:span 2;grid-row:span 2}.gi.big .gv{aspect-ratio:auto;height:calc(100% - 66px);min-height:300px;width:100%;object-fit:cover;object-position:45% 60%}img.gv{display:block;width:100%;object-fit:cover}
+@media(max-width:560px){.gi.big{grid-column:auto;grid-row:auto}.gi.big .gv{height:auto;aspect-ratio:4/3}}
 .gi figcaption{padding:14px 16px 16px}
 .gi b{display:block;font-size:17px}.gi span{color:var(--mute);font-size:14px}
 .note{font-size:14px;color:var(--mute);margin-top:-12px;margin-bottom:24px}
 @media(max-width:900px){#gal{grid-template-columns:1fr 1fr}}@media(max-width:560px){#gal{grid-template-columns:1fr}}
 """
-gal = [{"c": "Auto", "t": "Cambio colore completo", "f": "Oltremare lucido", "car": {"style": "solid", "color": "#2230f0", "finish": "gloss"}},
-       {"c": "Racing", "t": "Livrea con numero", "f": "Grafica stampata", "car": {"style": "racing", "color": "#efeee9", "finish": "gloss"}},
-       {"c": "Auto", "t": "Total black", "f": "Nero opaco", "car": {"style": "solid", "color": "#18191c", "finish": "matte"}},
-       {"c": "Flotte", "t": "Furgoni aziendali", "f": "Logo e fascia", "car": {"style": "fleet", "color": "#2230f0", "finish": "satin"}},
-       {"c": "Auto", "t": "Carbon look", "f": "Carbonio", "car": {"style": "carbon", "color": "#18191c", "finish": "satin"}},
-       {"c": "Auto", "t": "Camo", "f": "Grigio Nardo", "car": {"style": "camo", "color": "#8e9196", "finish": "matte"}},
+gal = [{"c": "Auto", "t": "Porsche Panamera", "f": "Foto reale", "img": "img/panamera.jpg"},
        {"c": "Interior", "t": "Cucina in legno", "f": "3M Di-Noc", "m": "m-wood"},
+       {"c": "Racing", "t": "Livrea a fasce", "f": "Grafica stampata", "m": "m-race"},
        {"c": "Interior", "t": "Bancone in marmo", "f": "Cover Styl’", "m": "m-marble"},
        {"c": "Nautica", "t": "Fascia scafo", "f": "Pellicola marina", "m": "m-sea"},
        {"c": "PPF", "t": "Frontale protetto", "f": "XPEL", "m": "m-ppf"},
        {"c": "Vetri", "t": "Vetrina negozio", "f": "Pellicola solare", "m": "m-glass"},
-       {"c": "Racing", "t": "Replica livrea storica", "f": "Adesivi pre-spaziati", "car": {"style": "racing", "color": "#c8102e", "finish": "gloss"}}]
+       {"c": "Flotte", "t": "Furgoni aziendali", "f": "Logo e fascia", "m": "m-van"},
+       {"c": "Auto", "t": "Carbon look", "f": "Carbonio", "m": "m-carbon"}]
 import json
 (OUT / "lavori.html").write_text(head("lavori.html", "I nostri lavori — Wrapping Creative",
      "Galleria dei lavori di Wrapping Creative: auto, racing, flotte, interni, nautica, PPF e vetri.",
@@ -426,7 +447,7 @@ import json
 <div class="btns"><a class="btn" href="https://www.instagram.com/wrappingcreative/">Instagram</a><a class="btn line" href="https://www.facebook.com/wrappingcreative">Facebook</a></div>
 </div></section>
 <section style="padding-top:clamp(40px,5vw,64px)"><div class="wrap">
-<p class="note">Anteprima: le illustrazioni vanno sostituite con le foto reali dei lavori.</p>
+<p class="note">Anteprima: le schede illustrate vanno sostituite con le foto reali dei lavori.</p>
 <div class="chips" id="gal-f"></div>
 <div id="gal"></div>
 <script type="application/json" id="gal-data">{json.dumps(gal, ensure_ascii=False)}</script>
