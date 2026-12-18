@@ -133,3 +133,15 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  }
  .header .nav a:hover,.sitehead nav.open a:hover{color:var(--acid)!important}
 }
+
+/* Paper panels on interior routes keep a real ink-on-paper contrast. */
+.wrap .section{background:var(--paper);color:var(--ink)}
+.wrap .section h2,.wrap .section h3,.wrap .section p{color:var(--ink)}
+.wrap .section h2 em{color:#7254b1}
+.wrap .section .eyebrow{color:#7254b1}
+.wrap .section .small,.wrap .section .row p{color:#615d66}
+.wrap .section .list,.wrap .section .row{border-color:#17151a40}
+.wrap .section .row b{color:#7254b1}
+.wrap .section .tile:nth-child(2){background:#17151a;color:var(--paper)}
+.wrap .section .tile:nth-child(2) h3{color:var(--paper)}
+.wrap .section .visual{background:var(--violet);color:var(--ink)}
