@@ -279,3 +279,31 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
 @media(prefers-reduced-motion:reduce){
  .laptop-screen,.laptop-base,.code-scroll,.code-cursor{animation:none!important}
 }
+
+
+/* Geometry correction: the screen ends at the hinge; the keyboard deck projects forward below it. */
+.laptop-screen{
+ top:3%;height:61%;z-index:3;
+ transform:perspective(900px) rotateY(-9deg) rotateX(4deg) rotateZ(-1.5deg) translateZ(28px);
+}
+.laptop-frame{box-shadow:inset 1px 1px 0 #ffffff35,3px 4px 0 #09080b,8px 11px 22px #000b}
+.laptop-hinge{
+ top:62%;z-index:2;
+ transform:rotateY(-7deg) rotateZ(-1.5deg) translateZ(7px)
+}
+.laptop-base{
+ top:63%;bottom:auto;height:30%;z-index:1;
+ transform:perspective(420px) rotateX(48deg) rotateZ(-1.5deg) translateZ(-5px);
+ transform-origin:top center
+}
+.keyboard-grid{top:8%;height:48%;left:11%;right:11%}
+.trackpad{top:61%;height:25%;left:35%;right:35%}
+@media(max-width:850px){
+ .laptop-screen{left:11%;width:78%;top:3%;height:61%}
+ .laptop-hinge{top:62%}
+ .laptop-base{left:6%;width:88%;top:63%;height:29%}
+}
+@media(max-width:560px){
+ .laptop-screen{left:10%;width:80%;top:3%;height:61%}
+ .laptop-base{left:4%;width:92%;top:63%;height:29%}
+}
