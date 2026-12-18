@@ -406,3 +406,19 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .code-computer .laptop-hinge{top:45.8%;height:2.9%}
  .code-computer .laptop-base{left:13.5%;width:73%;top:48.7%;height:40%}
 }
+
+
+/* Tighter hero top edge; the deck is wider than the display and meets at its hinge. */
+@media(max-width:850px){
+ .hero.hero-v2{padding-top:12px}
+ .hero-v2 .hero-copy{padding:12px 0 4vh}
+ .code-computer .laptop-base{left:11%;width:78%;top:54.5%}
+}
+@media(max-width:560px){
+ .hero.hero-v2{padding-top:8px}
+ .hero-v2 .hero-copy{padding:8px 0 3vh}
+ .code-computer .laptop-base{left:8%;width:84%;top:53.8%}
+}
+@media(max-width:360px){
+ .code-computer .laptop-base{left:9%;width:82%;top:48.7%}
+}
