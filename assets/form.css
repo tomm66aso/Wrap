@@ -72,3 +72,14 @@ html,body{background:#090a0d;color:#f2f1ec}
   linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
   background-size:64px 64px;background-position:center center}
 }
+
+/* Remove the ambient purple bloom: keep illumination contained on the object. */
+.hero .shape-stage{filter:none!important}
+.hero .shape-a{
+ box-shadow:inset -22px -28px 48px #100c3d88,inset 12px 12px 28px #ffffff38!important;
+}
+.hero .hero-art{filter:none!important}
+@media(max-width:560px){
+ .hero .shape-stage{filter:none!important}
+ .hero .hero-art{opacity:1}
+}
