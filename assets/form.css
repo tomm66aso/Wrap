@@ -83,3 +83,29 @@ html,body{background:#090a0d;color:#f2f1ec}
  .hero .shape-stage{filter:none!important}
  .hero .hero-art{opacity:1}
 }
+
+/* FORM hero art direction 02 — sculptural monogram, no sphere/orb */
+.hero .shape-stage{width:min(43vw,540px);height:min(40vw,500px);perspective:1100px;filter:none!important;display:grid;place-items:center}
+.hero .sculpture-stage{position:relative;width:100%;height:100%;display:grid;place-items:center;isolation:isolate;transform:rotate(-7deg)}
+.hero .sculpture-frame{position:absolute;inset:8% 5%;border:1px solid #ffffff24;transform:skewY(-13deg);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.hero .sculpture-frame:before,.hero .sculpture-frame:after{content:"";position:absolute;background:#d5ff3f;opacity:.9}
+.hero .sculpture-frame:before{width:34%;height:2px;top:17%;left:0}
+.hero .sculpture-frame:after{width:2px;height:28%;bottom:0;right:13%}
+.hero .sculpture-letter{position:relative;z-index:2;font:700 clamp(260px,37vw,470px)/.8 var(--display);letter-spacing:-.16em;padding-right:.16em;color:transparent;background:linear-gradient(145deg,#e1dcff 2%,#a99bff 22%,#7765ef 48%,#4b3bb8 75%,#302477 100%);background-clip:text;-webkit-background-clip:text;transform:translate(-3%,1%) skewY(-5deg);filter:drop-shadow(14px 22px 0 #302477) drop-shadow(0 28px 30px #0008)}
+.hero .sculpture-edge{position:absolute;z-index:1;width:78%;height:2px;background:linear-gradient(90deg,transparent,#d5ff3f 24%,#d5ff3f 76%,transparent);transform:rotate(-28deg) translateY(-18px);box-shadow:0 0 15px #d5ff3f55}
+.hero .sculpture-axis{position:absolute;width:1px;height:88%;background:linear-gradient(transparent,#ffffff33,transparent);transform:rotate(28deg)}
+.hero .sculpture-mark,.hero .sculpture-coordinate{position:absolute;z-index:3;font:8px var(--mono);letter-spacing:.13em;color:#a8a4c4}
+.hero .sculpture-mark{top:9%;left:8%}
+.hero .sculpture-coordinate{bottom:8%;right:5%;text-align:right;line-height:1.8}
+.hero .art-caption,.hero .art-index{z-index:4}
+.hero .shape-stage .shape,.hero .shape-stage .shape-core,.hero .shape-stage .shape-cross{display:none!important}
+@media(max-width:850px){
+ .hero .shape-stage{width:100%;height:100%;max-width:430px;max-height:400px}
+ .hero .sculpture-letter{font-size:clamp(245px,50vw,370px)}
+}
+@media(max-width:560px){
+ .hero .shape-stage{width:100%;height:100%;max-width:none;max-height:none}
+ .hero .sculpture-letter{font-size:clamp(250px,64vw,340px)}
+ .hero .sculpture-stage{transform:rotate(-7deg) scale(.96)}
+ .hero .sculpture-frame{inset:12% 2%}
+}
