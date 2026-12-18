@@ -118,3 +118,18 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .statement-body h2{font-size:clamp(42px,11vw,62px)}
  .contact{padding-left:6vw;padding-right:6vw}
 }
+
+/* Mobile navigation: clear contrast and a deliberate editorial scale */
+.header .brand,.sitehead .logo{color:var(--paper)!important}
+.header .brand span,.sitehead .logo i{color:var(--violet)!important}
+@media(max-width:850px){
+ .header .nav.open,.sitehead nav.open{background:var(--ink)!important}
+ .header .nav a,.sitehead nav.open a,.nav.open a{
+  display:block!important;color:var(--paper)!important;
+  font:500 clamp(42px,10vw,76px)/1.08 var(--display)!important;
+  letter-spacing:-.07em!important;text-transform:none!important;
+  opacity:1!important;transform:none!important;transition:none!important;
+  transition-delay:0s!important;border-bottom:1px solid #ffffff35
+ }
+ .header .nav a:hover,.sitehead nav.open a:hover{color:var(--acid)!important}
+}
