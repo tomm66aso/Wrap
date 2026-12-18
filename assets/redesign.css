@@ -386,3 +386,23 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .code-computer .laptop-hinge{top:45.8%;height:3.7%}
  .code-computer .laptop-base{top:50.2%;height:40%}
 }
+
+
+/* Match the laptop planes in width and close the hinge seam. */
+.code-computer .laptop-screen{left:14%;width:72%}
+.code-computer .laptop-hinge{left:24%;width:52%;top:47.5%;height:3%}
+.code-computer .laptop-base{left:14%;width:72%;top:50.5%;height:36%}
+@media(max-width:850px){
+ .code-computer .laptop-screen{left:16%;width:68%}
+ .code-computer .laptop-hinge{left:24%;width:52%;top:50%;height:4.5%}
+ .code-computer .laptop-base{left:16%;width:68%;top:54.5%;height:34%}
+}
+@media(max-width:560px){
+ .code-computer .laptop-screen{left:13.5%;width:73%;top:3%}
+ .code-computer .laptop-hinge{left:24%;width:52%;top:51.3%;height:2.5%}
+ .code-computer .laptop-base{left:13.5%;width:73%;top:53.8%;height:36%}
+}
+@media(max-width:360px){
+ .code-computer .laptop-hinge{top:45.8%;height:2.9%}
+ .code-computer .laptop-base{left:13.5%;width:73%;top:48.7%;height:40%}
+}
