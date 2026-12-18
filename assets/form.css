@@ -56,3 +56,19 @@ html,body{background:#090a0d;color:#f2f1ec}
 @media(max-width:850px){.hero{background:radial-gradient(ellipse at 76% 54%,#292044 0%,#11101b 28%,#090a0d 68%)}}
 @media(max-width:560px){.hero-art{opacity:.78}.hero-meta>span:last-child{display:none}.shape-stage{filter:drop-shadow(0 18px 35px #4e38ff55)}}
 @media(prefers-reduced-motion:reduce){.shape-a,.shape-b,.shape-c{animation:none}}
+
+/* Background refinement: remove the muddy violet wash and give the canvas a quiet, precise texture. */
+.hero{
+ background-color:#08090c;
+ background-image:
+  linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+ background-size:72px 72px;
+ background-position:center center;
+}
+@media(max-width:850px){
+ .hero{background-color:#08090c;background-image:
+  linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:64px 64px;background-position:center center}
+}
