@@ -422,3 +422,9 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
 @media(max-width:360px){
  .code-computer .laptop-base{left:9%;width:82%;top:48.7%}
 }
+
+
+/* Project title contrast: keep the light panel and its type unmistakable. */
+#lavori.work.section { background:#f2f0eb !important; color:#111014 !important; }
+#lavori .work-heading h2 { color:#111014 !important; }
+#lavori .work-heading h2 em { color:#62439c !important; }
