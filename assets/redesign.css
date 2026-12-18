@@ -307,3 +307,41 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .laptop-screen{left:10%;width:80%;top:3%;height:61%}
  .laptop-base{left:4%;width:92%;top:63%;height:29%}
 }
+
+
+/* Rebuild the notebook as two distinct planes joined only at the hinge. */
+.laptop-screen{
+ left:10%;top:3%;width:80%;height:auto;aspect-ratio:16/10;z-index:4;
+ transform:perspective(1100px) rotateY(-6deg) rotateZ(-1deg) translateZ(24px);
+ transform-origin:bottom center
+}
+.laptop-frame{height:100%;aspect-ratio:16/10}
+.laptop-hinge{
+ left:20%;top:50.5%;width:60%;height:4%;z-index:2;
+ border-radius:50%;background:linear-gradient(180deg,#8b8490,#34303a 52%,#141217);
+ transform:rotateZ(-1deg) translateZ(8px)
+}
+.laptop-base{
+ left:7%;top:56%;bottom:auto;width:86%;height:39%;z-index:1;
+ transform:perspective(650px) rotateX(35deg) rotateZ(-1deg) translateZ(0);
+ transform-origin:top center
+}
+.keyboard-grid{left:10%;right:10%;top:8%;height:47%;border-radius:4px;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 6.7%,#d1cbd233 6.9% 7.25%,transparent 7.5% 8.3%),
+ repeating-linear-gradient(0deg,#39343e 0 19%,#17151a 20% 25%)}
+.trackpad{left:34%;right:34%;top:61%;height:25%;border-radius:4px}
+.laptop-lip{bottom:3%;height:3px}
+@media(max-width:850px){
+ .hero-v2 .hero-art.code-computer{height:300px;min-height:300px;max-height:300px}
+ .laptop-screen{left:10%;top:3%;width:80%;height:auto;aspect-ratio:16/10}
+ .laptop-hinge{left:20%;top:60.5%;width:60%;height:3.5%}
+ .laptop-base{left:5%;top:64%;width:90%;height:31%}
+ .computer-caption{bottom:2%}
+}
+@media(max-width:560px){
+ .hero-v2 .hero-art.code-computer{height:300px;min-height:300px;max-height:300px}
+ .laptop-screen{left:10%;top:3%;width:80%;height:auto;aspect-ratio:16/10}
+ .laptop-hinge{left:20%;top:60.5%;width:60%;height:3.5%}
+ .laptop-base{left:4%;top:64%;width:92%;height:31%}
+}
