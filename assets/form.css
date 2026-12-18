@@ -167,7 +167,7 @@ html,body{background:#090a0d;color:#f2f1ec}
  .nav.open a{opacity:1;transform:none}
  .nav.open a:nth-child(1){transition-delay:.04s}.nav.open a:nth-child(2){transition-delay:.09s}.nav.open a:nth-child(3){transition-delay:.14s}
  .nav a:hover,.nav a:focus-visible{color:var(--acid)}
- body.menu-open{overflow:hidden;touch-action:none}
+ body.menu-open{overflow:hidden}
 }
 .hero h1>span{display:inline-block;animation:form-line-in .82s cubic-bezier(.2,.75,.2,1) both}
 .hero h1>span:nth-child(1){animation-delay:.08s}.hero h1>span:nth-child(2){animation-delay:.18s}.hero h1>span:nth-child(3){animation-delay:.28s}
