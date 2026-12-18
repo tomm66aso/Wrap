@@ -221,3 +221,61 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .computer-display,.code-scroll,.code-cursor{animation:none!important}
  .code-window{mask-image:linear-gradient(#000 0 100%)}
 }
+
+
+/* Open notebook silhouette: screen, hinge, shallow keyboard deck and trackpad. */
+.computer-shadow{left:10%;right:7%;bottom:8%;height:10%;filter:blur(19px)}
+.laptop-screen{position:absolute;left:13%;top:4%;width:74%;height:64%;
+ transform:perspective(900px) rotateY(-10deg) rotateX(5deg) rotateZ(-2deg);
+ transform-origin:bottom center;transform-style:preserve-3d}
+.laptop-frame{position:relative;width:100%;height:100%;padding:1.8%;border:1px solid #625c69;border-radius:9px;
+ background:linear-gradient(145deg,#45404a,#16141a 34%,#09090b 90%);
+ box-shadow:inset 1px 1px 0 #ffffff35,4px 5px 0 #09080b,10px 16px 27px #000b}
+.laptop-camera{position:absolute;top:3px;left:50%;z-index:2;width:3px;height:3px;border-radius:50%;background:#867d91}
+.laptop-camera i{position:absolute;left:8px;top:0;width:2px;height:2px;border-radius:50%;background:#3f3945}
+.laptop-frame .display-bezel{height:100%;padding:0;border:0;border-radius:4px;background:#09090b;box-shadow:none}
+.laptop-frame .display-top{height:10%;min-height:10px;padding:0 2%;align-items:center;font-size:clamp(5px,.52vw,8px)}
+.laptop-frame .code-screen{flex:1}
+.laptop-hinge{position:absolute;left:20%;top:67%;width:60%;height:3%;
+ border-radius:50%;background:linear-gradient(180deg,#817987,#242129 48%,#100f12);
+ transform:rotateY(-7deg) rotateZ(-2deg);box-shadow:0 2px 3px #0008}
+.laptop-base{position:absolute;left:8%;bottom:8%;width:84%;height:26%;
+ clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+ border:1px solid #77717d;border-radius:5px 5px 14px 14px;
+ background:linear-gradient(180deg,#514b57 0%,#29262e 22%,#17151a 75%,#3b3641 100%);
+ transform:perspective(420px) rotateX(51deg) rotateZ(-2deg);
+ transform-origin:top center;box-shadow:0 11px 22px #000a}
+.keyboard-grid{position:absolute;left:12%;right:12%;top:9%;height:43%;border:1px solid #8e879422;border-radius:3px;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 6.7%,#d1cbd222 6.9% 7.25%,transparent 7.5% 8.3%),
+ repeating-linear-gradient(0deg,#39343e 0 19%,#17151a 20% 25%);
+ box-shadow:inset 0 1px 4px #0009}
+.trackpad{position:absolute;left:36%;right:36%;top:62%;height:25%;border:1px solid #c1bbc833;
+ border-radius:3px;background:linear-gradient(145deg,#302c34,#242128)}
+.laptop-lip{position:absolute;left:2%;right:2%;bottom:3%;height:2px;border-radius:50%;
+ background:#89828e;box-shadow:0 2px 4px #0008}
+.code-window{overflow:hidden;scrollbar-width:none;scroll-behavior:auto}
+.code-scroll{animation:none!important}
+.code-line{display:block;min-height:1.62em;white-space:pre}
+.code-content{white-space:pre}
+.code-line .code-content i{color:#bf9cff;font-style:normal}
+.code-line .code-content em{color:var(--acid);font-style:normal}
+.code-line .code-content strong{color:#f4c985;font-weight:400}
+.code-line .code-comment{color:#88818e}
+.code-line .lime-code{color:var(--acid)}
+.code-cursor{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--acid);
+ animation:cursor-blink 1s steps(2,start) infinite}
+@media(max-width:850px){
+ .laptop-screen{left:11%;width:78%;height:65%;top:3%}
+ .laptop-base{left:6%;width:88%;height:25%;bottom:8%}
+ .code-scroll{font-size:clamp(7px,1.55vw,10px)}
+}
+@media(max-width:560px){
+ .laptop-screen{left:10%;width:80%;height:64%}
+ .laptop-frame{padding:2.4%;border-radius:6px}
+ .laptop-base{left:4%;width:92%;height:25%}
+ .computer-caption{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .laptop-screen,.laptop-base,.code-scroll,.code-cursor{animation:none!important}
+}
