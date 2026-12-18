@@ -4,3 +4,45 @@ let saved='it';try{saved=localStorage.getItem('form-language')||'it'}catch(e){}s
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');function closeMenu({restoreFocus=false}={}){if(!toggle||!nav)return;toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');document.body.classList.remove('menu-open');nav.setAttribute('aria-hidden','true');nav.inert=true;if(restoreFocus)toggle.focus()}function openMenu(){toggle.setAttribute('aria-expanded','true');nav.classList.add('open');document.body.classList.add('menu-open');nav.removeAttribute('aria-hidden');nav.inert=false;requestAnimationFrame(()=>nav.querySelector('a')?.focus())}if(toggle&&nav){nav.id='primary-navigation';toggle.setAttribute('aria-controls',nav.id);nav.setAttribute('aria-hidden','true');nav.inert=true;toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?closeMenu({restoreFocus:true}):openMenu());nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu()));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')closeMenu({restoreFocus:true})});document.addEventListener('click',e=>{if(toggle.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu()})}
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function reveal(){const targets=document.querySelectorAll('.statement-body,.work-heading,.case,.service,.contact-body');if(reduce){targets.forEach(el=>{el.style.opacity=1;el.style.transform='none'});return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});observer.unobserve(entry.target)}}),{threshold:.12});targets.forEach(el=>observer.observe(el))}
 window.addEventListener('load',reveal);
+const codeTargets=[...document.querySelectorAll('.code-content[data-code]')];
+if(codeTargets.length){
+  const codeCursor=document.createElement('span');codeCursor.className='code-cursor';
+  const codeWindow=document.querySelector('.code-window');
+  const reducedCodeMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const escapeCode=value=>value.replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char]));
+  const tintCode=value=>escapeCode(value)
+    .replace(/(\/\/.*$)/,'<span class="code-comment">$1</span>')
+    .replace(/\b(const|return)\b/g,'<i>$1</i>')
+    .replace(/\b(true|false)\b/g,'<em>$1</em>')
+    .replace(/“[^”]*”/g,'<strong>$&</strong>')
+    .replace(/\b(design)\b/g,'<span class="lime-code">$1</span>');
+  if(reducedCodeMotion){
+    codeTargets.forEach(target=>target.innerHTML=tintCode(target.dataset.code||''));
+  }else{
+    const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    (async()=>{
+      while(true){
+        if(document.hidden){await wait(500);continue}
+        for(const target of codeTargets){
+          const source=target.dataset.code||'';
+          target.textContent='';
+          target.parentElement.append(codeCursor);
+          for(let index=0;index<source.length;index++){
+            if(document.hidden)break;
+            target.innerHTML=tintCode(source.slice(0,index+1));
+            if(codeWindow){
+              const line=target.closest('.code-line');
+              codeWindow.scrollTop=Math.max(0,line.offsetTop+line.offsetHeight-codeWindow.clientHeight);
+            }
+            await wait(29);
+          }
+          if(!document.hidden)await wait(170);
+        }
+        if(codeWindow)codeWindow.scrollTop=0;
+        codeCursor.remove();
+        await wait(1500);
+        codeTargets.forEach(target=>target.textContent='');
+      }
+    })();
+  }
+}
