@@ -428,3 +428,124 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
 #lavori.work.section { background:#f2f0eb !important; color:#111014 !important; }
 #lavori .work-heading h2 { color:#111014 !important; }
 #lavori .work-heading h2 em { color:#62439c !important; }
+
+
+/* Unified laptop geometry and an opening sequence for the homepage. */
+.code-computer .computer-scene{
+ container-type:inline-size;
+ transform-style:preserve-3d!important;
+}
+.code-computer .laptop-screen{
+ left:15%;top:3%;width:70%;height:auto;aspect-ratio:16/10;z-index:4;
+ transform-origin:50% 100%;transform-style:preserve-3d;
+ transform:rotateX(0deg) rotateY(-4deg) rotateZ(-.7deg) translateZ(5px);
+ transition:transform 1.65s cubic-bezier(.22,1,.36,1);
+}
+.js .code-computer .computer-scene:not(.is-open) .laptop-screen{
+ transform:rotateX(180deg) rotateY(-4deg) rotateZ(-.7deg) translateZ(5px);
+}
+.code-computer .computer-scene.is-open .laptop-screen{
+ transform:rotateX(0deg) rotateY(-4deg) rotateZ(-.7deg) translateZ(5px);
+}
+.code-computer .laptop-frame{
+ position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
+ padding:2%;border-radius:9px;transform:translateZ(1px);
+ backface-visibility:hidden;
+}
+.code-computer .laptop-lid-back{
+ position:absolute;inset:0;z-index:1;display:grid;place-items:center;
+ overflow:hidden;border:1px solid #625c69;border-radius:9px;
+ background:radial-gradient(ellipse at 50% 42%,#322d37 0%,#201d25 52%,#121115 100%);
+ box-shadow:inset 1px 1px 0 #ffffff35,inset 0 -12px 24px #0005,4px 5px 0 #09080b,10px 15px 25px #000a;
+ transform:rotateX(180deg) translateZ(2px);backface-visibility:hidden;
+}
+.code-computer .laptop-lid-back:before{
+ content:"";position:absolute;inset:8px;border:1px solid #ffffff0b;border-radius:5px;pointer-events:none;
+}
+.code-computer .laptop-lid-mark{
+ position:relative;font:700 clamp(16px,2.1vw,26px)/1 var(--display);
+ letter-spacing:-.12em;color:#f2f1ec;
+}
+.code-computer .laptop-lid-mark>span{display:inline-block;transform:rotate(35deg);color:#9b76ea}
+.code-computer .laptop-lid-mark sup{margin-left:.22em;vertical-align:top;font:8px var(--mono);letter-spacing:0}
+.code-computer .laptop-lid-signature{
+ position:absolute;left:8%;right:8%;bottom:7%;color:#8f8995;
+ font:clamp(5px,.52vw,7px) var(--mono);letter-spacing:.16em;text-align:center;
+}
+.code-computer .laptop-hinge{
+ left:17%;width:66%;height:2.2%;z-index:2;top:calc(3% + 43.75cqw);
+ border-radius:999px;background:linear-gradient(180deg,#9b95a0 0%,#4a4550 35%,#211f25 72%,#100f12);
+ box-shadow:0 2px 3px #0009,inset 0 1px 0 #ffffff30;transform:rotateZ(-.7deg) translateZ(2px);
+}
+.code-computer .laptop-base{
+ left:11%;width:78%;top:calc(5.2% + 43.75cqw);
+ height:calc(92% - 5.2% - 43.75cqw);bottom:auto;z-index:1;
+ clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
+ border:1px solid #6b6571;border-radius:5px 5px 15px 15px;
+ background:linear-gradient(180deg,#55505b 0%,#37333c 7%,#211e25 20%,#17151a 76%,#3e3944 100%);
+ transform:perspective(1000px) rotateX(13deg) rotateZ(-.7deg)!important;
+ transform-origin:top center;box-shadow:inset 0 1px 0 #ffffff45,0 6px 0 #09080b,0 18px 24px #000a;
+}
+.code-computer .keyboard-grid{
+ left:9%;right:9%;top:8%;height:47%;border:1px solid #d5cedd18;border-radius:4px;
+ background:repeating-linear-gradient(90deg,transparent 0 6.7%,#d1cbd233 6.9% 7.25%,transparent 7.5% 8.3%),repeating-linear-gradient(0deg,#39343e 0 19%,#17151a 20% 25%);
+ box-shadow:inset 0 1px 4px #0009;
+}
+.code-computer .trackpad{
+ left:35%;right:35%;top:62%;height:23%;border:1px solid #c1bbc83c;border-radius:4px;
+ background:linear-gradient(145deg,#302c34,#242128);box-shadow:inset 0 1px 0 #ffffff0d;
+}
+.code-computer .laptop-lip{
+ left:2%;right:2%;bottom:3%;height:3px;border-radius:50%;
+ background:linear-gradient(90deg,#544e5a,#aaa3ae 50%,#544e5a);box-shadow:0 2px 4px #0008;
+}
+@supports (width:1cqw){
+ .code-computer .laptop-screen{left:15cqw;width:70cqw}
+ .code-computer .laptop-hinge{left:17cqw;width:66cqw;top:calc(3% + 43.75cqw)}
+ .code-computer .laptop-base{left:11cqw;width:78cqw;top:calc(5.2% + 43.75cqw);height:calc(92% - 5.2% - 43.75cqw)}
+ .code-computer .keyboard-grid{left:9cqw;right:9cqw}
+}
+@media(max-width:850px){
+ .hero-v2 .hero-art.code-computer{height:clamp(300px,83vw,520px);min-height:clamp(300px,83vw,520px);max-height:520px}
+ .code-computer .laptop-screen{left:17.5%;width:65%}
+ .code-computer .laptop-hinge{left:19%;width:62%;top:calc(3% + 40.625cqw)}
+ .code-computer .laptop-base{left:9%;width:82%;top:calc(5.2% + 40.625cqw);height:calc(92% - 5.2% - 40.625cqw)}
+ .code-computer .keyboard-grid{left:8%;right:8%;top:7%;height:46%}
+ .code-computer .trackpad{left:34%;right:34%;top:61%;height:23%}
+}
+@supports (width:1cqw){
+ @media(max-width:850px){
+  .code-computer .laptop-screen{left:17.5cqw;width:65cqw}
+  .code-computer .laptop-hinge{left:19cqw;width:62cqw;top:calc(3% + 40.625cqw)}
+  .code-computer .laptop-base{left:9cqw;width:82cqw;top:calc(5.2% + 40.625cqw);height:calc(92% - 5.2% - 40.625cqw)}
+  .code-computer .keyboard-grid{left:8cqw;right:8cqw}
+ }
+}
+@media(max-width:560px){
+ .hero-v2 .hero-art.code-computer{height:clamp(300px,83vw,520px);min-height:clamp(300px,83vw,520px);max-height:520px}
+ .code-computer .laptop-screen{left:13.5%;width:73%}
+ .code-computer .laptop-hinge{left:15.5%;width:69%;top:calc(3% + 45.625cqw)}
+ .code-computer .laptop-base{left:8%;width:84%;top:calc(5.2% + 45.625cqw);height:calc(92% - 5.2% - 45.625cqw)}
+ .code-computer .laptop-frame,.code-computer .laptop-lid-back{border-radius:7px}
+ .code-computer .laptop-frame{padding:2.4%}
+ .code-computer .laptop-lid-back:before{inset:6px;border-radius:4px}
+ .code-computer .laptop-lid-signature{font-size:5px}
+ .code-computer .keyboard-grid{left:7%;right:7%;top:7%;height:46%}
+ .code-computer .trackpad{left:33%;right:33%;top:61%;height:24%}
+}
+@supports (width:1cqw){
+ @media(max-width:560px){
+  .code-computer .laptop-screen{left:13.5cqw;width:73cqw}
+  .code-computer .laptop-hinge{left:15.5cqw;width:69cqw;top:calc(3% + 45.625cqw)}
+  .code-computer .laptop-base{left:8cqw;width:84cqw;top:calc(5.2% + 45.625cqw);height:calc(92% - 5.2% - 45.625cqw)}
+  .code-computer .keyboard-grid{left:7cqw;right:7cqw}
+ }
+}
+@media(max-width:360px){
+ .code-computer .laptop-lid-signature{letter-spacing:.1em}
+ .code-computer .laptop-base{border-radius:4px 4px 11px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .code-computer .laptop-screen{transition:none!important}
+ .code-computer .computer-scene.is-open .laptop-screen{transform:rotateX(0deg) rotateY(-4deg) rotateZ(-.7deg) translateZ(5px)}
+}

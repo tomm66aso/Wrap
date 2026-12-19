@@ -5,6 +5,25 @@ const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function reveal(){const targets=document.querySelectorAll('.statement-body,.work-heading,.case,.service,.contact-body');if(reduce){targets.forEach(el=>{el.style.opacity=1;el.style.transform='none'});return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});observer.unobserve(entry.target)}}),{threshold:.12});targets.forEach(el=>observer.observe(el))}
 window.addEventListener('load',reveal);
 const codeTargets=[...document.querySelectorAll('.code-content[data-code]')];
+const laptopScene=document.querySelector('.computer-scene');
+const laptopScreen=document.querySelector('.laptop-screen');
+const reducedCodeMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let laptopOpened=Promise.resolve();
+if(laptopScene&&laptopScreen){
+ if(reducedCodeMotion){
+  laptopScene.classList.add('is-open');
+ }else{
+  laptopOpened=new Promise(resolve=>{
+   let finished=false;
+   const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);resolve()};
+   const fallback=setTimeout(finish,3000);
+   laptopScreen.addEventListener('transitionend',event=>{
+    if(event.propertyName==='transform')finish();
+   },{once:true});
+   setTimeout(()=>laptopScene.classList.add('is-open'),850);
+  });
+ }
+}
 if(codeTargets.length){
   const codeCursor=document.createElement('span');codeCursor.className='code-cursor';
   const codeWindow=document.querySelector('.code-window');
@@ -21,6 +40,7 @@ if(codeTargets.length){
   }else{
     const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     (async()=>{
+      await laptopOpened;
       while(true){
         if(document.hidden){await wait(500);continue}
         for(const target of codeTargets){
