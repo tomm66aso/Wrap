@@ -44,11 +44,12 @@ if(box){const C={rx:57,rz:-36,lid:0,lift:0,on:0},O={rx:63,rz:-21,lid:104,lift:-4
   const set=v=>{const s=box.style;s.setProperty('--rx',v.rx.toFixed(2)+'deg');s.setProperty('--rz',v.rz.toFixed(2)+'deg');s.setProperty('--lid',v.lid.toFixed(2)+'deg');s.setProperty('--lift',v.lift.toFixed(2)+'cqh');s.setProperty('--on',v.on.toFixed(3))};
   const lerp=(a,b,t)=>a+(b-a)*t,io3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back=t=>1+2.25*Math.pow(t-1,3)+1.25*Math.pow(t-1,2);
   const pose=p=>{const cam=io3(Math.min(1,p*1.15)),l=Math.max(0,Math.min(1,(p-.12)/.78));return{rx:lerp(C.rx,O.rx,cam),rz:lerp(C.rz,O.rz,cam),lift:lerp(C.lift,O.lift,cam),lid:lerp(C.lid,O.lid,back(l)),on:Math.max(0,Math.min(1,(l-.45)/.4))}};
-  if(RM)set(O);else{set(C);let mx=0,my=0,tx=0,ty=0,live=true,done=false,t0=0;
+  if(RM)set(O);else{set(C);let mx=0,my=0,tx=0,ty=0,live=true,done=false,t0=0,sc=0;
     const delay=document.documentElement.classList.contains('seen')?450:1700;
     opened=new Promise(res=>{const start=performance.now()+delay,D=2300;
       const loop=now=>{if(live){const p=Math.max(0,Math.min(1,(now-start)/D)),v=pose(p);if(p>=1&&!done){done=true;t0=now;res()}
-          tx+=(mx-tx)*.06;ty+=(my-ty)*.06;v.rz+=tx*7+(done?Math.sin((now-t0)/2200)*1.2:0);v.rx+=-ty*4;v.lift+=done?Math.sin((now-t0)/1700)*.6:0;set(v)}
+          tx+=(mx-tx)*.06;ty+=(my-ty)*.06;v.rz+=tx*7+(done?Math.sin((now-t0)/2200)*1.2:0);v.rx+=-ty*4;v.lift+=done?Math.sin((now-t0)/1700)*.6:0;
+          const hh=box.closest('.hh'),ps=hh?Math.max(0,Math.min(1,scrollY/(hh.offsetHeight*.85))):0;sc+=(ps-sc)*.12;if(sc>.001){v.lid*=1-sc*.97;v.lift+=sc*22;v.rz+=sc*24;v.rx-=sc*6;v.on*=1-sc}set(v)}
         requestAnimationFrame(loop)};requestAnimationFrame(loop)});
     box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
     box.addEventListener('pointerleave',()=>{mx=0;my=0});
@@ -58,12 +59,12 @@ if(box){const C={rx:57,rz:-36,lid:0,lift:0,on:0},O={rx:63,rz:-21,lid:104,lift:-4
 const lines=$$('.code-content[data-code]');
 if(lines.length){const cur=document.createElement('span');cur.className='code-cursor';
   const esc=v=>v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  const tint=v=>esc(v).replace(/(\/\/.*$)/,'<span class="code-comment">$1</span>').replace(/\b(const|return)\b/g,'<i>$1</i>').replace(/\b(true|false)\b/g,'<em>$1</em>').replace(/“[^”]*”|&quot;[^&]*&quot;|"[^"]*"/g,'<strong>$&</strong>').replace(/\b(design)\b/g,'<span class="lime-code">$1</span>');
+  const tint=v=>{if(/^\s*\/\//.test(v))return '<span class="code-comment">'+esc(v)+'</span>';return esc(v).replace(/"[^"]*"?/g,'<strong>$&</strong>').replace(/\b(const|return)\b/g,'<i>$1</i>').replace(/\b(true|false)\b/g,'<em>$1</em>').replace(/\b(design)\b/g,'<span class="lime-code">$1</span>')};
   if(RM)lines.forEach(t=>t.innerHTML=tint(t.dataset.code));
   else{const wait=ms=>new Promise(r=>setTimeout(r,ms));
     (async()=>{await opened;for(;;){for(const t of lines){const s=t.dataset.code;t.textContent='';t.parentElement.append(cur);
-          for(let i=0;i<s.length;i++){t.innerHTML=tint(s.slice(0,i+1));await wait(document.hidden?400:30)}await wait(170)}
-        await wait(2600);lines.forEach(t=>t.textContent='')}})()}}
+          for(let i=0;i<s.length;i++){t.innerHTML=tint(s.slice(0,i+1));await wait(document.hidden?400:22)}await wait(140)}
+        await wait(1800);if(box){box.dataset.screen='noi';await wait(4200);box.dataset.screen='tg';await wait(3600);box.dataset.screen='code'}lines.forEach(t=>t.textContent='');await wait(400)}})()}}
 
 /* ---- contact form → Supabase (t-lifeo · form_richieste, insert-only) ---- */
 const f=$('#cf');
@@ -80,4 +81,34 @@ if(f){const SB='https://qpcvabkbjtvgqxsfjvup.supabase.co/rest/v1/form_richieste'
       if(!r.ok)throw new Error(r.status);wrap.classList.add('sent');f.reset();say('');window.scrollTo({top:wrap.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
     catch(err){say(en?'Something went wrong. Write to t.porro@yahoo.com or on WhatsApp.':'Qualcosa non ha funzionato. Scrivi a t.porro@yahoo.com o su WhatsApp.',true)}
     finally{btn.disabled=false}})}
+
+/* ===== v3.1 ===== */
+{
+const $$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* line-by-line heading reveals */
+const heads=$$('.sh h2,.big,.cta h2,.ph h1,.nextc h2,.two h2');
+const split=el=>{const mk=()=>{const w=document.createElement('span');w.className='wd';const i=document.createElement('span');w.append(i);return[w,i]};
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){if(c.__glued)return;const parts=c.textContent.split(/(\s+)/);const fr=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p))fr.append(p);else{const[w,i]=mk();i.textContent=p;fr.append(w)}});c.replaceWith(fr)}
+    else if(c.nodeType===1&&/^(EM|I|STRONG|B)$/.test(c.tagName)){const[w,i]=mk();c.replaceWith(w);i.append(c);const nx=w.nextSibling;if(nx&&nx.nodeType===3){const m=nx.textContent.match(/^\S+/);if(m){i.append(m[0]);nx.textContent=nx.textContent.slice(m[0].length)}}}
+    else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el);el.classList.add('lr')};
+const lines=el=>{let top=null,l=-1;$$('.wd',el).forEach(w=>{if(!w.offsetParent)return;const t=w.offsetTop;if(top===null||Math.abs(t-top)>4){l++;top=t}w.style.setProperty('--l',l)})};
+if(!RM){heads.forEach(h=>{h.classList.remove('rv');split(h)});
+  const go=()=>heads.forEach(lines);(document.fonts?document.fonts.ready:Promise.resolve()).then(go);addEventListener('form-lang',go);addEventListener('resize',go);
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});heads.forEach(h=>ob.observe(h))}
+/* scroll-driven: portal, parallax, giant drift */
+const portal=document.querySelector('.portal-sec'),pars=$$('[data-par]'),giants=$$('.giant p');
+if(!RM&&(portal||pars.length||giants.length)){let tick=false;
+  const upd=()=>{tick=false;const vh=innerHeight;
+    if(portal){const r=portal.getBoundingClientRect(),span=portal.offsetHeight-vh,p=Math.max(0,Math.min(1,-r.top/span));
+      const el=portal.querySelector('.portal'),need=Math.hypot(innerWidth,vh)/Math.min(el.offsetWidth,el.offsetHeight)*1.15;
+      const e=p<.08?0:Math.pow((p-.08)/.92,2.2);portal.style.setProperty('--s',(1+e*(need-1)).toFixed(4));portal.style.setProperty('--p',p.toFixed(3))}
+    pars.forEach(el=>{const r=el.getBoundingClientRect(),d=r.top+r.height/2-vh/2;el.style.translate='0 '+Math.max(-60,Math.min(60,d*parseFloat(el.dataset.par))).toFixed(1)+'px'});
+    giants.forEach(g=>{const r=g.getBoundingClientRect(),d=(r.top-vh)/(vh+r.height);g.style.setProperty('--gx',(d*28).toFixed(2)+'vw')})};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
+/* business card tilt */
+const bc=document.querySelector('.bcard');
+if(bc&&!RM){const c=bc.querySelector('.c');bc.addEventListener('pointermove',e=>{const r=bc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*28).toFixed(1)+'deg');c.style.setProperty('--rx',(-y*20).toFixed(1)+'deg');c.style.setProperty('--sh',(x*120).toFixed(0)+'%')});
+  bc.addEventListener('pointerleave',()=>{c.style.removeProperty('--ry');c.style.removeProperty('--rx');c.style.removeProperty('--sh')})}
+}
 })();

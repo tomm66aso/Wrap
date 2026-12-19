@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "4"
+V = "5"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -52,7 +52,7 @@ def foot(depth=""):
 <div class="say">{T("Hai un’idea?<br><em>Parliamone.</em>", "Got an idea?<br><em>Let’s talk.</em>")}<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA}">WhatsApp · +39 392 340 5026</a></div>
 <div><h4>{T("Pagine", "Pages")}</h4><ul><li><a href="{depth}index.html">Home</a></li><li><a href="{depth}studio.html">Studio</a></li><li><a href="{depth}servizi.html">{T("Servizi", "Services")}</a></li><li><a href="{depth}progetti.html">{T("Progetti", "Work")}</a></li><li><a href="{depth}contatti.html">{T("Contatti", "Contact")}</a></li></ul></div>
 <div><h4>{T("Offerte", "Offers")}</h4><ul><li><a href="{depth}servizi.html#offerte">Landing page</a></li><li><a href="{depth}servizi.html#offerte">{T("Sito su misura", "Custom website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Brand + sito", "Brand + website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Prodotti digitali", "Digital products")}</a></li></ul></div>
-<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
+<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">Noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
 </div>
 <a class="huge" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
 <div class="legal"><span>FORM® — © <span data-year>2026</span> · {T("Studio creativo indipendente · Italia / ovunque", "Independent creative studio · Italy / everywhere")}</span><span>{T("Non seguiamo le forme. Le creiamo.", "We don’t follow forms. We create them.")}</span></div>
@@ -63,13 +63,20 @@ def foot(depth=""):
 </html>
 """
 
-def hero(lbl_l, lbl_r, h1, lead, idx=""):
+def hero(lbl_l, lbl_r, h1, lead, idx="", vis=""):
+    top = f'<div class="hg"><div><span class="lbl">{lbl_l}</span><h1>{h1}</h1></div>{vis}</div>' if vis else f'<span class="lbl">{lbl_l}</span><h1>{h1}</h1>'
     return f'''<section class="ph"><div class="in">
-<span class="lbl">{lbl_l}</span>
-<h1>{h1}</h1>
+{top}
 <div class="foot"><p class="lead">{lead}</p><div class="idx">{idx}</div></div>
 </div></section>
 '''
+
+def giant(text, cls=""):
+    return f'<section class="giant {cls}" aria-hidden="true"><p>{text}</p></section>'
+
+NOIART = '<div class="glow"></div><div class="phone p1" data-par=".06"><img src="{d}img/noi/home.webp" alt="" loading="lazy"></div><div class="phone p2" data-par=".05"><img src="{d}img/noi/story.webp" alt="" loading="lazy"></div>'
+def noiart(d=""):
+    return NOIART.replace("{d}", d)
 
 def cta(depth="", h=None, p=None):
     h = h or T("Hai qualcosa<br>in <em>mente?</em>", "Got something<br>in <em>mind?</em>")
@@ -91,13 +98,27 @@ def write(path, html):
 
 MQ = '<div class="mq" aria-hidden="true"><div>' + "".join("<span>" + "".join(f"{w}<i></i>" for w in ["Strategia", "<em>Identità</em>", "Web design", "Prodotti digitali", "<em>Motion</em> &amp; 3D", "Tecnologia creativa"]) + "</span>" for _ in (0, 1)) + "</div></div>"
 
+
+RINGVIZ = '<div class="hobj ringviz" aria-hidden="true"><div class="r r2"></div><div class="r"></div><div class="dot"></div></div>'
+def fanviz():
+    names = [T("Strategia", "Strategy"), T("Identità", "Identity"), "Web", T("Tecnologia creativa", "Creative tech"), T("Prodotti", "Products")]
+    return '<div class="hobj fan" aria-hidden="true">' + "".join(f'<div class="fc" style="--i:{k}"><span>0{k+1}</span><b>{n}</b></div>' for k, n in enumerate(names)) + '</div>'
+def coversviz():
+    return ('<div class="hobj covers" aria-hidden="true">'
+        '<div class="cv"><div class="art tg"><div class="orbit"></div><div class="w" style="font-size:clamp(34px,4.4vw,70px)">TRADE<br><em>beyond</em><br>NOISE.</div></div></div>'
+        f'<div class="cv"><div class="art nreal"><div class="phone" style="position:absolute;width:52%;left:24%;top:12%"><img src="img/noi/home.webp" alt=""></div></div></div>'
+        '<div class="cv"><div class="art lab"><div class="gridl"></div><div class="cube" style="width:44%"><span style="font-size:clamp(34px,4vw,64px)">F</span></div></div></div></div>')
+def bcardviz():
+    return (f'<div class="hobj bcard" aria-hidden="true"><div class="c"><div class="ring"></div><span class="flogo">{LOGO}</span>'
+        f'<div class="k"><b>WhatsApp</b> +39 392 340 5026<br><b>Email</b> {EMAIL}<br><b>{T("Studio", "Studio")}</b> {T("Italia / ovunque", "Italy / everywhere")}</div></div></div>')
+
 # ======================================================== STUDIO
 write("studio.html", head("studio.html", "Studio — FORM®", "The studio — FORM®", "FORM è uno studio creativo indipendente: un team snello, una rete di specialisti e un metodo chiaro per dare forma a brand e prodotti digitali.") +
 hero(T("Lo studio", "The studio"), "FORM® / EST. 2026",
      T("Uno studio<br>indipendente.<br><em>Per scelta.</em>", "An independent<br>studio.<br><em>By choice.</em>"),
      T("Un team snello, una rete di specialisti e un’idea chiara: la forma è una scelta strategica. Lavoriamo vicino a chi costruisce qualcosa di nuovo e trasformiamo visioni in identità, prodotti ed esperienze.",
        "A small core team, a trusted network of specialists and one clear idea: form is a strategic choice. We work closely with people building something new and turn visions into identities, products and experiences."),
-     f'<a href="#principi">{T("Principi", "Principles")}</a><a href="#metodo">{T("Metodo", "Method")}</a><a href="#discipline">{T("Discipline", "Disciplines")}</a>') +
+     f'<a href="#principi">{T("Principi", "Principles")}</a><a href="#metodo">{T("Metodo", "Method")}</a><a href="#discipline">{T("Discipline", "Disciplines")}</a>', vis=RINGVIZ) +
 f'''<section><div class="in">
 <p class="big rv">{T("Piccoli per scelta. <em>Precisi</em> per metodo. Ogni progetto ha le persone giuste, non le più numerose.", "Small by choice. <em>Precise</em> by method. Every project gets the right people, not the most people.")}</p>
 <div class="facts rv">
@@ -106,7 +127,7 @@ f'''<section><div class="in">
 <div><b>IT / EN</b><span>{T("lavoriamo in italiano e in inglese", "we work in Italian and English")}</span></div>
 <div><b>{T("Ovunque", "Anywhere")}</b><span>{T("base in Italia, collaborazioni da remoto", "based in Italy, collaborating remotely")}</span></div>
 </div></div></section>
-{MQ}
+{giant(T('Piccoli <span class="o">per scelta</span>.', 'Small <span class="o">by choice</span>.'))}
 <section class="paper" id="principi"><div class="in">
 <div class="sh"><span class="lbl">{T("Principi", "Principles")}</span><div><h2>{T("Cinque idee che<br>guidano <em>ogni</em> scelta.", "Five ideas behind<br><em>every</em> decision.")}</h2></div></div>
 <div class="plist">
@@ -132,7 +153,7 @@ f'''<section><div class="in">
 <div class="sh"><span class="lbl">{T("Dal nostro ecosistema", "From our ecosystem")}</span><div><h2>{T("Progetti con una <em>ragione</em>.", "Work with a <em>reason</em>.")}</h2><p><a class="under" href="progetti.html">{T("Tutti i progetti", "All work")} ↗</a></p></div></div>
 <div class="fmt" style="grid-template-columns:1fr 1fr">
 <a class="art tg rv" href="case-study/traderguardians.html" style="text-decoration:none"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>TraderGuardians</span><span class="go"><b>↗</b></span></div></a>
-<a class="art nz rv" href="case-study/noi.html" style="text-decoration:none"><div class="t"><span>NOI / 002</span><span>App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>noi®</span><span class="go"><b>↗</b></span></div></a>
+<a class="art nreal rv" href="case-study/noi.html" style="text-decoration:none"><div class="t"><span>NOI / 002</span><span>App</span></div>{noiart()}<div class="b"><span>Noi</span><span class="go"><b>↗</b></span></div></a>
 </div></div></section>
 ''' + cta() + foot())
 
@@ -188,8 +209,9 @@ write("servizi.html", head("servizi.html", "Servizi — FORM®", "Services — F
 hero(T("Servizi", "Services"), T("Dall’idea alla realtà", "From idea to reality"),
      T("Diamo forma<br>alle <em>possibilità.</em>", "We give shape<br>to <em>possibilities.</em>"),
      T("Cinque competenze che lavorano come un unico sistema. Puoi chiederci una sola cosa o tutto il percorso: dalla strategia al prodotto online.", "Five capabilities working as one system. Ask us for a single piece or the whole journey: from strategy to a live product."),
-     "".join(f'<a href="#s{n}">{n} {t}</a>' for n, t, *_ in SV)) +
+     "".join(f'<a href="#s{n}">{n} {t}</a>' for n, t, *_ in SV), vis=fanviz()) +
 f'<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">{svc_html}</div></section>' +
+giant(T('Dall’idea <span class="o">al lancio</span>.', 'From idea <span class="o">to launch</span>.')) +
 f'<section id="offerte"><div class="in">{offers_block()}</div></section>' +
 f'''<section class="paper"><div class="in">
 <div class="sh"><span class="lbl">{T("Formati", "Formats")}</span><div><h2>{T("Tre modi per<br>lavorare <em>insieme</em>.", "Three ways to<br>work <em>together</em>.")}</h2><p class="mute">{T("Scegliamo il formato in base a quello che serve davvero, non a un pacchetto standard.", "We pick the format around what you actually need, not a standard package.")}</p></div></div>
@@ -213,7 +235,7 @@ f'''<section class="paper"><div class="in">
 write("progetti.html", head("progetti.html", "Progetti — FORM®", "Work — FORM®", "Progetti dell’ecosistema FORM: TraderGuardians, noi ed esperimenti di forma.") +
 hero(T("Progetti", "Work"), T("Selezione 2026", "Selection 2026"),
      T("Progetti con<br>una <em>ragione</em><br>d’essere.", "Work with<br>a <em>reason</em><br>to exist."),
-     T("Ogni progetto nasce da una domanda precisa. Qui raccontiamo il problema, le scelte e il sistema che abbiamo costruito per rispondere.", "Every project starts from a precise question. Here we share the problem, the choices and the system we built to answer it.")) +
+     T("Ogni progetto nasce da una domanda precisa. Qui raccontiamo il problema, le scelte e il sistema che abbiamo costruito per rispondere.", "Every project starts from a precise question. Here we share the problem, the choices and the system we built to answer it."), vis=coversviz()) +
 f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 <a class="proj" href="case-study/traderguardians.html">
 <div class="art tg rv"><div class="t"><span>TG / 001</span><span>Fintech — Digital product</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div>
@@ -222,10 +244,10 @@ f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Strategia di prodotto · Identità digitale · UX/UI", "Product strategy · Digital identity · UX/UI")}</dd><dt>{T("Tipo", "Type")}</dt><dd>{T("Progetto dell’ecosistema FORM", "FORM ecosystem project")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
 <a class="proj" href="case-study/noi.html">
-<div class="art nz rv"><div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div>
-<div class="rv"><span class="lbl">02 / {T("Brand experience · App", "Brand experience · App")}</span><h3 style="margin-top:20px">noi<em>®</em></h3>
+<div class="art nreal rv"><div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div>{noiart()}<div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div>
+<div class="rv"><span class="lbl">02 / {T("Brand experience · App", "Brand experience · App")}</span><h3 style="margin-top:20px">Noi<em>.</em></h3>
 <p class="q">{T("Come creare uno spazio digitale che faccia sentire due persone più vicine, ogni giorno?", "How do you create a digital space that makes two people feel closer, every day?")}</p>
-<dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Brand strategy · Identità · Product design", "Brand strategy · Identity · Product design")}</dd><dt>{T("Stato", "Status")}</dt><dd>{T("Pre-lancio", "Pre-launch")}</dd></dl>
+<dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Brand strategy · Identità · Product design", "Brand strategy · Identity · Product design")}</dd><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
 <div class="proj" style="cursor:default">
 <div class="art lab rv"><div class="t"><span>LAB / 003</span><span>Creative technology</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div>
@@ -234,6 +256,7 @@ f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>3D · Motion · Web</dd><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl></div></div>
 <p class="mute rv" style="margin-top:40px;font-size:15px">{T("Progetti e concept dell’ecosistema FORM. Nuovi casi studio sono in preparazione.", "Projects and concepts from the FORM ecosystem. More case studies are on the way.")}</p>
 </div></section>
+{giant(T('Ogni progetto, <span class="o">una forma</span>.', 'Every project, <span class="o">a shape</span>.'))}
 ''' + cta() + foot())
 
 # ======================================================== CONTATTI
@@ -243,7 +266,7 @@ OFFER_OPTS = "".join(f'<option value="{v}">{n}</option>' for v, n in [("", "—"
 write("contatti.html", head("contatti.html", "Contatti — FORM®", "Contact — FORM®", "Racconta a FORM il tuo progetto: scrivi a t.porro@yahoo.com, su WhatsApp o compila il modulo.") +
 hero(T("Contatti", "Contact"), "",
      T("Parliamo del<br>tuo <em>progetto.</em>", "Let’s talk about<br>your <em>project.</em>"),
-     T("Raccontaci cosa vuoi cambiare, costruire o immaginare. Compila il modulo, scrivici su WhatsApp o per email: rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you want to change, build or imagine. Fill in the form, message us on WhatsApp or by email: we reply with questions, a direction and next steps.")) +
+     T("Raccontaci cosa vuoi cambiare, costruire o immaginare. Compila il modulo, scrivici su WhatsApp o per email: rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you want to change, build or imagine. Fill in the form, message us on WhatsApp or by email: we reply with questions, a direction and next steps."), vis=bcardviz()) +
 f"""<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
 <div>
 <form class="cform" id="cf" novalidate>
@@ -268,6 +291,7 @@ f"""<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
 <div><b>{T("Lingue", "Languages")}</b><span>{T("Italiano · English", "Italian · English")}</span></div>
 </aside>
 </div></section>
+{giant(T('Ciao<em>.</em> <span class="o">Scrivici</span>.', 'Hello<em>.</em> <span class="o">Write to us</span>.'))}
 <section class="paper"><div class="in">
 <div class="sh"><span class="lbl">{T("Dopo il messaggio", "After you write")}</span><div><h2>{T("Cosa succede <em>dopo</em>.", "What happens <em>next</em>.")}</h2></div></div>
 <div class="next3 rv">
@@ -319,23 +343,47 @@ case("case-study/traderguardians.html", "TraderGuardians — FORM® Case study",
      [(T("Segnale", "Signal"), "#d5ff3f", "#111014"), (T("Sistema", "System"), "#62439c", "#f2f0eb"), (T("Fondo", "Ground"), "#111014", "#f2f0eb"), (T("Carta", "Paper"), "#f2f0eb", "#111014")],
      f'<div style="background:var(--ink);color:var(--paper)"><span class="lbl">Space Grotesk</span><span class="aa">Aa</span></div><div style="background:var(--acid);color:var(--ink)"><span class="lbl">DM Mono</span><span style="font:500 clamp(18px,2vw,26px)/1.5 var(--mono)">BUY / HOLD / WAIT<br>RISK 0.5R · SL 12</span></div>',
      [(T("Oggi", "Today"), T("Tre segnali.<br>Non trenta.", "Three signals.<br>Not thirty."), "#d5ff3f", "#111014"), ("Journal", T("Perché sei<br>entrato?", "Why did you<br>enter?"), "#1a1820", "#f2f0eb"), (T("Regole", "Rules"), T("La tua<br>disciplina, <em>visibile</em>.", "Your discipline,<br><em>visible</em>."), "#62439c", "#f2f0eb")],
-     ("noi.html", "noi<em>®</em>"))
+     ("noi.html", "Noi<em>.</em>"))
 
-case("case-study/noi.html", "noi — FORM® Case study", "noi — FORM® Case study", "noi: brand strategy, identità e product design per un’app che rende più intenzionale la vita di coppia.",
-     T("Relazioni · Brand experience", "Relationships · Brand experience"), "noi<em>®</em>",
-     T("Un piccolo universo da condividere in due: un’esperienza digitale pensata per rendere più intenzionale la vita di coppia.", "A small universe to share between two: a digital experience designed to make life as a couple more intentional."),
-     ("nz", '<div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="sun" style="left:18%;width:14%"></div><div class="ph5" style="width:16%"></div><div class="b"><span>' + T("Un universo da vivere in due", "A universe for two") + '</span><span>2026</span></div>'),
-     [(T("Settore", "Sector"), T("Relazioni", "Relationships")), (T("Ambito", "Scope"), "Brand experience · App"), (T("Servizi", "Services"), "Brand strategy · Identity · Product design"), (T("Stato", "Status"), T("Pre-lancio", "Pre-launch"))],
-     [("", T("La sfida", "The challenge"), T("Creare uno spazio <em>condiviso</em>.", "Creating a <em>shared</em> space."),
-       "<p>" + T("Le app per coppie spesso sembrano strumenti: calendari, liste, promemoria. Mancava un luogo che parlasse davvero di “noi”, caldo e personale, da aprire con piacere.", "Couple apps often feel like tools: calendars, lists, reminders. What was missing was a place that truly spoke of “us”, warm and personal, a joy to open.") + "</p>"),
-      ("paper", T("L’approccio", "The approach"), T("La vicinanza diventa <em>interazione</em>.", "Closeness becomes <em>interaction</em>."),
-       "<p>" + T("Un’identità calda e contemporanea accompagna un prodotto semplice da esplorare. Linguaggio, interfaccia e contenuti lavorano insieme per far sentire ogni coppia a casa.", "A warm, contemporary identity meets a product that’s effortless to explore. Language, interface and content work together to make every couple feel at home.") + "</p><p>" + T("Il nome minuscolo, il sole arancio e i gesti morbidi raccontano intimità senza retorica.", "The lowercase name, the orange sun and soft gestures speak of intimacy without cliché.") + "</p>"),
-      ("", T("Il risultato", "The outcome"), T("Un universo da vivere <em>in due</em>.", "A universe to live <em>together</em>."),
-       "<p>" + T("Un brand e un prodotto pensati per accompagnare la coppia nel tempo, pronti per il lancio.", "A brand and a product designed to grow with the couple over time, ready for launch.") + "</p>")],
-     [(T("Sole", "Sun"), "#f08a5d", "#111014"), (T("Pelle", "Skin"), "#f7d9c4", "#111014"), (T("Sera", "Dusk"), "#9b76ea", "#111014"), (T("Notte", "Night"), "#111014", "#f2f0eb")],
-     f'<div style="background:#f7d9c4;color:var(--ink)"><span class="lbl" style="color:var(--ink)">Space Grotesk</span><span class="aa">noi</span></div><div style="background:var(--violet);color:var(--ink)"><span class="lbl" style="color:var(--ink)">Georgia Italic</span><span style="font:italic 400 clamp(28px,3vw,44px)/1.2 Georgia,serif">{T("“Ti ho pensato oggi.”", "“Thought of you today.”")}</span></div>',
-     [(T("Oggi", "Today"), T("Una domanda<br>per voi due.", "A question<br>for you two."), "#f7d9c4", "#111014"), (T("Ricordi", "Memories"), T("Il vostro<br>anno, <em>insieme</em>.", "Your year,<br><em>together</em>."), "#9b76ea", "#111014"), (T("Vicini", "Close"), T("Anche<br>a distanza.", "Even far<br>apart."), "#1a1820", "#f2f0eb")],
-     ("traderguardians.html", "Trader<em>Guardians</em>"))
+d = "../"
+write("case-study/noi.html", head("case-study/noi.html", "Noi — FORM® Case study", "Noi — FORM® Case study", "Noi: brand, sito e prodotto per l’app privata delle coppie. Case study di FORM.", d) + f"""
+<section class="ph"><div class="in">
+<span class="lbl">{T("Brand experience · Prodotto digitale", "Brand experience · Digital product")}</span>
+<h1>Noi<em>.</em></h1>
+<div class="foot"><p class="lead">{T("Un piccolo universo da condividere in due: l’app privata dove una coppia costruisce il proprio domani, custodisce i ricordi e scrive lettere da aprire un giorno.", "A small universe for two: the private app where a couple builds its future, keeps its memories and writes letters to open one day.")}</p><div class="idx"><a href="../progetti.html">← {T("Tutti i progetti", "All work")}</a></div></div>
+<dl class="meta"><div><dt>{T("Settore", "Sector")}</dt><dd>{T("Relazioni · Consumer app", "Relationships · Consumer app")}</dd></div><div><dt>{T("Ambito", "Scope")}</dt><dd>{T("Brand, sito, prodotto", "Brand, website, product")}</dd></div><div><dt>{T("Piattaforme", "Platforms")}</dt><dd>Web app · iOS · Android</dd></div><div><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></div></dl>
+</div></section>
+<section class="cream band"><div class="in">
+<div class="browser rv" data-par=".04"><div class="bb"><i></i><i></i><i></i><span>noiloveapp.it</span></div><img src="{d}img/noi/site.webp" alt="Home del sito di Noi" loading="lazy"></div>
+<p class="mute" style="margin-top:18px;font-size:14px">{T("Il sito di lancio: lista d’attesa, programma Prima Pagina e racconto del prodotto.", "The launch site: waitlist, the Prima Pagina programme and the product story.")}</p>
+</div></section>
+<section><div class="in two"><div><span class="lbl">{T("La sfida", "The challenge")}</span><h2>{T("Uno spazio <em>solo vostro</em>.", "A space that’s <em>only yours</em>.")}</h2></div>
+<div class="txt rv"><p>{T("Le app per coppie spesso sembrano strumenti: calendari, liste, promemoria. Mancava un luogo caldo e personale, da aprire con piacere, che parlasse davvero di “noi”.", "Couple apps often feel like tools: calendars, lists, reminders. What was missing was a warm, personal place, a joy to open, that truly spoke of “us”.")}</p>
+<p>{T("La sfida era tenere insieme intimità e semplicità: tante funzioni, nessuna fatica.", "The challenge was to hold intimacy and simplicity together: many features, no effort.")}</p></div></div></section>
+<section class="cream"><div class="in">
+<div class="sh"><span class="lbl">{T("Il prodotto", "The product")}</span><div><h2>{T("Quattro stanze, <em>una casa</em>.", "Four rooms, <em>one home</em>.")}</h2><p class="mute">{T("Home, Futuro, Storia e Capsula: ogni sezione ha un compito chiaro e lo stesso tono. Qui con la coppia di esempio, Luca e Stella.", "Home, Future, Story and Capsule: each section has one clear job and the same tone. Shown here with the sample couple, Luca and Stella.")}</p></div></div>
+<div class="phones">
+<figure class="rv"><div class="phone" data-par=".05"><img src="{d}img/noi/home.webp" alt="Home" loading="lazy"></div><figcaption>Home</figcaption></figure>
+<figure class="rv"><div class="phone" data-par=".04"><img src="{d}img/noi/future.webp" alt="Il nostro futuro" loading="lazy"></div><figcaption>{T("Futuro", "Future")}</figcaption></figure>
+<figure class="rv"><div class="phone" data-par=".06"><img src="{d}img/noi/story.webp" alt="La nostra storia" loading="lazy"></div><figcaption>{T("Storia", "Story")}</figcaption></figure>
+<figure class="rv"><div class="phone" data-par=".03"><img src="{d}img/noi/capsule.webp" alt="Capsula del tempo" loading="lazy"></div><figcaption>{T("Capsula", "Capsule")}</figcaption></figure>
+</div></div></section>
+<section class="cream" style="padding-top:0"><div class="in">
+<div class="sh"><span class="lbl">{T("Dettagli", "Details")}</span><div><h2>{T("Il diavolo sta nei <em>dettagli</em>.", "The devil is in the <em>details</em>.")}</h2></div></div>
+<div class="zoom">
+<figure class="rv"><img src="{d}img/noi/detail-days.webp" alt="" loading="lazy"><figcaption>{T("Il contatore dei giorni insieme: il primo numero che la coppia vede, ogni volta.", "The days-together counter: the first number a couple sees, every time.")}</figcaption></figure>
+<figure class="rv"><img src="{d}img/noi/detail-thread.webp" alt="" loading="lazy"><figcaption>{T("Il filo: ogni gesto della coppia lo allunga. Un’idea semplice che dà ritmo all’app.", "The thread: every gesture makes it longer. A simple idea that gives the app its rhythm.")}</figcaption></figure>
+</div></div></section>
+<section class="paper"><div class="in">
+<div class="sh"><span class="lbl">{T("Sistema visivo", "Visual system")}</span><div><h2>{T("Caldo, <em>elegante</em>, intimo.", "Warm, <em>elegant</em>, intimate.")}</h2><p class="mute">{T("Una palette di carta, cipria e bordeaux, e un serif classico accanto a un sans essenziale.", "A palette of paper, powder pink and burgundy, with a classic serif beside a clean sans.")}</p></div></div>
+<div class="sw rv"><div style="background:#F5EDE6;color:#2A1A16;box-shadow:inset 0 0 0 1px #0000001a">Cream<br>#F5EDE6</div><div style="background:#B87D7A;color:#FFFDFB">{T("Rosa", "Rose")}<br>#B87D7A</div><div style="background:#6E2A2E;color:#F5EDE6">{T("Bordeaux", "Burgundy")}<br>#6E2A2E</div><div style="background:#C8A97E;color:#2A1A16">{T("Oro", "Gold")}<br>#C8A97E</div></div>
+<div class="type rv"><div style="background:#F5EDE6;color:#2A1A16"><span class="lbl">Cormorant Garamond</span><span class="serif" style="font-size:clamp(48px,6.4vw,110px);line-height:.95">{T("Il vostro futuro.<br><i style='color:#6E2A2E'>La vostra storia.</i>", "Your future.<br><i style='color:#6E2A2E'>Your story.</i>")}</span></div>
+<div style="background:#6E2A2E;color:#F5EDE6"><span class="lbl" style="color:#F5EDE6">Inter</span><span class="sans-inter" style="font-size:clamp(18px,1.6vw,24px);line-height:1.5">{T("Uno spazio privato per costruire il vostro domani, insieme. Solo voi due.", "A private space to build your tomorrow, together. Just the two of you.")}</span></div></div>
+</div></section>
+<section><div class="in two"><div><span class="lbl">{T("Il risultato", "The outcome")}</span><h2>{T("Un universo da vivere <em>in due</em>.", "A universe to live <em>together</em>.")}</h2></div>
+<div class="txt rv"><p>{T("Un brand riconoscibile, un sito che racconta e raccoglie la lista d’attesa, e un’app web già usata dalle prime coppie. La versione per App Store e Google Play è in arrivo.", "A recognisable brand, a website that tells the story and collects the waitlist, and a web app already used by the first couples. The App Store and Google Play version is on the way.")}</p></div></div></section>
+<section class="violet" style="padding:0"><div class="in"><a class="nextc" href="traderguardians.html"><div><span class="lbl">{T("Prossimo progetto", "Next project")}</span><h2>Trader<em>Guardians</em></h2></div><span class="go"><b>↗</b></span></a></div></section>
+""" + foot(d))
 
 # ======================================================== HOME
 CODE = ['const form = {', '  independent: true,', '  ideas: ["strategy",', '          "identity",', '          "digital"],', '  make: (vision) => {', '    design(vision);', '    return "what’s next";', '  }', '};', '// build something that matters', 'form.make(theFuture);']
@@ -346,7 +394,7 @@ LAPTOP = f"""<div class="code-computer" role="img" aria-label="{T('Portatile FOR
 <div class="base"><div class="deck"><div class="speaker l"></div><div class="keys"></div><div class="speaker r"></div><div class="pad"></div><div class="notch"></div></div><div class="side front"></div><div class="side back"></div><div class="side left"></div><div class="side right"></div></div>
 <div class="lid"><div class="lid-back"><span class="flogo">{LOGO}</span></div><div class="lid-edge front"></div><div class="lid-edge left"></div><div class="lid-edge right"></div>
 <div class="lid-screen"><div class="bezel"><i class="cam"></i><div class="code-screen"><div class="code-toolbar"><span class="traffic"><i></i><i></i><i></i></span><span>form.studio / playground</span><span>live</span></div>
-<div class="code-window"><div class="code-scroll">{code_lines}</div></div><div class="screen-status"><span><i></i>RUNNING</span><span>FORM STUDIO</span></div></div><i class="glare"></i></div></div></div>
+<div class="code-window"><div class="code-scroll">{code_lines}</div></div><div class="screen-status"><span><i></i>RUNNING</span><span>FORM STUDIO</span></div></div><div class="scr-shot scr-noi"><img src="img/noi/site.webp" alt=""></div><div class="scr-shot scr-tg"><b>TRADE<br><em>beyond</em><br>NOISE.</b></div><i class="glare"></i></div></div></div>
 </div></div><div class="computer-caption"><span>FORM® / creative systems</span><span>2026</span></div></div>"""
 SERV = [("01", T("Strategia digitale", "Digital strategy"), T("Posizionamento, visione di prodotto, roadmap.", "Positioning, product vision, roadmap.")),
         ("02", T("Identità &amp; direzione creativa", "Identity &amp; creative direction"), T("Logo, sistemi visivi, tipografia, tono.", "Logo, visual systems, typography, tone.")),
@@ -365,15 +413,18 @@ f"""<section class="hh"><div class="in">
 <div class="bar"><span>{T("Non seguiamo le forme. Le creiamo.", "We don’t follow forms. We create them.")}</span><span>{T("Scorri", "Scroll")} ↓</span></div>
 </div></section>
 {MQ}
-<section class="paper statement"><div class="in">
-<span class="lbl">{T("Lo studio", "The studio")}</span>
-<div class="g"><p class="big rv">{T("Non facciamo semplicemente <em>siti.</em> Costruiamo ciò che viene <em>dopo.</em>", "We don’t just make <em>websites.</em> We build what comes <em>next.</em>")}</p>
+<section class="portal-sec" aria-label="{T('Lo studio','The studio').replace('<span class="it">','').replace('<span class="en">',' / ').replace('</span>','')}"><div class="portal-sticky">
+<div class="portal"><div class="portal-in"><p class="big">{T("Non facciamo semplicemente <em>siti.</em> Costruiamo ciò che viene <em>dopo.</em>", "We don’t just make <em>websites.</em> We build what comes <em>next.</em>")}</p></div></div>
+<p class="portal-hint">{T("Scorri per entrare", "Scroll to enter")} ↓</p>
+</div></section>
+<section class="paper statement" style="padding-top:clamp(20px,3vw,40px)"><div class="in">
+<div class="g"><div><span class="lbl">{T("Lo studio", "The studio")}</span></div>
 <div class="rv"><p>{T("FORM unisce visione strategica, sensibilità estetica e competenza tecnologica. Diamo forma a brand, piattaforme ed esperienze digitali pensate per lasciare il segno.", "FORM brings together strategic vision, aesthetic sensitivity and technical skill. We shape brands, platforms and digital experiences designed to leave a mark.")}</p><p style="margin-top:24px"><a class="under" href="studio.html">{T("Scopri lo studio", "Meet the studio")} ↗</a></p></div></div>
 </div></section>
 <section id="lavori"><div class="in">
 <div class="sh"><span class="lbl">{T("Progetti", "Work")}</span><div><h2>{T("Ogni progetto ha una <em>forma</em> da scoprire.", "Every project has a <em>shape</em> to discover.")}</h2></div></div>
 <a class="card c1" href="case-study/traderguardians.html"><div class="txt"><span class="lbl">{T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3>Trader<br><em>Guardians</em></h3><p>{T("Come aiutare i trader a trasformare informazioni complesse in decisioni più consapevoli.", "Helping traders turn complex information into more deliberate decisions.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>Strategy · Identity · UX/UI</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art tg"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div></a>
-<a class="card c2" href="case-study/noi.html"><div class="txt"><span class="lbl">{T("Brand experience · App", "Brand experience · App")}</span><h3>noi<em>®</em></h3><p>{T("Un piccolo universo da condividere in due, per una vita di coppia più intenzionale.", "A small universe to share between two, for a more intentional life together.")}</p><dl><dt>{T("Stato", "Status")}</dt><dd>{T("Pre-lancio", "Pre-launch")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art nz"><div class="t"><span>NOI / 002</span><span>App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div></a>
+<a class="card c2" href="case-study/noi.html"><div class="txt"><span class="lbl">{T("Brand experience · App", "Brand experience · App")}</span><h3>Noi<em>.</em></h3><p>{T("L’app privata per le coppie: sogni, ricordi, lettere da aprire un giorno. Brand, sito e prodotto.", "The private app for couples: dreams, memories, letters to open one day. Brand, website and product.")}</p><dl><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art nreal"><div class="t"><span>NOI / 002</span><span>App</span></div>{noiart()}<div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div></a>
 <a class="card c3" href="progetti.html"><div class="txt"><span class="lbl">Creative technology</span><h3>{T("Esperimenti di <em>forma</em>", "Experiments in <em>form</em>")}</h3><p>{T("Il nostro laboratorio di 3D, motion e interazione. Il portatile qui sopra è nato qui.", "Our lab for 3D, motion and interaction. The laptop above was born here.")}</p><dl><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl><span class="go">{T("Tutti i progetti", "All work")} <b>↗</b></span></div><div class="art lab"><div class="t"><span>LAB / 003</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div></a>
 </div></section>
 <section class="man"><div class="in"><div class="ring" aria-hidden="true"></div>
