@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "8"
+V = "9"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -18,6 +18,7 @@ WAI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="
 
 def head(path, t_it, t_en, desc, depth="", intro=True):
     nav = "".join(f'<a href="{depth}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for h, n in NAV)
+    mnav = "".join(f'<a href="{depth}{h}"{" aria-current=page" if h == path else ""}><small>{i+1:02d}</small><span>{n}</span></a>' for i, (h, n) in enumerate(NAV))
     intro_html = f'<div class="intro" aria-hidden="true"><span class="flogo"><b>F</b><span>O</span><b>R</b><b>M</b><sup>®</sup></span></div>' if intro else ''
     return f"""<!doctype html>
 <html lang="it" data-title-it="{t_it}" data-title-en="{t_en}">
@@ -29,7 +30,7 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{depth}assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{depth}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
+<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');if(sessionStorage.getItem('form-pt')){{sessionStorage.removeItem('form-pt');document.documentElement.classList.add('pt-in')}}var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
 <link rel="stylesheet" href="{depth}assets/v3.css?v={V}">
 </head>
 <body>
@@ -41,7 +42,8 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <a class="pill" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<nav class="mnav" aria-label="Menu mobile"><a href="{depth}index.html">Home</a>{nav}<div class="mfoot"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></nav>
+<div class="pt" aria-hidden="true"><i></i></div>
+<nav class="mnav" aria-label="Menu mobile"><i class="mo" aria-hidden="true"></i><div class="ml"><a href="{depth}index.html"{" aria-current=page" if path == "index.html" else ""}><small>00</small><span>Home</span></a>{mnav}</div><div class="mfoot"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></nav>
 <main>
 """
 
@@ -54,9 +56,11 @@ def foot(depth=""):
 <div><h4>{T("Offerte", "Offers")}</h4><ul><li><a href="{depth}servizi.html#offerte">Landing page</a></li><li><a href="{depth}servizi.html#offerte">{T("Sito su misura", "Custom website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Brand + sito", "Brand + website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Prodotti digitali", "Digital products")}</a></li></ul></div>
 <div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">Noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
 </div>
-<a class="huge" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
+<div class="clock" data-clock><i></i><span class="where">Genova · <b data-time>--:--</b></span><span class="st" data-st></span></div>
+<div class="huge" role="img" aria-label="FORM®"><b>F</b><span>O</span><b>R</b><b>M</b><sup>®</sup></div>
 <div class="legal"><span>FORM® — © <span data-year>2026</span> · {T("Studio creativo indipendente · Italia / ovunque", "Independent creative studio · Italy / everywhere")}</span><span>{T("Non seguiamo le forme. Le creiamo.", "We don’t follow forms. We create them.")}</span></div>
 </footer>
+<a class="cta-fix" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <a class="wa" href="{WA}" aria-label="WhatsApp">{WAI}</a>
 <script src="{depth}assets/v3.js?v={V}"></script>
 </body>
@@ -165,7 +169,7 @@ def offer(key, name, price, desc, items, hot=False, tag=""):
 
 def offers_block(head_html=True):
     h = f'<div class="sh"><span class="lbl">{T("Prezzi di lancio", "Launch prices")}</span><div><h2>{T("Prezzi chiari.<br><em>Da subito.</em>", "Clear prices.<br><em>Up front.</em>")}</h2><p class="mute">{T("Sai prima quanto investi. Il preventivo finale dipende da contenuti e funzioni, e te lo scriviamo prima di iniziare.", "You know what you invest before we start. The final quote depends on content and features, and you get it in writing first.")}</p></div></div>' if head_html else ""
-    return h + '<div class="offers">' + \
+    return h + '<div class="offers" data-deck>' + \
         offer("landing", "Landing page", "490 €", T("Una pagina sola, pensata per convertire: un lancio, un evento, un servizio.", "One page built to convert: a launch, an event, a service."), [T("Design su misura", "Custom design"), T("Testi e struttura", "Copy &amp; structure"), T("Mobile e veloce", "Mobile-first, fast"), T("Modulo contatti e SEO base", "Contact form &amp; basic SEO")]) + \
         offer("brand-sito", T("Brand + sito", "Brand + website"), "1.190 €", T("Logo, identità e sito insieme: il modo più rapido per partire con un’immagine coerente.", "Logo, identity and website together: the fastest way to launch with a consistent image."), [T("Logo e identità visiva", "Logo &amp; visual identity"), T("Sito fino a 5 pagine", "Website up to 5 pages"), T("Mini brand book", "Mini brand book"), T("Messa online inclusa", "Launch included")], hot=True, tag=T("Consigliato", "Recommended")) + \
         offer("sito", T("Sito su misura", "Custom website"), "890 €", T("Un sito multipagina disegnato intorno al tuo brand, facile da aggiornare.", "A multi-page website designed around your brand, easy to update."), [T("Fino a 5 pagine", "Up to 5 pages"), T("Animazioni e dettagli curati", "Considered motion &amp; detail"), T("SEO tecnica e analytics", "Technical SEO &amp; analytics"), T("Bilingue su richiesta", "Bilingual on request")]) + \
@@ -270,17 +274,26 @@ hero(T("Contatti", "Contact"), "",
 f"""<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
 <div>
 <form class="cform" id="cf" novalidate>
+<div class="full prog" aria-hidden="true"><span class="pn"><b data-sn>1</b> / 3</span><span class="pl" data-sl>{T("Il progetto", "The project")}</span><i><i></i></i></div>
+<div class="step" data-label-it="Il progetto" data-label-en="The project">
 <fieldset class="full"><legend>{T("Di cosa hai bisogno", "What do you need")}</legend><div class="chips">{chips}</div></fieldset>
+<div><label for="offerta">{T("Offerta", "Offer")}</label><select id="offerta">{OFFER_OPTS}</select></div>
+<div><label for="tempi">{T("Tempi", "Timing")}</label><select id="tempi"><option value="">—</option><option value="subito">{T("Il prima possibile", "As soon as possible")}</option><option value="3 mesi">{T("Nei prossimi 3 mesi", "In the next 3 months")}</option><option value="più avanti">{T("Più avanti", "Later on")}</option><option value="esploro">{T("Sto solo esplorando", "Just exploring")}</option></select></div>
+<div class="full nav"><button class="btn next" type="button">{T("Avanti", "Next")} {ARROW}</button></div>
+</div>
+<div class="step" data-label-it="Raccontaci" data-label-en="Tell us more">
+<div class="full"><label for="messaggio">{T("Il progetto", "The project")}</label><textarea id="messaggio" maxlength="5000" data-ph-it="Cosa vuoi costruire, per chi, e cosa ti piacerebbe ottenere." data-ph-en="What you want to build, for whom, and what you’d like to achieve."></textarea></div>
+<div><label for="azienda">{T("Azienda o sito", "Company or website")}</label><input id="azienda" autocomplete="organization" maxlength="200"></div>
+<div class="full nav"><button class="btn ghost back" type="button">← {T("Indietro", "Back")}</button><button class="btn next" type="button">{T("Avanti", "Next")} {ARROW}</button></div>
+</div>
+<div class="step" data-label-it="I tuoi contatti" data-label-en="Your details">
 <div><label for="nome">{T("Nome *", "Name *")}</label><input id="nome" autocomplete="name" required maxlength="120"></div>
 <div><label for="email">Email *</label><input id="email" type="email" autocomplete="email" required maxlength="200"></div>
 <div><label for="telefono">{T("Telefono", "Phone")}</label><input id="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
-<div><label for="azienda">{T("Azienda o sito", "Company or website")}</label><input id="azienda" autocomplete="organization" maxlength="200"></div>
-<div><label for="offerta">{T("Offerta", "Offer")}</label><select id="offerta">{OFFER_OPTS}</select></div>
-<div><label for="tempi">{T("Tempi", "Timing")}</label><select id="tempi"><option value="">—</option><option value="subito">{T("Il prima possibile", "As soon as possible")}</option><option value="3 mesi">{T("Nei prossimi 3 mesi", "In the next 3 months")}</option><option value="più avanti">{T("Più avanti", "Later on")}</option><option value="esploro">{T("Sto solo esplorando", "Just exploring")}</option></select></div>
-<div class="full"><label for="messaggio">{T("Il progetto", "The project")}</label><textarea id="messaggio" maxlength="5000" data-ph-it="Cosa vuoi costruire, per chi, e cosa ti piacerebbe ottenere." data-ph-en="What you want to build, for whom, and what you’d like to achieve."></textarea></div>
 <div class="hp" aria-hidden="true"><label for="sito_web">Sito web</label><input id="sito_web" tabindex="-1" autocomplete="off"></div>
-<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button class="btn" id="cf-send" type="submit">{T("Invia la richiesta", "Send request")} {ARROW}</button><p class="fmsg" id="cf-msg" role="status"></p></div>
+<div class="full nav"><button class="btn ghost back" type="button">← {T("Indietro", "Back")}</button><button class="btn" id="cf-send" type="submit">{T("Invia la richiesta", "Send request")} {ARROW}</button><p class="fmsg" id="cf-msg" role="status"></p></div>
 <p class="full mute" style="font-size:13.5px">{T("Usiamo i tuoi dati solo per risponderti.", "We only use your details to reply to you.")}</p>
+</div>
 </form>
 <div class="done" role="status"><h3>{T("Ricevuto. <em>Grazie.</em>", "Received. <em>Thank you.</em>")}</h3><p>{T("Leggiamo la tua richiesta e ti rispondiamo al più presto. Se hai fretta, scrivici su WhatsApp.", "We’ll read your request and get back to you soon. In a hurry? Message us on WhatsApp.")}</p><a class="btn" href="{WA}">WhatsApp {ARROW}</a></div>
 </div>
@@ -423,9 +436,10 @@ f"""<section class="hh"><div class="in">
 </div></section>
 <section id="lavori"><div class="in">
 <div class="sh"><span class="lbl">{T("Progetti", "Work")}</span><div><h2>{T("Ogni progetto ha una <em>forma</em> da scoprire.", "Every project has a <em>shape</em> to discover.")}</h2></div></div>
-<a class="card c1" href="case-study/traderguardians.html"><div class="txt"><span class="lbl">{T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3>Trader<br><em>Guardians</em></h3><p>{T("Come aiutare i trader a trasformare informazioni complesse in decisioni più consapevoli.", "Helping traders turn complex information into more deliberate decisions.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>Strategy · Identity · UX/UI</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art tg"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div></a>
+<div class="cards"><a class="card c1" href="case-study/traderguardians.html"><div class="txt"><span class="lbl">{T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3>Trader<br><em>Guardians</em></h3><p>{T("Come aiutare i trader a trasformare informazioni complesse in decisioni più consapevoli.", "Helping traders turn complex information into more deliberate decisions.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>Strategy · Identity · UX/UI</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art tg"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div></a>
 <a class="card c2" href="case-study/noi.html"><div class="txt"><span class="lbl">{T("Brand experience · App", "Brand experience · App")}</span><h3>Noi<em>.</em></h3><p>{T("L’app privata per le coppie: sogni, ricordi, lettere da aprire un giorno. Brand, sito e prodotto.", "The private app for couples: dreams, memories, letters to open one day. Brand, website and product.")}</p><dl><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art nreal"><div class="t"><span>NOI / 002</span><span>App</span></div>{noiart()}<div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div></a>
-<a class="card c3" href="progetti.html"><div class="txt"><span class="lbl">Creative technology</span><h3>{T("Esperimenti di <em>forma</em>", "Experiments in <em>form</em>")}</h3><p>{T("Il nostro laboratorio di 3D, motion e interazione. Il portatile qui sopra è nato qui.", "Our lab for 3D, motion and interaction. The laptop above was born here.")}</p><dl><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl><span class="go">{T("Tutti i progetti", "All work")} <b>↗</b></span></div><div class="art lab"><div class="t"><span>LAB / 003</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div></a>
+<a class="card c3" href="progetti.html"><div class="txt"><span class="lbl">Creative technology</span><h3>{T("Esperimenti di <em>forma</em>", "Experiments in <em>form</em>")}</h3><p>{T("Il nostro laboratorio di 3D, motion e interazione. Il portatile qui sopra è nato qui.", "Our lab for 3D, motion and interaction. The laptop above was born here.")}</p><dl><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl><span class="go">{T("Tutti i progetti", "All work")} <b>↗</b></span></div><div class="art lab"><div class="t"><span>LAB / 003</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div></a></div><div class="cdots" aria-hidden="true"><i></i><i></i><i></i></div>
+
 </div></section>
 <section class="man"><div class="in"><div class="ring" aria-hidden="true"></div>
 <p class="rv">{T("Meno rumore.<em>Più significato.</em>Meno convenzioni.<em>Più possibilità.</em>", "Less noise.<em>More meaning.</em>Fewer conventions.<em>More possibilities.</em>")}</p>
