@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "5"
+V = "6"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -414,7 +414,7 @@ f"""<section class="hh"><div class="in">
 </div></section>
 {MQ}
 <section class="portal-sec" aria-label="{T('Lo studio','The studio').replace('<span class="it">','').replace('<span class="en">',' / ').replace('</span>','')}"><div class="portal-sticky">
-<div class="portal"><div class="portal-in"><p class="big">{T("Non facciamo semplicemente <em>siti.</em> Costruiamo ciò che viene <em>dopo.</em>", "We don’t just make <em>websites.</em> We build what comes <em>next.</em>")}</p></div></div>
+<div class="portal"><div class="portal-in"><p class="big">{T("Non facciamo semplicemente <em>siti.</em> Costruiamo ciò che viene <em>dopo.</em>", "We don’t just make <em>websites.</em> We build what comes <em>next.</em>")}</p></div><svg class="portal-ring" aria-hidden="true"><path d=""/></svg></div>
 <p class="portal-hint">{T("Scorri per entrare", "Scroll to enter")} ↓</p>
 </div></section>
 <section class="paper statement" style="padding-top:clamp(20px,3vw,40px)"><div class="in">

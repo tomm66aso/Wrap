@@ -48,8 +48,7 @@ if(box){const C={rx:57,rz:-36,lid:0,lift:0,on:0},O={rx:63,rz:-21,lid:104,lift:-4
     const delay=document.documentElement.classList.contains('seen')?450:1700;
     opened=new Promise(res=>{const start=performance.now()+delay,D=2300;
       const loop=now=>{if(live){const p=Math.max(0,Math.min(1,(now-start)/D)),v=pose(p);if(p>=1&&!done){done=true;t0=now;res()}
-          tx+=(mx-tx)*.06;ty+=(my-ty)*.06;v.rz+=tx*7+(done?Math.sin((now-t0)/2200)*1.2:0);v.rx+=-ty*4;v.lift+=done?Math.sin((now-t0)/1700)*.6:0;
-          const hh=box.closest('.hh'),ps=hh?Math.max(0,Math.min(1,scrollY/(hh.offsetHeight*.85))):0;sc+=(ps-sc)*.12;if(sc>.001){v.lid*=1-sc*.97;v.lift+=sc*22;v.rz+=sc*24;v.rx-=sc*6;v.on*=1-sc}set(v)}
+          tx+=(mx-tx)*.06;ty+=(my-ty)*.06;v.rz+=tx*7+(done?Math.sin((now-t0)/2200)*1.2:0);v.rx+=-ty*4;v.lift+=done?Math.sin((now-t0)/1700)*.6:0;set(v)}
         requestAnimationFrame(loop)};requestAnimationFrame(loop)});
     box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
     box.addEventListener('pointerleave',()=>{mx=0;my=0});
@@ -101,8 +100,15 @@ const portal=document.querySelector('.portal-sec'),pars=$$('[data-par]'),giants=
 if(!RM&&(portal||pars.length||giants.length)){let tick=false;
   const upd=()=>{tick=false;const vh=innerHeight;
     if(portal){const r=portal.getBoundingClientRect(),span=portal.offsetHeight-vh,p=Math.max(0,Math.min(1,-r.top/span));
-      const el=portal.querySelector('.portal'),need=Math.hypot(innerWidth,vh)/Math.min(el.offsetWidth,el.offsetHeight)*1.15;
-      const e=p<.08?0:Math.pow((p-.08)/.92,2.2);portal.style.setProperty('--s',(1+e*(need-1)).toFixed(4));portal.style.setProperty('--p',p.toFixed(3))}
+      const W=innerWidth,vm=Math.min(W,vh),w0=Math.min(vm*.28,240),h0=Math.min(vm*.44,380),need=Math.hypot(W,vh)/w0*1.08;
+      const e=p<.08?0:Math.pow((p-.08)/.92,2.2),s=1+e*(need-1),rr=w0/2*s,a=Math.max(0,(h0/2-w0/2)*s),cx=W/2,cy=vh/2,an=35*Math.PI/180,ca=Math.cos(an),sa=Math.sin(an);
+      const pts=[],N=28,pt=(x,y)=>pts.push([cx+x*ca-y*sa,cy+x*sa+y*ca]);
+      for(let i=0;i<=N;i++){const t=Math.PI*i/N;pt(rr*Math.cos(t),-a-rr*Math.sin(t))}
+      for(let i=0;i<=N;i++){const t=Math.PI+Math.PI*i/N;pt(rr*Math.cos(t),a-rr*Math.sin(t))}
+      const poly=pts.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',');
+      const inr=portal.querySelector('.portal-in');inr.style.clipPath=inr.style.webkitClipPath='polygon('+poly+')';
+      const ring=portal.querySelector('.portal-ring path');if(ring){portal.querySelector('.portal-ring').setAttribute('viewBox','0 0 '+W+' '+vh);ring.setAttribute('d','M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z')}
+      portal.style.setProperty('--p',p.toFixed(3))}
     pars.forEach(el=>{const r=el.getBoundingClientRect(),d=r.top+r.height/2-vh/2;el.style.translate='0 '+Math.max(-60,Math.min(60,d*parseFloat(el.dataset.par))).toFixed(1)+'px'});
     giants.forEach(g=>{const r=g.getBoundingClientRect(),d=(r.top-vh)/(vh+r.height);g.style.setProperty('--gx',(d*28).toFixed(2)+'vw')})};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}

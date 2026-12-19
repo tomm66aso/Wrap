@@ -461,13 +461,15 @@ a:hover .go b,.go:hover b{background:var(--violet);color:var(--ink);box-shadow:n
 /* portal: the O of the logo opens the next section */
 .portal-sec{height:260vh;position:relative;background:var(--ink);padding:0}
 .portal-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.portal{position:relative;width:min(28vmin,240px);height:min(44vmin,380px);border-radius:999px;overflow:hidden;transform:rotate(35deg) scale(var(--s,1));will-change:transform;box-shadow:0 0 0 calc(10px / var(--s,1)) var(--violet)}
-.portal-in{position:absolute;left:50%;top:50%;width:100vw;height:100svh;transform:translate(-50%,-50%) rotate(-35deg) scale(calc(1 / var(--s,1)));background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:0 var(--g)}
+.portal{position:absolute;inset:0}
+.portal-in{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:0 var(--g);clip-path:polygon(50% 50%,50% 50%,50% 50%)}
+.portal-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.portal-ring path{fill:none;stroke:var(--violet);stroke-width:10;stroke-linejoin:round;opacity:calc(1 - var(--p,0)*1.1)}
 .portal-in .big{max-width:16ch;text-align:center}
 .portal-in .big em{color:var(--violet-d)}
 .portal-hint{position:absolute;left:0;right:0;bottom:7vh;text-align:center;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);opacity:calc(1 - var(--p,0)*4)}
 .portal-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 clamp(60px,12vw,200px)/.8 var(--display);letter-spacing:-.09em;color:var(--paper);white-space:nowrap;pointer-events:none;opacity:calc(1 - var(--p,0)*3);mix-blend-mode:difference}
-@media (prefers-reduced-motion:reduce){.portal-sec{height:auto}.portal-sticky{position:relative;height:auto;padding:120px 0}.portal{width:auto;height:auto;border-radius:0;transform:none;box-shadow:none;overflow:visible}.portal-in{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;background:none;color:var(--paper)}.portal-word,.portal-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.portal-in{clip-path:none!important}.portal-ring{display:none}.portal-sec{height:auto}.portal-sticky{position:relative;height:auto;padding:120px 0}.portal{width:auto;height:auto;border-radius:0;transform:none;box-shadow:none;overflow:visible}.portal-in{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;background:none;color:var(--paper)}.portal-word,.portal-hint{display:none}}
 
 /* laptop screen cycle */
 .scr-shot{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease);background:#f5ede6}
