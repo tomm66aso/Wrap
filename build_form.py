@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "6"
+V = "7"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -74,7 +74,7 @@ def hero(lbl_l, lbl_r, h1, lead, idx="", vis=""):
 def giant(text, cls=""):
     return f'<section class="giant {cls}" aria-hidden="true"><p>{text}</p></section>'
 
-NOIART = '<div class="glow"></div><div class="phone p1" data-par=".06"><img src="{d}img/noi/home.webp" alt="" loading="lazy"></div><div class="phone p2" data-par=".05"><img src="{d}img/noi/story.webp" alt="" loading="lazy"></div>'
+NOIART = '<div class="glow"></div><div class="phone solo"><img src="{d}img/noi/home.webp" alt="Noi, schermata Home" loading="lazy"></div>'
 def noiart(d=""):
     return NOIART.replace("{d}", d)
 
