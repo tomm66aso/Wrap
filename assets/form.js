@@ -5,23 +5,38 @@ const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;function reveal(){const targets=document.querySelectorAll('.statement-body,.work-heading,.case,.service,.contact-body');if(reduce){targets.forEach(el=>{el.style.opacity=1;el.style.transform='none'});return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});observer.unobserve(entry.target)}}),{threshold:.12});targets.forEach(el=>observer.observe(el))}
 window.addEventListener('load',reveal);
 const codeTargets=[...document.querySelectorAll('.code-content[data-code]')];
-const laptopScene=document.querySelector('.computer-scene');
-const laptopScreen=document.querySelector('.laptop-screen');
+const laptopBox=document.querySelector('.code-computer');
 const reducedCodeMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let laptopOpened=Promise.resolve();
-if(laptopScene&&laptopScreen){
- if(reducedCodeMotion){
-  laptopScene.classList.add('is-open');
- }else{
+if(laptopBox){
+ /* closed pose -> open pose; one timeline drives lid, camera and screen */
+ const C={rx:57,rz:-36,lid:0,lift:0,on:0},O={rx:63,rz:-21,lid:104,lift:-4,on:1};
+ const set=v=>{laptopBox.style.setProperty('--rx',v.rx.toFixed(2)+'deg');laptopBox.style.setProperty('--rz',v.rz.toFixed(2)+'deg');
+  laptopBox.style.setProperty('--lid',v.lid.toFixed(2)+'deg');laptopBox.style.setProperty('--lift',v.lift.toFixed(2)+'cqh');laptopBox.style.setProperty('--on',v.on.toFixed(3))};
+ const lerp=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const back=t=>{const c=1.25;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+ const pose=p=>{const cam=io(Math.min(1,p*1.15)),lidT=Math.max(0,Math.min(1,(p-.12)/.78));
+  return{rx:lerp(C.rx,O.rx,cam),rz:lerp(C.rz,O.rz,cam),lift:lerp(C.lift,O.lift,cam),lid:lerp(C.lid,O.lid,back(lidT)),on:Math.max(0,Math.min(1,(lidT-.45)/.4))}};
+ let mx=0,my=0,tx=0,ty=0,live=true,done=false,t0=0;
+ if(reducedCodeMotion){set(O)}else{
+  set(C);
   laptopOpened=new Promise(resolve=>{
-   let finished=false;
-   const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);resolve()};
-   const fallback=setTimeout(finish,3000);
-   laptopScreen.addEventListener('transitionend',event=>{
-    if(event.propertyName==='transform')finish();
-   },{once:true});
-   setTimeout(()=>laptopScene.classList.add('is-open'),850);
+   const D=2300,start=performance.now()+650;
+   const loop=now=>{
+    if(live){
+     const p=Math.max(0,Math.min(1,(now-start)/D)),v=pose(p);
+     if(p>=1&&!done){done=true;t0=now;resolve()}
+     tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+     const idle=done?Math.sin((now-t0)/2200)*1.2:0;
+     v.rz+=tx*7+idle;v.rx+=-ty*4;v.lift+=done?Math.sin((now-t0)/1700)*.6:0;
+     set(v);
+    }
+    requestAnimationFrame(loop)};
+   requestAnimationFrame(loop);
   });
+  laptopBox.addEventListener('pointermove',e=>{const r=laptopBox.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+  laptopBox.addEventListener('pointerleave',()=>{mx=0;my=0});
+  new IntersectionObserver(es=>{live=es[0].isIntersecting}).observe(laptopBox);
  }
 }
 if(codeTargets.length){
