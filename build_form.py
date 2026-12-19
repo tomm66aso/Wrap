@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "13"
+V = "14"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -85,12 +85,12 @@ def noiart(d=""):
     return NOIART.replace("{d}", d)
 
 def cta(depth="", h=None, p=None):
-    h = h or T("Hai qualcosa<br>in <em>mente?</em>", "Got something<br>in <em>mind?</em>")
-    p = p or T("Raccontaci cosa vorresti costruire. Ti rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you’d like to build. We’ll reply with questions, a direction and next steps.")
+    h = h or T("Allora diamole<br><em>forma.</em>", "Then let’s give it<br><em>form.</em>")
+    p = p or T("Raccontacela in due righe: ti rispondiamo con domande, una direzione e i prossimi passi.", "Tell us in two lines: we’ll reply with questions, a direction and next steps.")
     return f'''<section class="cta violet curtain"><div class="cs"><div class="in">
 <span class="lbl">{T("Contatti", "Contact")}</span>
 <h2 class="rv">{h}</h2>
-<div class="row rv"><p>{p}</p><a class="btn" href="{depth}contatti.html">{T("Parliamo del tuo progetto", "Talk about your project")} {ARROW}</a></div>
+<div class="row rv"><p>{p}</p><a class="btn" href="{depth}contatti.html">{T("Inizia da qui", "Start here")} {ARROW}</a></div>
 </div><i class="lid lt" aria-hidden="true"><span>{T("Hai un’idea?", "Got an idea?")}</span></i><i class="lid lb" aria-hidden="true"><span>{T("Hai un’idea?", "Got an idea?")}</span></i></div></section>
 '''
 
