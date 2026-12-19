@@ -536,13 +536,17 @@ a:hover .go b,.go:hover b{background:var(--violet);color:var(--ink);box-shadow:n
 .nreal .phone.solo img{object-fit:cover;object-position:top center;border-radius:min(5.6cqh,40px)}
 
 /* ===== v3.2 ===== */
-/* 5 · page transition: the new page opens through the O (native, never blocks) */
+/* 5 · page transition: the new page opens through the violet O */
 @view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:.75s}
-::view-transition-old(root){animation:vt-dim .75s cubic-bezier(.65,0,.25,1) both}
-::view-transition-new(root){animation:vt-o .75s cubic-bezier(.65,0,.25,1) both;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/var(--m,2400%) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/2400% no-repeat}
-@keyframes vt-o{from{-webkit-mask-size:0%;mask-size:0%}to{-webkit-mask-size:2400%;mask-size:2400%}}
-@keyframes vt-dim{to{opacity:.35;transform:scale(.96)}}
+::view-transition-group(root){animation-duration:.9s}
+::view-transition-old(root){animation:vt-dim .9s cubic-bezier(.76,0,.24,1) both}
+::view-transition-new(root){animation:vt-o .9s cubic-bezier(.76,0,.24,1) both;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/1000% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/1000% no-repeat}
+@keyframes vt-o{from{-webkit-mask-size:0%;mask-size:0%}to{-webkit-mask-size:1000%;mask-size:1000%}}
+@keyframes vt-dim{to{opacity:.25;transform:scale(.94)}}
+/* the violet edge of the O: same geometry as the mask (32% x 60% of a square as wide as the screen x10) */
+.vtr{display:none}
+.vt .vtr{display:block;position:fixed;left:50%;top:50%;z-index:400;pointer-events:none;width:0;height:0;border:clamp(6px,1.1vmin,12px) solid var(--violet);border-radius:999px;transform:translate(-50%,-50%) rotate(35deg);box-shadow:0 0 40px #9b76ea80,inset 0 0 40px #9b76ea55;animation:vt-ring .9s cubic-bezier(.76,0,.24,1) both}
+@keyframes vt-ring{from{width:0;height:0}to{width:320vw;height:600vw}}
 /* 10 · full-screen menu */
 @media(max-width:920px){
 .mnav{inset:0;z-index:58;padding:calc(96px + env(safe-area-inset-top)) var(--g) calc(24px + env(safe-area-inset-bottom));clip-path:none;transition:visibility 0s .7s;visibility:hidden;background:none;overflow:hidden}
@@ -650,7 +654,7 @@ main>section,footer.vf{transition:none}
 .vf .huge .hop{animation:hop .6s cubic-bezier(.3,1.7,.5,1)}
 @keyframes hop{40%{translate:0 -22%}}
 
-@media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none!important}.mnav .mo{display:none}.vf .huge.rise b,.vf .huge.rise span{--y:0px}}
+@media(prefers-reduced-motion:reduce){.vt .vtr{display:none}::view-transition-new(root),::view-transition-old(root){animation:none!important}.mnav .mo{display:none}.vf .huge.rise b,.vf .huge.rise span{--y:0px}}
 .faq details.cl summary::after{transform:none;background:none;box-shadow:inset 0 0 0 1px var(--line-p)}
 @media(max-width:560px){.js-steps .nav .btn{padding:0 14px;white-space:nowrap;font-size:11px}}
 
@@ -703,18 +707,18 @@ body{font-size:17px}
 }
 
 /* D6 · contact section opens like a curtain */
-@media(min-width:901px){
+@media all{
 .curtain{padding:0;height:210vh;position:relative}
 .curtain .cs{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .curtain .cs>.in{width:100%;transform:scale(calc(.86 + var(--c,0)*.14));opacity:calc(.2 + var(--c,0))}
 .curtain .lid{position:absolute;left:0;right:0;height:50%;background:var(--ink);display:flex;justify-content:center;z-index:3;will-change:transform}
 .curtain .lid.lt{top:0;bottom:auto;align-items:flex-end;transform:translateY(calc(var(--c,0)*-101%))}
 .curtain .lid.lb{top:auto;bottom:0;align-items:flex-start;transform:translateY(calc(var(--c,0)*101%))}
-.curtain .lid>span{font:600 clamp(60px,9vw,170px)/.9 var(--display);letter-spacing:-.07em;color:var(--paper);padding:0 var(--g)}
+.curtain .lid>span{font:600 clamp(46px,9vw,170px)/.9 var(--display);letter-spacing:-.07em;color:var(--paper);padding:0 var(--g)}
 .curtain .lid{overflow:hidden}.curtain .lid.lt>span{transform:translateY(50%)}.curtain .lid.lb>span{transform:translateY(-50%)}.curtain .lid>span{line-height:1;white-space:nowrap}
 .curtain .lid.lt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--violet);opacity:calc(1 - var(--c,0)*3)}
 }
-@media(max-width:900px){.curtain .lid{display:none}}
+
 
 /* E9 · method as a timeline */
 .phases{position:relative;padding-top:46px}
@@ -741,3 +745,4 @@ body{font-size:17px}
 .e404 .slot{display:inline-block;width:.5em;height:.7em}
 .e404 .hint{display:inline-flex;margin:14px 0 0;color:var(--mute)}
 .e404 .slot{animation:none}
+@media(max-width:900px){.curtain{height:190vh}.curtain .cs{height:100svh}.curtain .cs>.in{padding-top:40px}}

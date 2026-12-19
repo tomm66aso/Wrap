@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "11"
+V = "12"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -30,11 +30,12 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{depth}assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{depth}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
+<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');if(sessionStorage.getItem('form-vt')){{sessionStorage.removeItem('form-vt');document.documentElement.classList.add('vt')}}var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
 <link rel="stylesheet" href="{depth}assets/v3.css?v={V}">
 </head>
 <body>
 {intro_html}
+<i class="vtr" aria-hidden="true"></i>
 <header class="vh">
 <a class="flogo" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
 <nav aria-label="Principale">{nav}</nav>

@@ -120,6 +120,11 @@ if(bc&&!RM){const c=bc.querySelector('.c');bc.addEventListener('pointermove',e=>
 
 /* ===== v3.2 ===== */
 {
+/* 5 · mark internal navigations so the next page draws the violet O */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search))return;try{sessionStorage.setItem('form-vt','1')}catch(err){}});
+const vtr=$('.vtr');if(vtr)vtr.addEventListener('animationend',()=>{document.documentElement.classList.remove('vt')});
+addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.classList.remove('vt')});
 /* 11 + 16 · swipe rows: mark the centred card, sync the dots */
 const row=(el,items,dots,num)=>{let raf=0;const upd=()=>{raf=0;const r=el.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
     items.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=i}});
@@ -148,7 +153,7 @@ if(fm){const steps=$$('.step',fm);let cur=0;fm.classList.add('js-steps');
 /* 15 · sticky "Parliamone" */
 const cx=$('.cta-fix');
 if(cx){if(/contatti/.test(location.pathname))cx.setAttribute('href','#cf');
-  const zones=$$('#cf,.vf,.cform,.done');const vis=new Set();
+  const zones=$$('#cf,.vf,.cform,.done,.curtain');const vis=new Set();
   const up=()=>cx.classList.toggle('show',scrollY>innerHeight*.7&&!vis.size);
   const ob=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));up()});zones.forEach(z=>ob.observe(z));
   addEventListener('scroll',up,{passive:true});up()}
@@ -226,7 +231,7 @@ const curt=$$('.curtain'),phs=$$('.phases');
 phs.forEach(ph=>{ph.classList.add('js');const tl=document.createElement('i');tl.className='tl';tl.innerHTML='<i></i>';ph.prepend(tl);$$('.phase',ph).forEach(f=>{const d=document.createElement('b');d.className='dot';f.prepend(d)})});
 if(curt.length||phs.length){let raf=0;
   const upd=()=>{raf=0;const H=innerHeight;
-    curt.forEach(c=>{if(innerWidth<=900){c.style.removeProperty('--c');return}const r=c.getBoundingClientRect(),span=r.height-H;let p=span>0?Math.max(0,Math.min(1,-r.top/(span*.7))):1;p=RM?1:p*p*(3-2*p);c.style.setProperty('--c',p.toFixed(3))});
+    curt.forEach(c=>{const r=c.getBoundingClientRect(),span=r.height-H;let p=span>0?Math.max(0,Math.min(1,-r.top/(span*.7))):1;p=RM?1:p*p*(3-2*p);c.style.setProperty('--c',p.toFixed(3))});
     phs.forEach(ph=>{const tl=ph.firstElementChild,r=tl.getBoundingClientRect(),vert=r.height>r.width;
       const p=RM?1:vert?Math.max(0,Math.min(1,(H*.62-r.top)/r.height)):Math.max(0,Math.min(1,(H*.78-ph.getBoundingClientRect().top)/(H*.45)));
       ph.style.setProperty('--tp',p.toFixed(3));
