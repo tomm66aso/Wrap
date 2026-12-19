@@ -652,3 +652,22 @@ html,body{background:var(--paper);color:var(--ink);font-family:Manrope,Arial,san
  .code-computer .laptop-hinge{opacity:1}
  .code-computer .laptop-lid-back{opacity:0}
 }
+
+
+/* A visible front edge makes the closed shell read as a clamshell computer. */
+.code-computer .laptop-screen:before{
+ content:"";position:absolute;left:-1.4%;right:-1.4%;bottom:-11px;height:12px;z-index:0;
+ border:1px solid #625c69;border-top:0;border-radius:0 0 8px 8px;
+ background:linear-gradient(180deg,#403b45 0%,#211e25 48%,#0d0c0f 100%);
+ box-shadow:0 4px 8px #000b;opacity:0;transition:opacity .45s ease;
+}
+.code-computer .laptop-screen:after{
+ content:"";position:absolute;left:43%;right:43%;bottom:-7px;height:2px;z-index:2;
+ border-radius:2px;background:#a49da8;opacity:0;transition:opacity .45s ease;
+}
+.js .code-computer .computer-scene:not(.is-open) .laptop-screen:before,
+.js .code-computer .computer-scene:not(.is-open) .laptop-screen:after{opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .code-computer .laptop-screen:before,.code-computer .laptop-screen:after{transition:none!important}
+ .code-computer .laptop-screen:before,.code-computer .laptop-screen:after{opacity:0}
+}
