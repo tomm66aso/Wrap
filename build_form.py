@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "9"
+V = "10"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -30,7 +30,7 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{depth}assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{depth}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');if(sessionStorage.getItem('form-pt')){{sessionStorage.removeItem('form-pt');document.documentElement.classList.add('pt-in')}}var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
+<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
 <link rel="stylesheet" href="{depth}assets/v3.css?v={V}">
 </head>
 <body>
@@ -42,7 +42,6 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <a class="pill" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<div class="pt" aria-hidden="true"><i></i></div>
 <nav class="mnav" aria-label="Menu mobile"><i class="mo" aria-hidden="true"></i><div class="ml"><a href="{depth}index.html"{" aria-current=page" if path == "index.html" else ""}><small>00</small><span>Home</span></a>{mnav}</div><div class="mfoot"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></nav>
 <main>
 """

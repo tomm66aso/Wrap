@@ -536,15 +536,13 @@ a:hover .go b,.go:hover b{background:var(--violet);color:var(--ink);box-shadow:n
 .nreal .phone.solo img{object-fit:cover;object-position:top center;border-radius:min(5.6cqh,40px)}
 
 /* ===== v3.2 ===== */
-/* 5 · page transition: the O of the logo */
-.pt{position:fixed;inset:0;z-index:300;pointer-events:none;display:grid;place-items:center;overflow:hidden}
-.pt i{width:min(28vmin,200px);aspect-ratio:.62;border-radius:999px;background:var(--violet);transform:rotate(35deg) scale(0);will-change:transform}
-.pt.go{pointer-events:auto}.pt.go i{animation:pt-cover .52s cubic-bezier(.7,0,.25,1) forwards}
-.pt-in .pt i{transform:rotate(35deg) scale(var(--ps,12))}
-.pt-in .pt.open i{animation:pt-open .7s cubic-bezier(.65,0,.2,1) forwards}
-@keyframes pt-cover{from{transform:rotate(35deg) scale(0)}to{transform:rotate(35deg) scale(var(--ps,12))}}
-@keyframes pt-open{from{transform:rotate(35deg) scale(var(--ps,12))}to{transform:rotate(80deg) scale(0)}}
-
+/* 5 · page transition: the new page opens through the O (native, never blocks) */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.75s}
+::view-transition-old(root){animation:vt-dim .75s cubic-bezier(.65,0,.25,1) both}
+::view-transition-new(root){animation:vt-o .75s cubic-bezier(.65,0,.25,1) both;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/var(--m,2400%) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='20' width='32' height='60' rx='16' transform='rotate(35 50 50)'/%3E%3C/svg%3E") center/2400% no-repeat}
+@keyframes vt-o{from{-webkit-mask-size:0%;mask-size:0%}to{-webkit-mask-size:2400%;mask-size:2400%}}
+@keyframes vt-dim{to{opacity:.35;transform:scale(.96)}}
 /* 10 · full-screen menu */
 @media(max-width:920px){
 .mnav{inset:0;z-index:58;padding:calc(96px + env(safe-area-inset-top)) var(--g) calc(24px + env(safe-area-inset-bottom));clip-path:none;transition:visibility 0s .7s;visibility:hidden;background:none;overflow:hidden}
@@ -567,31 +565,38 @@ a:hover .go b,.go:hover b{background:var(--violet);color:var(--ink);box-shadow:n
 .vh{transition:background .4s}.mopen .vh{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 
-/* 11 · home projects: swipe carousel on phones */
+/* 11 · home projects: compact swipe carousel on phones */
 .cdots{display:none}
 @media(max-width:900px){
-.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:6px var(--g) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:6px 8vw 4px;scrollbar-width:none;overscroll-behavior-x:contain}
 .cards::-webkit-scrollbar{display:none}
-.cards .card{flex:0 0 84%;scroll-snap-align:center;margin:0;transform-origin:50% 50%;will-change:transform}
-.cards .card .txt{padding:24px 22px 26px}
-.cards .card h3{font-size:clamp(42px,12vw,58px)}
+.cards .card{flex:0 0 84vw;scroll-snap-align:center;scroll-snap-stop:always;margin:0;transition:transform .35s var(--ease),opacity .35s}
+.cards .card .art{aspect-ratio:16/11}
+.cards .card .txt{padding:20px 20px 22px;gap:10px}
+.cards .card h3{font-size:clamp(36px,10.5vw,48px)}.cards .card h3 br{display:none}.cards .card h3 em{margin-left:.18em}
+.cards .card p{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cards .card dl{display:none}
+.cards .card .go{margin-top:4px}
+.cards .card:not(.on){transform:scale(.93);opacity:.55}
+.cards+.cdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
 }
-@media(max-width:900px){.cards+.cdots{display:flex;justify-content:center;gap:8px;margin-top:18px}}
 .cdots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .45s var(--ease),background .45s}
 .cdots i.on{width:26px;background:var(--violet)}
 
-/* 16 · offers: a deck to swipe on phones */
+/* 16 · offers: swipe row on phones, every card fully reachable */
+.dkn{display:none}
 @media(max-width:1000px){
-.offers[data-deck]{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:22px var(--g) 30px;scrollbar-width:none}
+.offers[data-deck]{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:18px 8vw 26px;scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch}
 .offers[data-deck]::-webkit-scrollbar{display:none}
-.offers[data-deck] .offer{flex:0 0 86%;scroll-snap-align:center;margin-right:-4%;will-change:transform;transform-origin:50% 100%;box-shadow:inset 0 0 0 1px var(--line),0 24px 50px #0008}
-.offers[data-deck] .offer.hot{order:-1;padding-top:44px;padding-bottom:40px;margin-top:-14px;box-shadow:0 30px 60px #9b76ea40}
-.offers[data-deck] .offer.rv{opacity:1;transition:box-shadow .3s}
+.offers[data-deck] .offer{flex:0 0 84vw;scroll-snap-align:center;scroll-snap-stop:always;transition:transform .35s var(--ease),opacity .35s,box-shadow .3s}
+.offers[data-deck] .offer.rv{opacity:1}
+.offers[data-deck] .offer.hot{order:-1}
+.offers[data-deck] .offer:not(.on){transform:scale(.94);opacity:.6}
 .offers[data-deck] .offer:hover{transform:none}
-.dkn{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dkn{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 4px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dkn b{color:var(--paper);font-weight:500}
 .dkn .cdots{display:flex;gap:8px;margin:0}
 }
-.dkn{display:none}@media(max-width:1000px){.dkn{display:flex}}
 
 /* 7 · stepped contact form */
 .cform .prog{display:none}
@@ -645,6 +650,6 @@ main>section,footer.vf{transition:none}
 .vf .huge .hop{animation:hop .6s cubic-bezier(.3,1.7,.5,1)}
 @keyframes hop{40%{translate:0 -22%}}
 
-@media(prefers-reduced-motion:reduce){.pt{display:none}.mnav .mo{display:none}.vf .huge.rise b,.vf .huge.rise span{--y:0px}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none!important}.mnav .mo{display:none}.vf .huge.rise b,.vf .huge.rise span{--y:0px}}
 .faq details.cl summary::after{transform:none;background:none;box-shadow:inset 0 0 0 1px var(--line-p)}
 @media(max-width:560px){.js-steps .nav .btn{padding:0 14px;white-space:nowrap;font-size:11px}}

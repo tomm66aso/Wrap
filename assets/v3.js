@@ -120,38 +120,16 @@ if(bc&&!RM){const c=bc.querySelector('.c');bc.addEventListener('pointermove',e=>
 
 /* ===== v3.2 ===== */
 {
-/* 5 · page transition with the O */
-const pt=$('.pt'),H=document.documentElement;
-if(pt){if(RM){H.classList.remove('pt-in')}
-  else{if(H.classList.contains('pt-in')){requestAnimationFrame(()=>{pt.classList.add('open');pt.firstElementChild.addEventListener('animationend',()=>{H.classList.remove('pt-in');pt.classList.remove('open')},{once:true})})}
-    document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;
-      const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;
-      if(u.pathname===location.pathname&&u.search===location.search)return;
-      e.preventDefault();try{sessionStorage.setItem('form-pt','1')}catch(err){}pt.classList.add('go');setTimeout(()=>{location.href=u.href},470)});
-    addEventListener('pageshow',e=>{if(e.persisted){pt.classList.remove('go','open');H.classList.remove('pt-in')}})}}
-
-/* 11 · home carousel */
-const cw=$('.cards');
-if(cw){const cs=$$('.card',cw),dots=$$('.cdots i');let raf=0;
-  const upd=()=>{raf=0;if(innerWidth>900){cs.forEach(c=>{c.style.transform='';c.style.filter=''});return}
-    const r=cw.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
-    cs.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=(b.left+b.width/2-cx)/b.width,a=Math.min(1,Math.abs(d));if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
-      if(!RM){c.style.transform='scale('+(1-a*.1).toFixed(4)+')';c.style.filter=a>.02?'blur('+(a*2.4).toFixed(2)+'px) brightness('+(1-a*.3).toFixed(3)+')':''}});
-    dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
-  cw.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
-
-/* 16 · offers deck */
-$$('[data-deck]').forEach(dk=>{const os=$$('.offer',dk);
+/* 11 + 16 · swipe rows: mark the centred card, sync the dots */
+const row=(el,items,dots,num)=>{let raf=0;const upd=()=>{raf=0;const r=el.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
+    items.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=i}});
+    items.forEach((c,i)=>c.classList.toggle('on',i===best));dots.forEach((d,i)=>d.classList.toggle('on',i===best));if(num)num.textContent=best+1};
+  el.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()};
+const cw=$('.cards');if(cw)row(cw,$$('.card',cw),$$('.cards+.cdots i'));
+$$('[data-deck]').forEach(dk=>{const os=$$('.offer',dk).sort((a,b)=>(b.classList.contains('hot')?1:0)-(a.classList.contains('hot')?1:0));
   const nav=document.createElement('div');nav.className='dkn';nav.setAttribute('aria-hidden','true');
   nav.innerHTML='<span><b>1</b> / '+os.length+'</span><div class="cdots">'+os.map(()=>'<i></i>').join('')+'</div><span><span class="it">Scorri</span><span class="en">Swipe</span> →</span>';dk.before(nav);
-  const num=nav.querySelector('b'),dots=$$('i',nav);let raf=0;
-  const upd=()=>{raf=0;if(innerWidth>1000){os.forEach(o=>{o.style.transform='';o.style.zIndex=''});return}
-    const r=dk.getBoundingClientRect(),cx=r.left+r.width/2;const vis=os.map(o=>{const b=o.getBoundingClientRect();return{o,d:(b.left+b.width/2-cx)/b.width}}).sort((x,y)=>x.d-y.d);
-    let best=0;vis.forEach((v,i)=>{if(Math.abs(v.d)<Math.abs(vis[best].d))best=i;const d=Math.max(-1.5,Math.min(2,v.d));
-      if(!RM)v.o.style.transform=d>0?'translateX('+(-d*58).toFixed(2)+'%) translateY('+(d*14).toFixed(1)+'px) scale('+(1-d*.07).toFixed(4)+') rotate('+(d*3).toFixed(2)+'deg)':'scale('+(1+d*.05).toFixed(4)+') rotate('+(d*4).toFixed(2)+'deg)';
-      v.o.style.zIndex=String(100-Math.round(d*10))});
-    num.textContent=best+1;dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
-  dk.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()});
+  row(dk,os,$$('i',nav),nav.querySelector('b'))});
 
 /* 7 · stepped form */
 const fm=$('#cf');
@@ -188,11 +166,11 @@ if(secs.length>1&&!RM){const rgb=v=>{const m=v.match(/[\d.]+/g)||[0,0,0,0];retur
 
 /* 18 · gentle snapping for the portal and the giant lines */
 if(!RM){const portal=$('.portal-sec'),giants=$$('.giant');
-  if(portal||giants.length){let touching=false,dir=1,ly=scrollY,tm=0,busy=false;
+  if(portal){let touching=false,dir=1,ly=scrollY,tm=0,busy=false;
     const go=y=>{busy=true;scrollTo({top:Math.round(y),behavior:'smooth'});setTimeout(()=>busy=false,800)};
     const snap=()=>{if(touching||busy)return;const vh=innerHeight;
       if(portal){const top=portal.getBoundingClientRect().top+scrollY,span=portal.offsetHeight-vh,p=(scrollY-top)/span;if(span>0&&p>.04&&p<.96){go(dir>0?top+span:top);return}}
-      for(const g of giants){const r=g.getBoundingClientRect(),off=r.top+r.height/2-vh/2;if(r.bottom>0&&r.top<vh&&Math.abs(off)>28&&Math.abs(off)<vh*.22){go(scrollY+off);return}}};
+};
     const sched=()=>{clearTimeout(tm);tm=setTimeout(snap,200)};
     addEventListener('touchstart',()=>{touching=true},{passive:true});addEventListener('touchend',()=>{touching=false;sched()},{passive:true});
     addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>2)dir=y>ly?1:-1;ly=y;sched()},{passive:true})}}
