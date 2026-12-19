@@ -88,7 +88,7 @@ if(lines.length){const cur=document.createElement('span');cur.className='code-cu
   else{const wait=ms=>new Promise(r=>setTimeout(r,ms));
     (async()=>{await opened;for(;;){for(const t of lines){const s=t.dataset.code;t.textContent='';t.parentElement.append(cur);
           for(let i=0;i<s.length;i++){t.innerHTML=tint(s.slice(0,i+1));await wait(document.hidden?400:22)}await wait(140)}
-        await wait(1800);if(box){box.dataset.screen='noi';await wait(4200);box.dataset.screen='tg';await wait(3600);box.dataset.screen='code'}lines.forEach(t=>t.textContent='');await wait(400)}})()}}
+        await wait(1800);if(box){box.dataset.screen='noi';await wait(4200);box.dataset.screen='wr';await wait(3600);box.dataset.screen='code'}lines.forEach(t=>t.textContent='');await wait(400)}})()}}
 
 /* ---- contact form → Supabase (t-lifeo · form_richieste, insert-only) ---- */
 const f=$('#cf');

@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "15"
+V = "16"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -55,7 +55,7 @@ def foot(depth=""):
 <div class="say">{T("Hai un’idea?<br><em>Parliamone.</em>", "Got an idea?<br><em>Let’s talk.</em>")}<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA}">WhatsApp · +39 392 340 5026</a></div>
 <div><h4>{T("Pagine", "Pages")}</h4><ul><li><a href="{depth}index.html">Home</a></li><li><a href="{depth}studio.html">Studio</a></li><li><a href="{depth}servizi.html">{T("Servizi", "Services")}</a></li><li><a href="{depth}progetti.html">{T("Progetti", "Work")}</a></li><li><a href="{depth}contatti.html">{T("Contatti", "Contact")}</a></li></ul></div>
 <div><h4>{T("Offerte", "Offers")}</h4><ul><li><a href="{depth}servizi.html#offerte">Landing page</a></li><li><a href="{depth}servizi.html#offerte">{T("Sito su misura", "Custom website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Brand + sito", "Brand + website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Prodotti digitali", "Digital products")}</a></li></ul></div>
-<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">Noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
+<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/wrappiamo.html">Wrappiamo</a></li><li><a href="{depth}case-study/noi.html">Noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
 </div>
 <div class="clock" data-clock><i></i><span class="where">Genova · <b data-time>--:--</b></span><span class="st" data-st></span></div>
 <div class="huge" role="img" aria-label="FORM®"><b>F</b><span>O</span><b>R</b><b>M</b><sup>®</sup></div>
@@ -81,6 +81,9 @@ def giant(text, cls=""):
     return f'<section class="giant {cls}" aria-hidden="true"><p>{text}</p></section>'
 
 NOIART = '<div class="glow"></div><div class="phone solo"><img src="{d}img/noi/home.webp" alt="Noi, schermata Home" loading="lazy"></div>'
+WRART = '<div class="wglow"></div><div class="browser wb"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it</span></div><img src="{d}img/wr/home.webp" alt="Wrappiamo, home del sito" loading="lazy"></div><div class="phone wp"><img src="{d}img/wr/m-home.webp" alt="Wrappiamo su telefono" loading="lazy"></div>'
+def wrart(d=""):
+    return WRART.replace("{d}", d)
 def noiart(d=""):
     return NOIART.replace("{d}", d)
 
@@ -111,7 +114,7 @@ def fanviz():
     return '<div class="hobj fan" aria-hidden="true">' + "".join(f'<div class="fc" style="--i:{k}"><span>0{k+1}</span><b>{n}</b></div>' for k, n in enumerate(names)) + '</div>'
 def coversviz():
     return ('<div class="hobj covers" aria-hidden="true">'
-        '<div class="cv"><div class="art tg"><div class="orbit"></div><div class="w" style="font-size:clamp(34px,4.4vw,70px)">TRADE<br><em>beyond</em><br>NOISE.</div></div></div>'
+        f'<div class="cv"><div class="art wr">{wrart()}</div></div>'
         f'<div class="cv"><div class="art nreal"><div class="phone" style="position:absolute;width:52%;left:24%;top:12%"><img src="img/noi/home.webp" alt=""></div></div></div>'
         '<div class="cv"><div class="art lab"><div class="gridl"></div><div class="cube" style="width:44%"><span style="font-size:clamp(34px,4vw,64px)">F</span></div></div></div></div>')
 def bcardviz():
@@ -158,7 +161,7 @@ f'''<section><div class="in">
 <section><div class="in">
 <div class="sh"><span class="lbl">{T("Dal nostro ecosistema", "From our ecosystem")}</span><div><h2>{T("Progetti con una <em>ragione</em>.", "Work with a <em>reason</em>.")}</h2><p><a class="under" href="progetti.html">{T("Tutti i progetti", "All work")} ↗</a></p></div></div>
 <div class="fmt" style="grid-template-columns:1fr 1fr">
-<a class="art tg rv" href="case-study/traderguardians.html" style="text-decoration:none"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>TraderGuardians</span><span class="go"><b>↗</b></span></div></a>
+<a class="art wr rv" href="case-study/wrappiamo.html" style="text-decoration:none"><div class="t"><span>WR / 001</span><span>Web</span></div>{wrart()}<div class="b"><span>Wrappiamo</span><span class="go"><b>↗</b></span></div></a>
 <a class="art nreal rv" href="case-study/noi.html" style="text-decoration:none"><div class="t"><span>NOI / 002</span><span>App</span></div>{noiart()}<div class="b"><span>Noi</span><span class="go"><b>↗</b></span></div></a>
 </div></div></section>
 ''' + cta() + foot())
@@ -238,22 +241,22 @@ f'''<section class="paper"><div class="in">
 ''' + cta() + foot())
 
 # ======================================================== PROGETTI
-write("progetti.html", head("progetti.html", "Progetti — FORM®", "Work — FORM®", "Progetti dell’ecosistema FORM: TraderGuardians, noi ed esperimenti di forma.") +
+write("progetti.html", head("progetti.html", "Progetti — FORM®", "Work — FORM®", "Progetti di FORM: Wrappiamo, Noi ed esperimenti di forma.") +
 hero(T("Progetti", "Work"), T("Selezione 2026", "Selection 2026"),
      T("Progetti con<br>una <em>ragione</em><br>d’essere.", "Work with<br>a <em>reason</em><br>to exist."),
      T("Ogni progetto nasce da una domanda precisa. Qui raccontiamo il problema, le scelte e il sistema che abbiamo costruito per rispondere.", "Every project starts from a precise question. Here we share the problem, the choices and the system we built to answer it."), vis=coversviz()) +
 f'''<section class="pidx-sec" style="padding:clamp(20px,3vw,40px) 0 0"><div class="in"><div class="pidx">
-<a href="case-study/traderguardians.html" data-prev="tg"><b>01</b><span class="nm">TraderGuardians</span><span class="ty">{T("Prodotto digitale", "Digital product")}</span><span class="yr">2026 ↗</span></a>
+<a href="case-study/wrappiamo.html" data-prev="wr"><b>01</b><span class="nm">Wrappiamo</span><span class="ty">{T("Sito web", "Website")}</span><span class="yr">2026 ↗</span></a>
 <a href="case-study/noi.html" data-prev="noi"><b>02</b><span class="nm">Noi<em>.</em></span><span class="ty">Brand · App</span><span class="yr">2026 ↗</span></a>
 <a href="#lab" data-prev="lab"><b>03</b><span class="nm">{T("Esperimenti", "Experiments")}</span><span class="ty">Creative technology</span><span class="yr">{T("In corso", "Ongoing")} ↓</span></a>
 </div></div>
-<div class="pprev" aria-hidden="true"><div class="pv tg"><div class="art tg"><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div></div></div><div class="pv noi"><div class="art nreal">{noiart()}</div></div><div class="pv lab"><div class="art lab"><div class="gridl"></div><div class="cube"><span>F</span></div></div></div></div></section>
+<div class="pprev" aria-hidden="true"><div class="pv wr"><div class="art wr">{wrart()}</div></div><div class="pv noi"><div class="art nreal">{noiart()}</div></div><div class="pv lab"><div class="art lab"><div class="gridl"></div><div class="cube"><span>F</span></div></div></div></div></section>
 <section style="padding-top:clamp(40px,5vw,80px)"><div class="in">
-<a class="proj" href="case-study/traderguardians.html">
-<div class="art tg rv"><div class="t"><span>TG / 001</span><span>Fintech — Digital product</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div>
-<div class="rv"><span class="lbl">01 / {T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3 style="margin-top:20px">Trader<br>Guardians</h3>
-<p class="q">{T("Come aiutare i trader a trasformare informazioni di mercato complesse in decisioni più consapevoli?", "How do you help traders turn complex market information into more deliberate decisions?")}</p>
-<dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Strategia di prodotto · Identità digitale · UX/UI", "Product strategy · Digital identity · UX/UI")}</dd><dt>{T("Tipo", "Type")}</dt><dd>{T("Progetto dell’ecosistema FORM", "FORM ecosystem project")}</dd></dl>
+<a class="proj" href="case-study/wrappiamo.html">
+<div class="art wr rv"><div class="t"><span>WR / 001</span><span>{T("Sito web — Wrapping e PPF", "Website — Wrapping &amp; PPF")}</span></div>{wrart()}<div class="b"><span>{T("Cambia colore. Proteggi tutto.", "Change colour. Protect everything.")}</span><span>2026</span></div></div>
+<div class="rv"><span class="lbl">01 / {T("Sito web · Wrapping", "Website · Wrapping")}</span><h3 style="margin-top:20px">Wrap<em>piamo</em></h3>
+<p class="q">{T("Come far percepire il valore artigianale di uno studio di wrapping a chi lo scopre da telefono?", "How do you make a wrapping studio’s craft felt by someone discovering it on a phone?")}</p>
+<dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Web design · Sviluppo · SEO", "Web design · Development · SEO")}</dd><dt>{T("Stato", "Status")}</dt><dd>{T("Online a breve", "Launching soon")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
 <a class="proj" href="case-study/noi.html">
 <div class="art nreal rv"><div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div>{noiart()}<div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div>
@@ -350,21 +353,46 @@ def case(path, t_it, t_en, desc, lbl, h1, q, art, meta, sections, palette, types
 <section class="violet" style="padding:0"><div class="in"><a class="nextc" href="{nxt[0]}"><div><span class="lbl">{T("Prossimo progetto", "Next project")}</span><h2 style="margin-top:16px">{nxt[1]}</h2></div><span class="go"><b>↗</b></span></a></div></section>
 ''' + foot(d))
 
-case("case-study/traderguardians.html", "TraderGuardians — FORM® Case study", "TraderGuardians — FORM® Case study", "TraderGuardians: strategia di prodotto, identità digitale e UX/UI per un prodotto fintech che mette disciplina e chiarezza al centro.",
-     T("Fintech · Prodotto digitale", "Fintech · Digital product"), "Trader<br><em>Guardians</em>",
-     T("Come aiutare i trader a trasformare informazioni di mercato complesse in decisioni più consapevoli?", "How do you help traders turn complex market information into more deliberate decisions?"),
-     ("tg", '<div class="t"><span>TG / 001</span><span>Discipline is a system</span></div><div class="orbit"></div><div class="w" style="font-size:clamp(60px,11vw,190px)">TRADE <em>beyond</em> NOISE.</div><div class="b"><span>FORM® / Digital experience</span><span>2026</span></div>'),
-     [(T("Settore", "Sector"), "Fintech"), (T("Ambito", "Scope"), T("Strategia · Prodotto digitale", "Strategy · Digital product")), (T("Servizi", "Services"), "Product strategy · Identity · UX/UI"), ("Studio", "FORM®")],
-     [("", T("La sfida", "The challenge"), T("Rendere leggibile il <em>rumore</em>.", "Making <em>noise</em> readable."),
-       "<p>" + T("I mercati producono più informazioni di quante una persona riesca a gestire. Il rischio non è sapere troppo poco, ma reagire a tutto: prendere decisioni d’impulso e perdere la propria disciplina.", "Markets produce more information than anyone can handle. The risk isn’t knowing too little, it’s reacting to everything: making impulsive calls and losing discipline.") + "</p><p>" + T("La domanda era come costruire un prodotto che aiuti a fermarsi, leggere il contesto e decidere con metodo, senza promettere scorciatoie.", "The question was how to build a product that helps traders pause, read the context and decide with method, without promising shortcuts.") + "</p>"),
-      ("paper", T("L’approccio", "The approach"), T("La chiarezza è una <em>scelta</em> di design.", "Clarity is a design <em>choice</em>."),
-       "<p>" + T("Abbiamo messo la disciplina al centro dell’esperienza: gerarchie nette, pochi segnali essenziali e un linguaggio che restituisce controllo invece di aumentare l’ansia.", "We put discipline at the centre of the experience: clear hierarchies, a few essential signals and a language that gives back control instead of adding anxiety.") + "</p><p>" + T("La direzione visiva usa un giallo acido come segnale e un viola profondo come voce del sistema: due colori, ruoli precisi.", "The visual direction uses an acid yellow as the signal and a deep violet as the system’s voice: two colours, precise roles.") + "</p>"),
-      ("", T("Il risultato", "The outcome"), T("Disciplina, trasformata in <em>esperienza</em>.", "Discipline, turned into <em>experience</em>."),
-       "<p>" + T("Un ecosistema di prodotto coerente, dall’identità alle interfacce, pronto a crescere con nuove funzioni senza perdere chiarezza.", "A consistent product ecosystem, from identity to interfaces, ready to grow with new features without losing clarity.") + "</p>")],
-     [(T("Segnale", "Signal"), "#d5ff3f", "#111014"), (T("Sistema", "System"), "#62439c", "#f2f0eb"), (T("Fondo", "Ground"), "#111014", "#f2f0eb"), (T("Carta", "Paper"), "#f2f0eb", "#111014")],
-     f'<div style="background:var(--ink);color:var(--paper)"><span class="lbl">Space Grotesk</span><span class="aa">Aa</span></div><div style="background:var(--acid);color:var(--ink)"><span class="lbl">DM Mono</span><span style="font:500 clamp(18px,2vw,26px)/1.5 var(--mono)">BUY / HOLD / WAIT<br>RISK 0.5R · SL 12</span></div>',
-     [(T("Oggi", "Today"), T("Tre segnali.<br>Non trenta.", "Three signals.<br>Not thirty."), "#d5ff3f", "#111014"), ("Journal", T("Perché sei<br>entrato?", "Why did you<br>enter?"), "#1a1820", "#f2f0eb"), (T("Regole", "Rules"), T("La tua<br>disciplina, <em>visibile</em>.", "Your discipline,<br><em>visible</em>."), "#62439c", "#f2f0eb")],
-     ("noi.html", "Noi<em>.</em>"))
+d = "../"
+write("case-study/wrappiamo.html", head("case-study/wrappiamo.html", "Wrappiamo — FORM® Case study", "Wrappiamo — FORM® Case study", "Wrappiamo: design e sviluppo del sito di uno studio di wrapping e PPF. Case study di FORM.", d) + f"""
+<section class="ph"><div class="in">
+<span class="lbl">{T("Sito web · Wrapping e PPF", "Website · Wrapping &amp; PPF")}</span>
+<h1>Wrap<em>piamo</em></h1>
+<div class="foot"><p class="lead">{T("Uno studio che cambia colore ad auto, barche e arredi, e li protegge con pellicole invisibili. Il sito doveva far sentire la stessa cura del lavoro in officina.", "A studio that changes the colour of cars, boats and furniture, and protects them with invisible films. The website had to convey the same care as the work in the shop.")}</p><div></div></div>
+<dl class="meta"><div><dt>{T("Settore", "Sector")}</dt><dd>{T("Car wrapping · PPF", "Car wrapping · PPF")}</dd></div><div><dt>{T("Ambito", "Scope")}</dt><dd>{T("Web design · Sviluppo · SEO", "Web design · Development · SEO")}</dd></div><div><dt>{T("Pagine", "Pages")}</dt><dd>{T("8, più preventivo guidato", "8, plus a guided quote")}</dd></div><div><dt>{T("Stato", "Status")}</dt><dd>{T("Online a breve", "Launching soon")}</dd></div></dl>
+</div></section>
+<section class="wrband"><div class="in">
+<div class="browser wrb rv" data-par=".04"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it</span></div><img src="{d}img/wr/home.webp" alt="Home del sito Wrappiamo" loading="lazy"></div>
+<p class="mute" style="margin-top:18px;font-size:14px">{T("La home: una BMW viola, una frase e due azioni. Il colore è il messaggio.", "The homepage: a purple BMW, one sentence and two actions. The colour is the message.")}</p>
+</div></section>
+<section><div class="in two"><div><span class="lbl">{T("La sfida", "The challenge")}</span><h2>{T("Un lavoro da <em>toccare</em>, mostrato su uno schermo.", "Work you want to <em>touch</em>, shown on a screen.")}</h2></div>
+<div class="txt rv"><p>{T("Nel wrapping la differenza la fanno i dettagli: un bordo rifinito, una piega pulita, un colore che cambia con la luce. I siti del settore spesso mostrano tutto allo stesso modo, con gallerie infinite e poco racconto.", "In wrapping, details make the difference: a finished edge, a clean fold, a colour that shifts with the light. Sites in this field often show everything the same way, with endless galleries and little story.")}</p>
+<p>{T("Serviva un sito che facesse capire in pochi secondi cosa fa lo studio, e che portasse a una richiesta di preventivo senza attriti.", "The site needed to explain in seconds what the studio does, and lead to a quote request without friction.")}</p></div></div></section>
+<section class="wrdark"><div class="in">
+<div class="sh"><span class="lbl">{T("Le pagine", "The pages")}</span><div><h2>{T("Un servizio, <em>una pagina</em>.", "One service, <em>one page</em>.")}</h2><p class="mute">{T("Car wrapping, PPF, nautica e interni hanno ognuno la propria pagina, con una foto vera e una frase sola. Poi il campionario colori e i lavori.", "Car wrapping, PPF, marine and interiors each have their own page, with a real photo and a single sentence. Then the colour samples and the work.")}</p></div></div>
+<div class="wgrid">
+<figure class="rv"><div class="browser"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it/car-wrapping</span></div><img src="{d}img/wr/car-wrapping.webp" alt="Pagina Car wrapping" loading="lazy"></div><figcaption>Car wrapping</figcaption></figure>
+<figure class="rv"><div class="browser"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it/ppf</span></div><img src="{d}img/wr/ppf.webp" alt="Pagina PPF" loading="lazy"></div><figcaption>PPF</figcaption></figure>
+<figure class="rv"><div class="browser"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it/lavori</span></div><img src="{d}img/wr/lavori.webp" alt="Pagina Lavori" loading="lazy"></div><figcaption>{T("Lavori", "Work")}</figcaption></figure>
+<figure class="rv"><div class="browser"><div class="bb"><i></i><i></i><i></i><span>wrappiamo.it/preventivo</span></div><img src="{d}img/wr/preventivo.webp" alt="Preventivo guidato" loading="lazy"></div><figcaption>{T("Preventivo in un minuto", "One-minute quote")}</figcaption></figure>
+</div></div></section>
+<section class="wrdark" style="padding-top:0"><div class="in">
+<div class="sh"><span class="lbl">Mobile</span><div><h2>{T("Pensato per il <em>pollice</em>.", "Built for the <em>thumb</em>.")}</h2><p class="mute">{T("La maggior parte dei clienti arriva da Instagram, quindi da telefono. Ogni pagina parte da lì.", "Most clients arrive from Instagram, so on a phone. Every page starts there.")}</p></div></div>
+<div class="wphones">
+<figure class="rv"><div class="phone" data-par=".05"><img src="{d}img/wr/m-home.webp" alt="Home su telefono" loading="lazy"></div><figcaption>Home</figcaption></figure>
+<figure class="rv"><div class="phone" data-par=".03"><img src="{d}img/wr/m-lavori.webp" alt="Lavori su telefono" loading="lazy"></div><figcaption>{T("Lavori", "Work")}</figcaption></figure>
+</div></div></section>
+<section class="paper wrsys"><div class="in">
+<div class="sh"><span class="lbl">{T("Sistema visivo", "Visual system")}</span><div><h2>{T("Nero officina, <em>rosso</em> segnale.", "Workshop black, signal <em>red</em>.")}</h2><p class="mute">{T("Fondi scuri per far risaltare le vernici, un rosso deciso solo per le azioni, e un unico carattere, Archivo, in tutti i pesi.", "Dark grounds to make the paint stand out, a bold red only for actions, and a single typeface, Archivo, in every weight.")}</p></div></div>
+<div class="sw rv"><div style="background:#0a0a0b;color:#f2ede6">{T("Fondo", "Ground")}<br>#0A0A0B</div><div style="background:#1b1b1e;color:#f2ede6">{T("Superficie", "Surface")}<br>#1B1B1E</div><div style="background:#be0e1f;color:#f2ede6">{T("Azione", "Action")}<br>#BE0E1F</div><div style="background:#f2ede6;color:#0a0a0b;box-shadow:inset 0 0 0 1px #0000001a">{T("Testo", "Text")}<br>#F2EDE6</div></div>
+<div class="type rv"><div style="background:#0a0a0b;color:#f2ede6"><span class="lbl" style="color:#a29e99">Archivo</span><span style="font:800 clamp(48px,6.4vw,110px)/.92 'Archivo',var(--display);letter-spacing:-.04em">{T("Cambia colore.<br><span style='color:#a29e99'>Proteggi tutto.</span>", "Change colour.<br><span style='color:#a29e99'>Protect everything.</span>")}</span></div>
+<div style="background:#be0e1f;color:#f2ede6"><span class="lbl" style="color:#f2ede6">{T("Tono", "Tone")}</span><span style="font-size:clamp(18px,1.6vw,24px);line-height:1.5">{T("Frasi brevi, verbi diretti. Niente gergo tecnico: il cliente deve capire cosa ottiene, non come si posa una pellicola.", "Short sentences, direct verbs. No jargon: clients should understand what they get, not how a film is applied.")}</span></div></div>
+</div></section>
+<section><div class="in two"><div><span class="lbl">{T("Il risultato", "The outcome")}</span><h2>{T("Dal colore al <em>preventivo</em>, in un minuto.", "From colour to <em>quote</em>, in a minute.")}</h2></div>
+<div class="txt rv"><p>{T("Un sito multipagina veloce, ottimizzato per Google e pensato per il telefono, con un preventivo guidato in quattro domande che prepara il messaggio da mandare allo studio.", "A fast multi-page site, optimised for Google and designed for phones, with a guided four-question quote that prepares the message to send to the studio.")}</p>
+<p>{T("Il sito va online a breve.", "The site launches soon.")}</p></div></div></section>
+<section class="violet" style="padding:0"><div class="in"><a class="nextc" href="noi.html"><div><span class="lbl">{T("Prossimo progetto", "Next project")}</span><h2>Noi<em>.</em></h2></div><span class="go"><b>↗</b></span></a></div></section>
+""" + foot(d))
 
 d = "../"
 write("case-study/noi.html", head("case-study/noi.html", "Noi — FORM® Case study", "Noi — FORM® Case study", "Noi: brand, sito e prodotto per l’app privata delle coppie. Case study di FORM.", d) + f"""
@@ -403,7 +431,7 @@ write("case-study/noi.html", head("case-study/noi.html", "Noi — FORM® Case st
 </div></section>
 <section><div class="in two"><div><span class="lbl">{T("Il risultato", "The outcome")}</span><h2>{T("Un universo da vivere <em>in due</em>.", "A universe to live <em>together</em>.")}</h2></div>
 <div class="txt rv"><p>{T("Un brand riconoscibile, un sito che racconta e raccoglie la lista d’attesa, e un’app web già usata dalle prime coppie. La versione per App Store e Google Play è in arrivo.", "A recognisable brand, a website that tells the story and collects the waitlist, and a web app already used by the first couples. The App Store and Google Play version is on the way.")}</p></div></div></section>
-<section class="violet" style="padding:0"><div class="in"><a class="nextc" href="traderguardians.html"><div><span class="lbl">{T("Prossimo progetto", "Next project")}</span><h2>Trader<em>Guardians</em></h2></div><span class="go"><b>↗</b></span></a></div></section>
+<section class="violet" style="padding:0"><div class="in"><a class="nextc" href="wrappiamo.html"><div><span class="lbl">{T("Prossimo progetto", "Next project")}</span><h2>Wrap<em>piamo</em></h2></div><span class="go"><b>↗</b></span></a></div></section>
 """ + foot(d))
 
 # ======================================================== HOME
@@ -415,7 +443,7 @@ LAPTOP = f"""<div class="code-computer" role="img" aria-label="{T('Portatile FOR
 <div class="base"><div class="deck"><div class="speaker l"></div><div class="keys"></div><div class="speaker r"></div><div class="pad"></div><div class="notch"></div></div><div class="side front"></div><div class="side back"></div><div class="side left"></div><div class="side right"></div></div>
 <div class="lid"><div class="lid-back"><span class="flogo">{LOGO}</span></div><div class="lid-edge front"></div><div class="lid-edge left"></div><div class="lid-edge right"></div>
 <div class="lid-screen"><div class="bezel"><i class="cam"></i><div class="code-screen"><div class="code-toolbar"><span class="traffic"><i></i><i></i><i></i></span><span>form.studio / playground</span><span>live</span></div>
-<div class="code-window"><div class="code-scroll">{code_lines}</div></div><div class="screen-status"><span><i></i>RUNNING</span><span>FORM STUDIO</span></div></div><div class="scr-shot scr-noi"><img src="img/noi/site.webp" alt=""></div><div class="scr-shot scr-tg"><b>TRADE<br><em>beyond</em><br>NOISE.</b></div><i class="glare"></i></div></div></div>
+<div class="code-window"><div class="code-scroll">{code_lines}</div></div><div class="screen-status"><span><i></i>RUNNING</span><span>FORM STUDIO</span></div></div><div class="scr-shot scr-noi"><img src="img/noi/site.webp" alt=""></div><div class="scr-shot scr-wr"><img src="img/wr/home.webp" alt=""></div><i class="glare"></i></div></div></div>
 </div></div><div class="computer-caption"><span>FORM® / creative systems</span><span>2026</span></div></div>"""
 SERV = [("01", T("Strategia digitale", "Digital strategy"), T("Posizionamento, visione di prodotto, roadmap.", "Positioning, product vision, roadmap.")),
         ("02", T("Identità &amp; direzione creativa", "Identity &amp; creative direction"), T("Logo, sistemi visivi, tipografia, tono.", "Logo, visual systems, typography, tone.")),
@@ -444,7 +472,7 @@ f"""<section class="hh"><div class="in">
 </div></section>
 <section id="lavori"><div class="in">
 <div class="sh"><span class="lbl">{T("Progetti", "Work")}</span><div><h2>{T("Ogni progetto ha una <em>forma</em> da scoprire.", "Every project has a <em>shape</em> to discover.")}</h2></div></div>
-<div class="cards"><a class="card c1" href="case-study/traderguardians.html"><div class="txt"><span class="lbl">{T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3>Trader<br><em>Guardians</em></h3><p>{T("Come aiutare i trader a trasformare informazioni complesse in decisioni più consapevoli.", "Helping traders turn complex information into more deliberate decisions.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>Strategy · Identity · UX/UI</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art tg"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div></a>
+<div class="cards"><a class="card c1" href="case-study/wrappiamo.html"><div class="txt"><span class="lbl">{T("Sito web · Wrapping e PPF", "Website · Wrapping &amp; PPF")}</span><h3>Wrap<em>piamo</em></h3><p>{T("Il sito di uno studio di wrapping e PPF: auto, barche e interni raccontati come lavori di sartoria, con un preventivo in un minuto.", "The website of a wrapping and PPF studio: cars, boats and interiors presented as tailored work, with a one-minute quote.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Web design · Sviluppo · SEO", "Web design · Development · SEO")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art wr"><div class="t"><span>WR / 001</span><span>Web</span></div>{wrart()}<div class="b"><span>{T("Cambia colore. Proteggi tutto.", "Change colour. Protect everything.")}</span><span>2026</span></div></div></a>
 <a class="card c2" href="case-study/noi.html"><div class="txt"><span class="lbl">{T("Brand experience · App", "Brand experience · App")}</span><h3>Noi<em>.</em></h3><p>{T("L’app privata per le coppie: sogni, ricordi, lettere da aprire un giorno. Brand, sito e prodotto.", "The private app for couples: dreams, memories, letters to open one day. Brand, website and product.")}</p><dl><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art nreal"><div class="t"><span>NOI / 002</span><span>App</span></div>{noiart()}<div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div></a>
 <a class="card c3" href="progetti.html"><div class="txt"><span class="lbl">Creative technology</span><h3>{T("Esperimenti di <em>forma</em>", "Experiments in <em>form</em>")}</h3><p>{T("Il nostro laboratorio di 3D, motion e interazione. Il portatile qui sopra è nato qui.", "Our lab for 3D, motion and interaction. The laptop above was born here.")}</p><dl><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl><span class="go">{T("Tutti i progetti", "All work")} <b>↗</b></span></div><div class="art lab"><div class="t"><span>LAB / 003</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div></a></div><div class="cdots" aria-hidden="true"><i></i><i></i><i></i></div>
 
