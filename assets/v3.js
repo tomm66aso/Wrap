@@ -100,14 +100,14 @@ const portal=document.querySelector('.portal-sec'),pars=$$('[data-par]'),giants=
 if(!RM&&(portal||pars.length||giants.length)){let tick=false;
   const upd=()=>{tick=false;const vh=innerHeight;
     if(portal){const r=portal.getBoundingClientRect(),span=portal.offsetHeight-vh,p=Math.max(0,Math.min(1,-r.top/span));
-      const W=innerWidth,vm=Math.min(W,vh),w0=Math.min(vm*.28,240),h0=Math.min(vm*.44,380),need=Math.hypot(W,vh)/w0*1.08;
-      const e=p<.08?0:Math.pow((p-.08)/.92,2.2),s=1+e*(need-1),rr=w0/2*s,a=Math.max(0,(h0/2-w0/2)*s),cx=W/2,cy=vh/2,an=35*Math.PI/180,ca=Math.cos(an),sa=Math.sin(an);
+      const st=portal.querySelector('.portal-sticky'),W=st.clientWidth,H=st.clientHeight,vm=Math.min(W,H),w0=Math.min(vm*.28,240),h0=Math.min(vm*.44,380),need=Math.hypot(W,H)/w0*1.08;
+      const e=p<.08?0:Math.pow((p-.08)/.92,2.2),s=1+e*(need-1),rr=w0/2*s,a=Math.max(0,(h0/2-w0/2)*s),cx=W/2,cy=H/2,an=35*Math.PI/180,ca=Math.cos(an),sa=Math.sin(an);
       const pts=[],N=28,pt=(x,y)=>pts.push([cx+x*ca-y*sa,cy+x*sa+y*ca]);
       for(let i=0;i<=N;i++){const t=Math.PI*i/N;pt(rr*Math.cos(t),-a-rr*Math.sin(t))}
       for(let i=0;i<=N;i++){const t=Math.PI+Math.PI*i/N;pt(rr*Math.cos(t),a-rr*Math.sin(t))}
       const poly=pts.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',');
       const inr=portal.querySelector('.portal-in');inr.style.clipPath=inr.style.webkitClipPath='polygon('+poly+')';
-      const ring=portal.querySelector('.portal-ring path');if(ring){portal.querySelector('.portal-ring').setAttribute('viewBox','0 0 '+W+' '+vh);ring.setAttribute('d','M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z')}
+      const ring=portal.querySelector('.portal-ring path');if(ring){const sv=portal.querySelector('.portal-ring');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('preserveAspectRatio','none');ring.setAttribute('d','M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z')}
       portal.style.setProperty('--p',p.toFixed(3))}
     pars.forEach(el=>{const r=el.getBoundingClientRect(),d=r.top+r.height/2-vh/2;el.style.translate='0 '+Math.max(-60,Math.min(60,d*parseFloat(el.dataset.par))).toFixed(1)+'px'});
     giants.forEach(g=>{const r=g.getBoundingClientRect(),d=(r.top-vh)/(vh+r.height);g.style.setProperty('--gx',(d*28).toFixed(2)+'vw')})};
