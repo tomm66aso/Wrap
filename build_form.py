@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "12"
+V = "13"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -35,7 +35,8 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 </head>
 <body>
 {intro_html}
-<i class="vtr" aria-hidden="true"></i>
+<svg class="vtr" aria-hidden="true"><path/></svg>
+<div class="pg">
 <header class="vh">
 <a class="flogo" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
 <nav aria-label="Principale">{nav}</nav>
@@ -43,7 +44,7 @@ def head(path, t_it, t_en, desc, depth="", intro=True):
 <a class="pill" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<nav class="mnav" aria-label="Menu mobile"><i class="mo" aria-hidden="true"></i><div class="ml"><a href="{depth}index.html"{" aria-current=page" if path == "index.html" else ""}><small>00</small><span>Home</span></a>{mnav}</div><div class="mfoot"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></nav>
+<nav class="mnav" aria-label="Menu mobile"><svg class="medge" aria-hidden="true"><path/></svg><i class="mbg" aria-hidden="true"></i><span class="mlbl" aria-hidden="true">Menu</span><div class="ml"><a href="{depth}index.html"{" aria-current=page" if path == "index.html" else ""}><small>00</small><span>Home</span></a>{mnav}</div><div class="mfoot"><div class="clock" data-clock><i></i><span class="where">Genova · <b data-time>--:--</b></span><span class="st" data-st></span></div><div class="mb"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></div></nav>
 <main>
 """
 
@@ -62,6 +63,7 @@ def foot(depth=""):
 </footer>
 <a class="cta-fix" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <a class="wa" href="{WA}" aria-label="WhatsApp">{WAI}</a>
+</div>
 <script src="{depth}assets/v3.js?v={V}"></script>
 </body>
 </html>
