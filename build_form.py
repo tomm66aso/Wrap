@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "3"
+V = "4"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -11,48 +11,61 @@ NAV = [("studio.html", T("Studio", "Studio")), ("servizi.html", T("Servizi", "Se
        ("progetti.html", T("Progetti", "Work")), ("contatti.html", T("Contatti", "Contact"))]
 ARROW = '<svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg>'
 
-def head(path, t_it, t_en, desc, depth=""):
+LOGO = 'F<span>O</span>RM<sup>®</sup>'
+EMAIL = "t.porro@yahoo.com"
+WA = "https://wa.me/393923405026"
+WAI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>'
+
+def head(path, t_it, t_en, desc, depth="", intro=True):
     nav = "".join(f'<a href="{depth}{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for h, n in NAV)
-    return f'''<!doctype html>
+    intro_html = f'<div class="intro" aria-hidden="true"><span class="flogo"><b>F</b><span>O</span><b>R</b><b>M</b><sup>®</sup></span></div>' if intro else ''
+    return f"""<!doctype html>
 <html lang="it" data-title-it="{t_it}" data-title-en="{t_en}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111014"><meta name="description" content="{desc}">
-<meta property="og:title" content="{t_it}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
+<meta property="og:title" content="{t_it}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="{depth}og.png">
 <title>{t_it}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{depth}assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{depth}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{{if(sessionStorage.getItem('form-intro'))document.documentElement.classList.add('seen');var l=localStorage.getItem('form-language');if(l)document.documentElement.lang=l}}catch(e){{}}</script>
 <link rel="stylesheet" href="{depth}assets/v3.css?v={V}">
 </head>
 <body>
+{intro_html}
 <header class="vh">
-<a class="logo" href="{depth}index.html" aria-label="FORM home">F<i>O</i>RM<sup>®</sup></a>
+<a class="flogo" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
 <nav aria-label="Principale">{nav}</nav>
 <div class="tools"><button class="lang" data-lang="it">IT</button><span>/</span><button class="lang" data-lang="en">EN</button></div>
-<a class="cta-s" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
+<a class="pill" href="{depth}contatti.html">{T("Parliamone", "Let’s talk")} {ARROW}</a>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<nav class="mnav" aria-label="Menu mobile"><a href="{depth}index.html">Home</a>{nav}</nav>
+<nav class="mnav" aria-label="Menu mobile"><a href="{depth}index.html">Home</a>{nav}<div class="mfoot"><a class="btn" href="{WA}">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">Email</a></div></nav>
 <main>
-'''
+"""
 
 def foot(depth=""):
-    return f'''</main>
+    return f"""</main>
 <footer class="vf">
-<div><a class="logo" href="{depth}index.html">F<i>O</i>RM<sup>®</sup></a><p class="mute" style="margin-top:14px;max-width:34ch">{T("Studio creativo indipendente. Strategia, identità e digitale. Italia / ovunque.", "Independent creative studio. Strategy, identity and digital. Italy / everywhere.")}</p></div>
-<div><h4>{T("Pagine", "Pages")}</h4><ul><li><a href="{depth}studio.html">Studio</a></li><li><a href="{depth}servizi.html">{T("Servizi", "Services")}</a></li><li><a href="{depth}progetti.html">{T("Progetti", "Work")}</a></li><li><a href="{depth}contatti.html">{T("Contatti", "Contact")}</a></li></ul></div>
-<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">noi</a></li></ul></div>
-<div><h4>{T("Scrivici", "Write to us")}</h4><ul><li><a href="mailto:hello@form.studio">hello@form.studio</a></li><li>{T("Italia / ovunque", "Italy / everywhere")}</li></ul></div>
-<div class="legal"><span>FORM® / EST. 2026 — © <span data-year>2026</span></span><span>{T("NON SEGUIAMO LE FORME. LE CREIAMO.", "WE DON’T FOLLOW FORMS. WE CREATE THEM.")}</span></div>
+<div class="top">
+<div class="say">{T("Hai un’idea?<br><em>Parliamone.</em>", "Got an idea?<br><em>Let’s talk.</em>")}<a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA}">WhatsApp · +39 392 340 5026</a></div>
+<div><h4>{T("Pagine", "Pages")}</h4><ul><li><a href="{depth}index.html">Home</a></li><li><a href="{depth}studio.html">Studio</a></li><li><a href="{depth}servizi.html">{T("Servizi", "Services")}</a></li><li><a href="{depth}progetti.html">{T("Progetti", "Work")}</a></li><li><a href="{depth}contatti.html">{T("Contatti", "Contact")}</a></li></ul></div>
+<div><h4>{T("Offerte", "Offers")}</h4><ul><li><a href="{depth}servizi.html#offerte">Landing page</a></li><li><a href="{depth}servizi.html#offerte">{T("Sito su misura", "Custom website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Brand + sito", "Brand + website")}</a></li><li><a href="{depth}servizi.html#offerte">{T("Prodotti digitali", "Digital products")}</a></li></ul></div>
+<div><h4>{T("Progetti", "Work")}</h4><ul><li><a href="{depth}case-study/traderguardians.html">TraderGuardians</a></li><li><a href="{depth}case-study/noi.html">noi</a></li><li><a href="{depth}progetti.html">{T("Esperimenti", "Experiments")}</a></li></ul></div>
+</div>
+<a class="huge" href="{depth}index.html" aria-label="FORM home">{LOGO}</a>
+<div class="legal"><span>FORM® — © <span data-year>2026</span> · {T("Studio creativo indipendente · Italia / ovunque", "Independent creative studio · Italy / everywhere")}</span><span>{T("Non seguiamo le forme. Le creiamo.", "We don’t follow forms. We create them.")}</span></div>
 </footer>
+<a class="wa" href="{WA}" aria-label="WhatsApp">{WAI}</a>
 <script src="{depth}assets/v3.js?v={V}"></script>
 </body>
 </html>
-'''
+"""
 
 def hero(lbl_l, lbl_r, h1, lead, idx=""):
     return f'''<section class="ph"><div class="in">
-<div class="top"><span class="lbl">{lbl_l}</span><span class="lbl mute">{lbl_r}</span></div>
+<span class="lbl">{lbl_l}</span>
 <h1>{h1}</h1>
 <div class="foot"><p class="lead">{lead}</p><div class="idx">{idx}</div></div>
 </div></section>
@@ -63,7 +76,7 @@ def cta(depth="", h=None, p=None):
     p = p or T("Raccontaci cosa vorresti costruire. Ti rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you’d like to build. We’ll reply with questions, a direction and next steps.")
     return f'''<section class="cta violet"><div class="in">
 <span class="lbl">{T("Contatti", "Contact")}</span>
-<h2 class="rv" style="margin-top:24px">{h}</h2>
+<h2 class="rv">{h}</h2>
 <div class="row rv"><p>{p}</p><a class="btn" href="{depth}contatti.html">{T("Parliamo del tuo progetto", "Talk about your project")} {ARROW}</a></div>
 </div></section>
 '''
@@ -80,7 +93,7 @@ MQ = '<div class="mq" aria-hidden="true"><div>' + "".join("<span>" + "".join(f"{
 
 # ======================================================== STUDIO
 write("studio.html", head("studio.html", "Studio — FORM®", "The studio — FORM®", "FORM è uno studio creativo indipendente: un team snello, una rete di specialisti e un metodo chiaro per dare forma a brand e prodotti digitali.") +
-hero(T("01 — Lo studio", "01 — The studio"), "FORM® / EST. 2026",
+hero(T("Lo studio", "The studio"), "FORM® / EST. 2026",
      T("Uno studio<br>indipendente.<br><em>Per scelta.</em>", "An independent<br>studio.<br><em>By choice.</em>"),
      T("Un team snello, una rete di specialisti e un’idea chiara: la forma è una scelta strategica. Lavoriamo vicino a chi costruisce qualcosa di nuovo e trasformiamo visioni in identità, prodotti ed esperienze.",
        "A small core team, a trusted network of specialists and one clear idea: form is a strategic choice. We work closely with people building something new and turn visions into identities, products and experiences."),
@@ -95,7 +108,7 @@ f'''<section><div class="in">
 </div></div></section>
 {MQ}
 <section class="paper" id="principi"><div class="in">
-<div class="sh"><span class="lbl">{T("02 / Principi", "02 / Principles")}</span><div><h2>{T("Cinque idee che<br>guidano <em>ogni</em> scelta.", "Five ideas behind<br><em>every</em> decision.")}</h2></div></div>
+<div class="sh"><span class="lbl">{T("Principi", "Principles")}</span><div><h2>{T("Cinque idee che<br>guidano <em>ogni</em> scelta.", "Five ideas behind<br><em>every</em> decision.")}</h2></div></div>
 <div class="plist">
 <article class="rv"><b>01</b><h3>{T("Prima la direzione, poi la forma", "Direction first, then form")}</h3><p>{T("Il design arriva dopo una domanda chiara: cosa deve cambiare, per chi, e perché adesso. Senza una direzione, anche la grafica migliore resta decorazione.", "Design comes after a clear question: what has to change, for whom, and why now. Without direction, even great visuals are just decoration.")}</p></article>
 <article class="rv"><b>02</b><h3>{T("Meno, ma più intenzionale", "Less, but more deliberate")}</h3><p>{T("Togliamo finché resta solo ciò che serve. Ogni elemento deve guadagnarsi il suo posto: un colore, una parola, un’interazione.", "We remove until only what matters is left. Every element has to earn its place: a colour, a word, an interaction.")}</p></article>
@@ -104,59 +117,80 @@ f'''<section><div class="in">
 <article class="rv"><b>05</b><h3>{T("Costruito per evolvere", "Built to evolve")}</h3><p>{T("Un brand o un prodotto non è mai finito. Consegniamo sistemi documentati che il tuo team può far crescere nel tempo.", "A brand or a product is never finished. We hand over documented systems your team can keep growing.")}</p></article>
 </div></div></section>
 <section id="metodo"><div class="in">
-<div class="sh"><span class="lbl">{T("03 / Metodo", "03 / Method")}</span><div><h2>{T("Quattro fasi.<br>Nessuna <em>scatola nera</em>.", "Four phases.<br>No <em>black box</em>.")}</h2><p class="mute">{T("Ogni fase si chiude con qualcosa di concreto da vedere, discutere e approvare. Sai sempre a che punto siamo.", "Every phase ends with something concrete to see, discuss and approve. You always know where we are.")}</p></div></div>
+<div class="sh"><span class="lbl">{T("Metodo", "Method")}</span><div><h2>{T("Quattro fasi.<br>Nessuna <em>scatola nera</em>.", "Four phases.<br>No <em>black box</em>.")}</h2><p class="mute">{T("Ogni fase si chiude con qualcosa di concreto da vedere, discutere e approvare. Sai sempre a che punto siamo.", "Every phase ends with something concrete to see, discuss and approve. You always know where we are.")}</p></div></div>
 <div class="phases">
 <div class="phase rv"><span class="n">01 — {T("Ascolto", "Listen")}</span><h3>{T("Capire", "Understand")}</h3><p>{T("Contesto, persone, obiettivi e vincoli. Facciamo le domande scomode all’inizio, non alla fine.", "Context, people, goals and constraints. We ask the hard questions at the start, not the end.")}</p><ul><li>{T("Workshop iniziale", "Kick-off workshop")}</li><li>{T("Ricerca e benchmark", "Research &amp; benchmark")}</li><li>{T("Obiettivi misurabili", "Measurable goals")}</li></ul></div>
 <div class="phase rv"><span class="n">02 — {T("Direzione", "Direction")}</span><h3>{T("Decidere", "Decide")}</h3><p>{T("Trasformiamo la ricerca in una direzione chiara: posizionamento, concetto, tono.", "We turn research into a clear direction: positioning, concept, tone.")}</p><ul><li>{T("Strategia e posizionamento", "Strategy &amp; positioning")}</li><li>{T("Concept creativo", "Creative concept")}</li><li>{T("Prime direzioni visive", "First visual routes")}</li></ul></div>
 <div class="phase rv"><span class="n">03 — {T("Forma", "Form")}</span><h3>{T("Progettare", "Design")}</h3><p>{T("Identità, interfacce e prototipi. Iteriamo con te finché ogni dettaglio è al suo posto.", "Identity, interfaces and prototypes. We iterate with you until every detail is right.")}</p><ul><li>{T("Identità e sistema visivo", "Identity &amp; visual system")}</li><li>{T("UX / UI e prototipi", "UX / UI &amp; prototypes")}</li><li>{T("Contenuti e motion", "Content &amp; motion")}</li></ul></div>
 <div class="phase rv"><span class="n">04 — {T("Lancio", "Launch")}</span><h3>{T("Costruire", "Build")}</h3><p>{T("Sviluppo, test e messa online. Poi misuriamo e miglioriamo, insieme.", "Development, testing and launch. Then we measure and improve, together.")}</p><ul><li>{T("Sviluppo front-end", "Front-end development")}</li><li>{T("Test e ottimizzazione", "Testing &amp; optimisation")}</li><li>{T("Linee guida e passaggio", "Guidelines &amp; handover")}</li></ul></div>
 </div></div></section>
-<section class="acid" id="discipline"><div class="in">
-<div class="sh"><span class="lbl">{T("04 / Discipline", "04 / Disciplines")}</span><div><h2>{T("Tutto quello che serve<br>per prendere <em>forma</em>.", "Everything it takes<br>to take <em>shape</em>.")}</h2></div></div>
+<section class="paper" id="discipline" style="padding-top:0"><div class="in">
+<div class="sh"><span class="lbl">{T("Discipline", "Disciplines")}</span><div><h2>{T("Tutto quello che serve<br>per prendere <em>forma</em>.", "Everything it takes<br>to take <em>shape</em>.")}</h2></div></div>
 <div class="tags rv"><span>{T("Strategia", "Strategy")}</span><span>Naming</span><span>Brand identity</span><span>{T("Tipografia", "Typography")}</span><span>Art direction</span><span>UX / UI</span><span>Web design</span><span>{T("Sviluppo front-end", "Front-end dev")}</span><span>Motion</span><span>3D</span><span>{T("Prodotti digitali", "Digital products")}</span><span>{T("AI e automazioni", "AI &amp; automation")}</span><span>Copywriting</span></div>
 </div></section>
 <section><div class="in">
-<div class="rule"><span class="lbl">{T("05 / Dal nostro ecosistema", "05 / From our ecosystem")}</span><a class="lbl" href="progetti.html" style="text-decoration:none">{T("Tutti i progetti", "All work")} ↗</a></div>
+<div class="sh"><span class="lbl">{T("Dal nostro ecosistema", "From our ecosystem")}</span><div><h2>{T("Progetti con una <em>ragione</em>.", "Work with a <em>reason</em>.")}</h2><p><a class="under" href="progetti.html">{T("Tutti i progetti", "All work")} ↗</a></p></div></div>
 <div class="fmt" style="grid-template-columns:1fr 1fr">
 <a class="art tg rv" href="case-study/traderguardians.html" style="text-decoration:none"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>TraderGuardians</span><span class="go"><b>↗</b></span></div></a>
-<a class="art a5 rv" href="case-study/noi.html" style="text-decoration:none"><div class="t"><span>NOI / 002</span><span>App</span></div><div class="orb"></div><div class="ph5"></div><div class="b"><span>noi®</span><span class="go"><b>↗</b></span></div></a>
+<a class="art nz rv" href="case-study/noi.html" style="text-decoration:none"><div class="t"><span>NOI / 002</span><span>App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>noi®</span><span class="go"><b>↗</b></span></div></a>
 </div></div></section>
 ''' + cta() + foot())
 
+# ======================================================== OFFERTE (shared)
+def offer(key, name, price, desc, items, hot=False, tag=""):
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    t = f'<span class="tag">{tag}</span>' if tag else ""
+    return f'<article class="offer rv{" hot" if hot else ""}">{t}<h3>{name}</h3><div class="price"><small>{T("Prezzo di lancio", "Launch price")}</small>{price}</div><p>{desc}</p><ul>{lis}</ul><a class="btn" href="contatti.html?offerta={key}">{T("Richiedi", "Request")} {ARROW}</a></article>'
+
+def offers_block(head_html=True):
+    h = f'<div class="sh"><span class="lbl">{T("Prezzi di lancio", "Launch prices")}</span><div><h2>{T("Prezzi chiari.<br><em>Da subito.</em>", "Clear prices.<br><em>Up front.</em>")}</h2><p class="mute">{T("Sai prima quanto investi. Il preventivo finale dipende da contenuti e funzioni, e te lo scriviamo prima di iniziare.", "You know what you invest before we start. The final quote depends on content and features, and you get it in writing first.")}</p></div></div>' if head_html else ""
+    return h + '<div class="offers">' + \
+        offer("landing", "Landing page", "490 €", T("Una pagina sola, pensata per convertire: un lancio, un evento, un servizio.", "One page built to convert: a launch, an event, a service."), [T("Design su misura", "Custom design"), T("Testi e struttura", "Copy &amp; structure"), T("Mobile e veloce", "Mobile-first, fast"), T("Modulo contatti e SEO base", "Contact form &amp; basic SEO")]) + \
+        offer("brand-sito", T("Brand + sito", "Brand + website"), "1.190 €", T("Logo, identità e sito insieme: il modo più rapido per partire con un’immagine coerente.", "Logo, identity and website together: the fastest way to launch with a consistent image."), [T("Logo e identità visiva", "Logo &amp; visual identity"), T("Sito fino a 5 pagine", "Website up to 5 pages"), T("Mini brand book", "Mini brand book"), T("Messa online inclusa", "Launch included")], hot=True, tag=T("Consigliato", "Recommended")) + \
+        offer("sito", T("Sito su misura", "Custom website"), "890 €", T("Un sito multipagina disegnato intorno al tuo brand, facile da aggiornare.", "A multi-page website designed around your brand, easy to update."), [T("Fino a 5 pagine", "Up to 5 pages"), T("Animazioni e dettagli curati", "Considered motion &amp; detail"), T("SEO tecnica e analytics", "Technical SEO &amp; analytics"), T("Bilingue su richiesta", "Bilingual on request")]) + \
+        '</div><div class="minor rv">' + \
+        f'<div><b>{T("Logo + identità", "Logo + identity")}</b><span>390 €</span><p>{T("Logo, palette, tipografia", "Logo, palette, typography")}</p></div>' + \
+        f'<div><b>Sprint</b><span>590 €</span><p>{T("Un concept o un prototipo", "A concept or a prototype")}</p></div>' + \
+        f'<div><b>{T("Prodotto digitale", "Digital product")}</b><span>{T("da 2.900 €", "from €2,900")}</span><p>{T("App o piattaforma, MVP", "App or platform, MVP")}</p></div>' + \
+        f'<div><b>{T("Cura continuativa", "Ongoing care")}</b><span>{T("59 € / mese", "€59 / month")}</span><p>{T("Aggiornamenti e piccole modifiche", "Updates and small changes")}</p></div>' + \
+        f'</div><p class="note">{T("Prezzi di lancio a partire da, validi per i primi progetti.", "Launch prices, starting from, valid for our first projects.")}</p>'
+
 # ======================================================== SERVIZI
 SV = [
- ("01", T("Strategia digitale", "Digital strategy"), "a1", '<div class="t"><span>01 / Strategy</span><span>FORM®</span></div><div class="w">WHY<br><em>now?</em></div><div class="ring"></div><div class="b"><span>Positioning</span><span>Roadmap</span></div>',
+ ("01", T("Strategia digitale", "Digital strategy"), "s1", '<div class="t"><span>01 / Strategy</span><span>FORM®</span></div><div class="w">WHY<br><em>now?</em></div><div class="ring"></div><div class="b"><span>Positioning</span><span>Roadmap</span></div>',
   T("Prima di disegnare, decidiamo. Chiariamo posizionamento, pubblico e obiettivi, e traduciamo l’ambizione in una roadmap concreta.", "Before we design, we decide. We clarify positioning, audience and goals, and turn ambition into a concrete roadmap."),
   [T("Workshop e interviste", "Workshops &amp; interviews"), T("Analisi di mercato e concorrenti", "Market &amp; competitor analysis"), T("Posizionamento e messaggi chiave", "Positioning &amp; key messages"), T("Roadmap di prodotto", "Product roadmap")],
   T("Startup in fase di lancio, aziende che cambiano direzione, prodotti che non comunicano il loro valore.", "Startups getting ready to launch, companies changing course, products that don’t communicate their value.")),
- ("02", T("Identità &amp; direzione creativa", "Identity &amp; creative direction"), "a2", '<div class="t"><span>02 / Identity</span><span>System</span></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i>f</i><i></i><i></i></div><div class="b"><span>Logo · Type · Colour</span><span>Guidelines</span></div>',
+ ("02", T("Identità &amp; direzione creativa", "Identity &amp; creative direction"), "s2", '<div class="t"><span>02 / Identity</span><span>System</span></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i>f</i><i></i><i></i></div><div class="b"><span>Logo · Type · Colour</span><span>Guidelines</span></div>',
   T("Un sistema visivo riconoscibile e coerente: logo, tipografia, colore, tono di voce e regole per usarli ovunque.", "A recognisable, consistent visual system: logo, typography, colour, tone of voice and the rules to use them everywhere."),
   [T("Naming e concept di marca", "Naming &amp; brand concept"), T("Logo e sistema visivo", "Logo &amp; visual system"), T("Tipografia e palette", "Typography &amp; palette"), T("Brand book e template", "Brand book &amp; templates")],
   T("Nuovi brand, rebranding, prodotti che hanno bisogno di un carattere proprio.", "New brands, rebrands, products that need a character of their own.")),
- ("03", T("Web design &amp; sviluppo", "Web design &amp; development"), "a3", '<div class="t"><span>03 / Web</span><span>Live</span></div><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div>Hello,<br>world.</div><div></div><div></div></div></div><div class="b"><span>Design → Code</span><span>Fast</span></div>',
+ ("03", T("Web design &amp; sviluppo", "Web design &amp; development"), "s3", '<div class="t"><span>03 / Web</span><span>Live</span></div><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div>Hello,<br>world.</div><div></div><div></div></div></div><div class="b"><span>Design → Code</span><span>Fast</span></div>',
   T("Siti distintivi, veloci e facili da aggiornare. Dal wireframe allo sviluppo, con la stessa cura per il dettaglio.", "Distinctive, fast websites that are easy to update. From wireframe to code, with the same care for detail."),
   [T("Architettura e wireframe", "Architecture &amp; wireframes"), T("Design di interfaccia", "Interface design"), T("Sviluppo responsive e performante", "Responsive, high-performance build"), T("SEO tecnica e analytics", "Technical SEO &amp; analytics")],
   T("Brand che vogliono un sito all’altezza, landing di lancio, siti editoriali e portfolio.", "Brands that need a website to match, launch pages, editorial sites and portfolios.")),
- ("04", T("Tecnologia creativa", "Creative technology"), "a4", '<div class="t"><span>04 / Lab</span><span>3D · Motion</span></div><div class="cube"><span>F</span></div><div class="b"><span>Experiments</span><span>Interactive</span></div>',
+ ("04", T("Tecnologia creativa", "Creative technology"), "lab", '<div class="t"><span>04 / Lab</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Experiments</span><span>Interactive</span></div>',
   T("Motion, 3D ed esperienze interattive che rendono un’idea impossibile da dimenticare, sul web e oltre.", "Motion, 3D and interactive experiences that make an idea impossible to forget, on the web and beyond."),
   [T("Motion design e micro-interazioni", "Motion design &amp; micro-interactions"), T("3D per il web", "3D for the web"), T("Prototipi interattivi", "Interactive prototypes"), T("Esperimenti con AI", "AI experiments")],
   T("Lanci di prodotto, campagne, momenti di marca che devono farsi notare.", "Product launches, campaigns, brand moments that need to stand out.")),
- ("05", T("Prodotti digitali", "Digital products"), "a5", '<div class="t"><span>05 / Product</span><span>App</span></div><div class="orb"></div><div class="ph5"></div><div class="b"><span>UX · UI · MVP</span><span>Iterate</span></div>',
+ ("05", T("Prodotti digitali", "Digital products"), "nz", '<div class="t"><span>05 / Product</span><span>App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>UX · UI · MVP</span><span>Iterate</span></div>',
   T("App e piattaforme progettate intorno alle persone: dalla prima idea all’MVP, fino alle versioni successive.", "Apps and platforms designed around people: from first idea to MVP and the versions that follow."),
   [T("Product discovery", "Product discovery"), T("UX, flussi e prototipi", "UX, flows &amp; prototypes"), T("Design system", "Design system"), T("MVP e iterazioni", "MVP &amp; iterations")],
   T("Founder con un’idea da validare, team che vogliono rifare un prodotto esistente.", "Founders with an idea to validate, teams rebuilding an existing product.")),
 ]
+FROM = {"01": T("Sprint di strategia da 590 €", "Strategy sprint from €590"), "02": T("Logo + identità da 390 €", "Logo + identity from €390"), "03": T("Landing da 490 € · sito da 890 €", "Landing from €490 · website from €890"), "04": T("Su preventivo", "On request"), "05": T("MVP da 2.900 €", "MVP from €2,900")}
 svc_html = "".join(f'''<article class="svc" id="s{n}">
-<div class="rv"><span class="n">{n} / 05</span><h3>{t}</h3><p class="d">{d}</p>
-<div class="cols"><div><h4>{T("Cosa include", "What’s included")}</h4><ul>{"".join(f"<li>{x}</li>" for x in inc)}</ul></div><div><h4>{T("Ideale per", "Best for")}</h4><p class="for">{fo}</p></div></div></div>
+<div class="rv"><span class="lbl">{n}</span><h3>{t}</h3><p class="d">{d}</p>
+<div class="cols"><div><h4>{T("Cosa include", "What’s included")}</h4><ul>{"".join(f"<li>{x}</li>" for x in inc)}</ul></div><div><h4>{T("Ideale per", "Best for")}</h4><p class="for">{fo}</p></div></div><p class="from">{FROM[n]}</p></div>
 <div class="art {cls} rv">{art}</div>
 </article>''' for n, t, cls, art, d, inc, fo in SV)
 write("servizi.html", head("servizi.html", "Servizi — FORM®", "Services — FORM®", "Strategia digitale, identità, web design e sviluppo, tecnologia creativa e prodotti digitali: i servizi di FORM, studio creativo indipendente.") +
-hero(T("02 — Servizi", "02 — Services"), T("Dall’idea alla realtà", "From idea to reality"),
+hero(T("Servizi", "Services"), T("Dall’idea alla realtà", "From idea to reality"),
      T("Diamo forma<br>alle <em>possibilità.</em>", "We give shape<br>to <em>possibilities.</em>"),
      T("Cinque competenze che lavorano come un unico sistema. Puoi chiederci una sola cosa o tutto il percorso: dalla strategia al prodotto online.", "Five capabilities working as one system. Ask us for a single piece or the whole journey: from strategy to a live product."),
      "".join(f'<a href="#s{n}">{n} {t}</a>' for n, t, *_ in SV)) +
 f'<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">{svc_html}</div></section>' +
+f'<section id="offerte"><div class="in">{offers_block()}</div></section>' +
 f'''<section class="paper"><div class="in">
 <div class="sh"><span class="lbl">{T("Formati", "Formats")}</span><div><h2>{T("Tre modi per<br>lavorare <em>insieme</em>.", "Three ways to<br>work <em>together</em>.")}</h2><p class="mute">{T("Scegliamo il formato in base a quello che serve davvero, non a un pacchetto standard.", "We pick the format around what you actually need, not a standard package.")}</p></div></div>
 <div class="fmt">
@@ -177,7 +211,7 @@ f'''<section class="paper"><div class="in">
 
 # ======================================================== PROGETTI
 write("progetti.html", head("progetti.html", "Progetti — FORM®", "Work — FORM®", "Progetti dell’ecosistema FORM: TraderGuardians, noi ed esperimenti di forma.") +
-hero(T("03 — Progetti", "03 — Work"), T("Selezione 2026", "Selection 2026"),
+hero(T("Progetti", "Work"), T("Selezione 2026", "Selection 2026"),
      T("Progetti con<br>una <em>ragione</em><br>d’essere.", "Work with<br>a <em>reason</em><br>to exist."),
      T("Ogni progetto nasce da una domanda precisa. Qui raccontiamo il problema, le scelte e il sistema che abbiamo costruito per rispondere.", "Every project starts from a precise question. Here we share the problem, the choices and the system we built to answer it.")) +
 f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
@@ -188,13 +222,13 @@ f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Strategia di prodotto · Identità digitale · UX/UI", "Product strategy · Digital identity · UX/UI")}</dd><dt>{T("Tipo", "Type")}</dt><dd>{T("Progetto dell’ecosistema FORM", "FORM ecosystem project")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
 <a class="proj" href="case-study/noi.html">
-<div class="art a5 rv" style="background:var(--violet)"><div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="orb"></div><div class="ph5"></div><div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div>
+<div class="art nz rv"><div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div>
 <div class="rv"><span class="lbl">02 / {T("Brand experience · App", "Brand experience · App")}</span><h3 style="margin-top:20px">noi<em>®</em></h3>
 <p class="q">{T("Come creare uno spazio digitale che faccia sentire due persone più vicine, ogni giorno?", "How do you create a digital space that makes two people feel closer, every day?")}</p>
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Brand strategy · Identità · Product design", "Brand strategy · Identity · Product design")}</dd><dt>{T("Stato", "Status")}</dt><dd>{T("Pre-lancio", "Pre-launch")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
 <div class="proj" style="cursor:default">
-<div class="art a4 rv"><div class="t"><span>LAB / 003</span><span>Creative technology</span></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div>
+<div class="art lab rv"><div class="t"><span>LAB / 003</span><span>Creative technology</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div>
 <div class="rv"><span class="lbl">03 / Creative technology</span><h3 style="margin-top:20px">{T("Esperimenti<br>di <em>forma</em>", "Experiments<br>in <em>form</em>")}</h3>
 <p class="q">{T("Il nostro laboratorio: prove di 3D, motion e interazione che poi diventano strumenti per i progetti. Il portatile della home è nato qui.", "Our lab: tests in 3D, motion and interaction that later become tools for client work. The laptop on our homepage was born here.")}</p>
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>3D · Motion · Web</dd><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl></div></div>
@@ -203,25 +237,33 @@ f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 ''' + cta() + foot())
 
 # ======================================================== CONTATTI
-TYPES = [("Brand / identità", "Brand / identity"), ("Sito web", "Website"), ("Prodotto digitale", "Digital product"), ("Strategia", "Strategy"), ("3D / motion", "3D / motion"), ("Altro", "Other")]
+TYPES = [("Brand / identità", "Brand / identity"), ("Sito web", "Website"), ("Landing page", "Landing page"), ("Prodotto digitale", "Digital product"), ("Strategia", "Strategy"), ("3D / motion", "3D / motion")]
 chips = "".join(f'<label><input type="checkbox" name="tipo" value="{it}"><span>{T(it, en)}</span></label>' for it, en in TYPES)
-write("contatti.html", head("contatti.html", "Contatti — FORM®", "Contact — FORM®", "Racconta a FORM il tuo progetto: scrivi a hello@form.studio o compila il modulo.") +
-hero(T("04 — Contatti", "04 — Contact"), T("Ogni cosa inizia da un’idea", "Everything starts with an idea"),
+OFFER_OPTS = "".join(f'<option value="{v}">{n}</option>' for v, n in [("", "—"), ("landing", "Landing page · 490 €"), ("sito", "Sito su misura · 890 €"), ("brand-sito", "Brand + sito · 1.190 €"), ("identita", "Logo + identità · 390 €"), ("sprint", "Sprint · 590 €"), ("prodotto", "Prodotto digitale · da 2.900 €"), ("cura", "Cura continuativa · 59 €/mese"), ("altro", "Non so ancora / Not sure yet")])
+write("contatti.html", head("contatti.html", "Contatti — FORM®", "Contact — FORM®", "Racconta a FORM il tuo progetto: scrivi a t.porro@yahoo.com, su WhatsApp o compila il modulo.") +
+hero(T("Contatti", "Contact"), "",
      T("Parliamo del<br>tuo <em>progetto.</em>", "Let’s talk about<br>your <em>project.</em>"),
-     T("Raccontaci cosa vuoi cambiare, costruire o immaginare. Compila i campi: prepariamo noi il messaggio, tu lo invii dalla tua email.", "Tell us what you want to change, build or imagine. Fill in the fields: we draft the message, you send it from your own email.")) +
-f'''<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
+     T("Raccontaci cosa vuoi cambiare, costruire o immaginare. Compila il modulo, scrivici su WhatsApp o per email: rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you want to change, build or imagine. Fill in the form, message us on WhatsApp or by email: we reply with questions, a direction and next steps.")) +
+f"""<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
+<div>
 <form class="cform" id="cf" novalidate>
 <fieldset class="full"><legend>{T("Di cosa hai bisogno", "What do you need")}</legend><div class="chips">{chips}</div></fieldset>
-<div><label for="nome">{T("Nome", "Name")}</label><input id="nome" autocomplete="name"></div>
-<div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
-<div><label for="sito">{T("Azienda o sito", "Company or website")}</label><input id="sito" autocomplete="organization"></div>
-<div><label for="tempi">{T("Tempi", "Timing")}</label><select id="tempi"><option value="">—</option><option>{T("Il prima possibile", "As soon as possible")}</option><option>{T("Nei prossimi 3 mesi", "In the next 3 months")}</option><option>{T("Più avanti", "Later on")}</option><option>{T("Sto solo esplorando", "Just exploring")}</option></select></div>
-<div class="full"><label for="msg">{T("Il progetto", "The project")}</label><textarea id="msg" data-ph-it="Cosa vuoi costruire, per chi, e cosa ti piacerebbe ottenere." data-ph-en="What you want to build, for whom, and what you’d like to achieve."></textarea></div>
-<div class="full"><label>{T("Anteprima del messaggio", "Message preview")}</label><p class="prev" id="cf-prev" aria-live="polite"></p></div>
-<div class="full" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" id="cf-send" href="mailto:hello@form.studio">{T("Invia per email", "Send by email")} {ARROW}</a><a class="btn ghost" href="mailto:hello@form.studio">hello@form.studio</a></div>
+<div><label for="nome">{T("Nome *", "Name *")}</label><input id="nome" autocomplete="name" required maxlength="120"></div>
+<div><label for="email">Email *</label><input id="email" type="email" autocomplete="email" required maxlength="200"></div>
+<div><label for="telefono">{T("Telefono", "Phone")}</label><input id="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
+<div><label for="azienda">{T("Azienda o sito", "Company or website")}</label><input id="azienda" autocomplete="organization" maxlength="200"></div>
+<div><label for="offerta">{T("Offerta", "Offer")}</label><select id="offerta">{OFFER_OPTS}</select></div>
+<div><label for="tempi">{T("Tempi", "Timing")}</label><select id="tempi"><option value="">—</option><option value="subito">{T("Il prima possibile", "As soon as possible")}</option><option value="3 mesi">{T("Nei prossimi 3 mesi", "In the next 3 months")}</option><option value="più avanti">{T("Più avanti", "Later on")}</option><option value="esploro">{T("Sto solo esplorando", "Just exploring")}</option></select></div>
+<div class="full"><label for="messaggio">{T("Il progetto", "The project")}</label><textarea id="messaggio" maxlength="5000" data-ph-it="Cosa vuoi costruire, per chi, e cosa ti piacerebbe ottenere." data-ph-en="What you want to build, for whom, and what you’d like to achieve."></textarea></div>
+<div class="hp" aria-hidden="true"><label for="sito_web">Sito web</label><input id="sito_web" tabindex="-1" autocomplete="off"></div>
+<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button class="btn" id="cf-send" type="submit">{T("Invia la richiesta", "Send request")} {ARROW}</button><p class="fmsg" id="cf-msg" role="status"></p></div>
+<p class="full mute" style="font-size:13.5px">{T("Usiamo i tuoi dati solo per risponderti.", "We only use your details to reply to you.")}</p>
 </form>
-<aside class="side">
-<div><b>Email</b><a href="mailto:hello@form.studio">hello@form.studio</a></div>
+<div class="done" role="status"><h3>{T("Ricevuto. <em>Grazie.</em>", "Received. <em>Thank you.</em>")}</h3><p>{T("Leggiamo la tua richiesta e ti rispondiamo al più presto. Se hai fretta, scrivici su WhatsApp.", "We’ll read your request and get back to you soon. In a hurry? Message us on WhatsApp.")}</p><a class="btn" href="{WA}">WhatsApp {ARROW}</a></div>
+</div>
+<aside class="cside">
+<div><b>WhatsApp</b><a href="{WA}">+39 392 340 5026</a></div>
+<div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><b>{T("Dove", "Where")}</b><span>{T("Italia / ovunque", "Italy / everywhere")}</span></div>
 <div><b>{T("Lingue", "Languages")}</b><span>{T("Italiano · English", "Italian · English")}</span></div>
 </aside>
@@ -233,7 +275,7 @@ f'''<section style="padding-top:clamp(48px,6vw,90px)"><div class="in cg">
 <div><b>02</b><h3>{T("Ci sentiamo", "We talk")}</h3><p class="mute">{T("Una call per conoscerci, parlare degli obiettivi e capire se siamo lo studio giusto per te.", "A call to get to know each other, talk goals and see if we’re the right studio for you.")}</p></div>
 <div><b>03</b><h3>{T("Proposta", "Proposal")}</h3><p class="mute">{T("Ti mandiamo una proposta scritta con approccio, fasi, tempi e costi.", "We send a written proposal with approach, phases, timing and cost.")}</p></div>
 </div></div></section>
-''' + foot())
+""" + foot())
 
 # ======================================================== CASE STUDIES
 def case(path, t_it, t_en, desc, lbl, h1, q, art, meta, sections, palette, typespec, screens, nxt):
@@ -264,15 +306,15 @@ def case(path, t_it, t_en, desc, lbl, h1, q, art, meta, sections, palette, types
 ''' + foot(d))
 
 case("case-study/traderguardians.html", "TraderGuardians — FORM® Case study", "TraderGuardians — FORM® Case study", "TraderGuardians: strategia di prodotto, identità digitale e UX/UI per un prodotto fintech che mette disciplina e chiarezza al centro.",
-     T("01 / Fintech · Prodotto digitale", "01 / Fintech · Digital product"), "Trader<br><em>Guardians</em>",
+     T("Fintech · Prodotto digitale", "Fintech · Digital product"), "Trader<br><em>Guardians</em>",
      T("Come aiutare i trader a trasformare informazioni di mercato complesse in decisioni più consapevoli?", "How do you help traders turn complex market information into more deliberate decisions?"),
      ("tg", '<div class="t"><span>TG / 001</span><span>Discipline is a system</span></div><div class="orbit"></div><div class="w" style="font-size:clamp(60px,11vw,190px)">TRADE <em>beyond</em> NOISE.</div><div class="b"><span>FORM® / Digital experience</span><span>2026</span></div>'),
      [(T("Settore", "Sector"), "Fintech"), (T("Ambito", "Scope"), T("Strategia · Prodotto digitale", "Strategy · Digital product")), (T("Servizi", "Services"), "Product strategy · Identity · UX/UI"), ("Studio", "FORM®")],
-     [("", T("01 / La sfida", "01 / The challenge"), T("Rendere leggibile il <em>rumore</em>.", "Making <em>noise</em> readable."),
+     [("", T("La sfida", "The challenge"), T("Rendere leggibile il <em>rumore</em>.", "Making <em>noise</em> readable."),
        "<p>" + T("I mercati producono più informazioni di quante una persona riesca a gestire. Il rischio non è sapere troppo poco, ma reagire a tutto: prendere decisioni d’impulso e perdere la propria disciplina.", "Markets produce more information than anyone can handle. The risk isn’t knowing too little, it’s reacting to everything: making impulsive calls and losing discipline.") + "</p><p>" + T("La domanda era come costruire un prodotto che aiuti a fermarsi, leggere il contesto e decidere con metodo, senza promettere scorciatoie.", "The question was how to build a product that helps traders pause, read the context and decide with method, without promising shortcuts.") + "</p>"),
-      ("paper", T("02 / L’approccio", "02 / The approach"), T("La chiarezza è una <em>scelta</em> di design.", "Clarity is a design <em>choice</em>."),
+      ("paper", T("L’approccio", "The approach"), T("La chiarezza è una <em>scelta</em> di design.", "Clarity is a design <em>choice</em>."),
        "<p>" + T("Abbiamo messo la disciplina al centro dell’esperienza: gerarchie nette, pochi segnali essenziali e un linguaggio che restituisce controllo invece di aumentare l’ansia.", "We put discipline at the centre of the experience: clear hierarchies, a few essential signals and a language that gives back control instead of adding anxiety.") + "</p><p>" + T("La direzione visiva usa un giallo acido come segnale e un viola profondo come voce del sistema: due colori, ruoli precisi.", "The visual direction uses an acid yellow as the signal and a deep violet as the system’s voice: two colours, precise roles.") + "</p>"),
-      ("", T("03 / Il risultato", "03 / The outcome"), T("Disciplina, trasformata in <em>esperienza</em>.", "Discipline, turned into <em>experience</em>."),
+      ("", T("Il risultato", "The outcome"), T("Disciplina, trasformata in <em>esperienza</em>.", "Discipline, turned into <em>experience</em>."),
        "<p>" + T("Un ecosistema di prodotto coerente, dall’identità alle interfacce, pronto a crescere con nuove funzioni senza perdere chiarezza.", "A consistent product ecosystem, from identity to interfaces, ready to grow with new features without losing clarity.") + "</p>")],
      [(T("Segnale", "Signal"), "#d5ff3f", "#111014"), (T("Sistema", "System"), "#62439c", "#f2f0eb"), (T("Fondo", "Ground"), "#111014", "#f2f0eb"), (T("Carta", "Paper"), "#f2f0eb", "#111014")],
      f'<div style="background:var(--ink);color:var(--paper)"><span class="lbl">Space Grotesk</span><span class="aa">Aa</span></div><div style="background:var(--acid);color:var(--ink)"><span class="lbl">DM Mono</span><span style="font:500 clamp(18px,2vw,26px)/1.5 var(--mono)">BUY / HOLD / WAIT<br>RISK 0.5R · SL 12</span></div>',
@@ -280,18 +322,85 @@ case("case-study/traderguardians.html", "TraderGuardians — FORM® Case study",
      ("noi.html", "noi<em>®</em>"))
 
 case("case-study/noi.html", "noi — FORM® Case study", "noi — FORM® Case study", "noi: brand strategy, identità e product design per un’app che rende più intenzionale la vita di coppia.",
-     T("02 / Relazioni · Brand experience", "02 / Relationships · Brand experience"), "noi<em>®</em>",
+     T("Relazioni · Brand experience", "Relationships · Brand experience"), "noi<em>®</em>",
      T("Un piccolo universo da condividere in due: un’esperienza digitale pensata per rendere più intenzionale la vita di coppia.", "A small universe to share between two: a digital experience designed to make life as a couple more intentional."),
-     ("a5", '<div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="orb" style="left:8%;top:22%;width:16%"></div><div class="ph5" style="width:18%"></div><div class="b"><span>' + T("Un universo da vivere in due", "A universe for two") + '</span><span>2026</span></div>'),
+     ("nz", '<div class="t"><span>NOI / 002</span><span>Brand experience — App</span></div><div class="sun" style="left:18%;width:14%"></div><div class="ph5" style="width:16%"></div><div class="b"><span>' + T("Un universo da vivere in due", "A universe for two") + '</span><span>2026</span></div>'),
      [(T("Settore", "Sector"), T("Relazioni", "Relationships")), (T("Ambito", "Scope"), "Brand experience · App"), (T("Servizi", "Services"), "Brand strategy · Identity · Product design"), (T("Stato", "Status"), T("Pre-lancio", "Pre-launch"))],
-     [("", T("01 / La sfida", "01 / The challenge"), T("Creare uno spazio <em>condiviso</em>.", "Creating a <em>shared</em> space."),
+     [("", T("La sfida", "The challenge"), T("Creare uno spazio <em>condiviso</em>.", "Creating a <em>shared</em> space."),
        "<p>" + T("Le app per coppie spesso sembrano strumenti: calendari, liste, promemoria. Mancava un luogo che parlasse davvero di “noi”, caldo e personale, da aprire con piacere.", "Couple apps often feel like tools: calendars, lists, reminders. What was missing was a place that truly spoke of “us”, warm and personal, a joy to open.") + "</p>"),
-      ("paper", T("02 / L’approccio", "02 / The approach"), T("La vicinanza diventa <em>interazione</em>.", "Closeness becomes <em>interaction</em>."),
+      ("paper", T("L’approccio", "The approach"), T("La vicinanza diventa <em>interazione</em>.", "Closeness becomes <em>interaction</em>."),
        "<p>" + T("Un’identità calda e contemporanea accompagna un prodotto semplice da esplorare. Linguaggio, interfaccia e contenuti lavorano insieme per far sentire ogni coppia a casa.", "A warm, contemporary identity meets a product that’s effortless to explore. Language, interface and content work together to make every couple feel at home.") + "</p><p>" + T("Il nome minuscolo, il sole arancio e i gesti morbidi raccontano intimità senza retorica.", "The lowercase name, the orange sun and soft gestures speak of intimacy without cliché.") + "</p>"),
-      ("", T("03 / Il risultato", "03 / The outcome"), T("Un universo da vivere <em>in due</em>.", "A universe to live <em>together</em>."),
+      ("", T("Il risultato", "The outcome"), T("Un universo da vivere <em>in due</em>.", "A universe to live <em>together</em>."),
        "<p>" + T("Un brand e un prodotto pensati per accompagnare la coppia nel tempo, pronti per il lancio.", "A brand and a product designed to grow with the couple over time, ready for launch.") + "</p>")],
      [(T("Sole", "Sun"), "#f08a5d", "#111014"), (T("Pelle", "Skin"), "#f7d9c4", "#111014"), (T("Sera", "Dusk"), "#9b76ea", "#111014"), (T("Notte", "Night"), "#111014", "#f2f0eb")],
      f'<div style="background:#f7d9c4;color:var(--ink)"><span class="lbl" style="color:var(--ink)">Space Grotesk</span><span class="aa">noi</span></div><div style="background:var(--violet);color:var(--ink)"><span class="lbl" style="color:var(--ink)">Georgia Italic</span><span style="font:italic 400 clamp(28px,3vw,44px)/1.2 Georgia,serif">{T("“Ti ho pensato oggi.”", "“Thought of you today.”")}</span></div>',
      [(T("Oggi", "Today"), T("Una domanda<br>per voi due.", "A question<br>for you two."), "#f7d9c4", "#111014"), (T("Ricordi", "Memories"), T("Il vostro<br>anno, <em>insieme</em>.", "Your year,<br><em>together</em>."), "#9b76ea", "#111014"), (T("Vicini", "Close"), T("Anche<br>a distanza.", "Even far<br>apart."), "#1a1820", "#f2f0eb")],
      ("traderguardians.html", "Trader<em>Guardians</em>"))
+
+# ======================================================== HOME
+CODE = ['const form = {', '  independent: true,', '  ideas: ["strategy",', '          "identity",', '          "digital"],', '  make: (vision) => {', '    design(vision);', '    return "what’s next";', '  }', '};', '// build something that matters', 'form.make(theFuture);']
+import html as _h
+code_lines = "".join(f'<span class="code-line"><b>{i+1:02d}</b><span class="code-content" data-code="{_h.escape(c, quote=True)}"></span></span>' for i, c in enumerate(CODE))
+LAPTOP = f"""<div class="code-computer" role="img" aria-label="{T('Portatile FORM che si apre e mostra codice scritto in tempo reale','FORM laptop opening to show code being written live').replace('<span class=\"it\">','').replace('<span class=\"en\">',' / ').replace('</span>','')}">
+<div class="computer-scene" aria-hidden="true"><div class="lap"><div class="lap-shadow"></div>
+<div class="base"><div class="deck"><div class="speaker l"></div><div class="keys"></div><div class="speaker r"></div><div class="pad"></div><div class="notch"></div></div><div class="side front"></div><div class="side back"></div><div class="side left"></div><div class="side right"></div></div>
+<div class="lid"><div class="lid-back"><span class="flogo">{LOGO}</span></div><div class="lid-edge front"></div><div class="lid-edge left"></div><div class="lid-edge right"></div>
+<div class="lid-screen"><div class="bezel"><i class="cam"></i><div class="code-screen"><div class="code-toolbar"><span class="traffic"><i></i><i></i><i></i></span><span>form.studio / playground</span><span>live</span></div>
+<div class="code-window"><div class="code-scroll">{code_lines}</div></div><div class="screen-status"><span><i></i>RUNNING</span><span>FORM STUDIO</span></div></div><i class="glare"></i></div></div></div>
+</div></div><div class="computer-caption"><span>FORM® / creative systems</span><span>2026</span></div></div>"""
+SERV = [("01", T("Strategia digitale", "Digital strategy"), T("Posizionamento, visione di prodotto, roadmap.", "Positioning, product vision, roadmap.")),
+        ("02", T("Identità &amp; direzione creativa", "Identity &amp; creative direction"), T("Logo, sistemi visivi, tipografia, tono.", "Logo, visual systems, typography, tone.")),
+        ("03", T("Web design &amp; sviluppo", "Web design &amp; development"), T("Siti distintivi, veloci, facili da aggiornare.", "Distinctive, fast, easy-to-update websites.")),
+        ("04", T("Tecnologia creativa", "Creative technology"), T("Motion, 3D ed esperienze interattive.", "Motion, 3D and interactive experiences.")),
+        ("05", T("Prodotti digitali", "Digital products"), T("App e piattaforme intorno alle persone.", "Apps and platforms built around people."))]
+slist = "".join(f'<a class="rv" href="servizi.html#s{n}"><b>{n}</b><h3>{t}</h3><p>{d}</p><span class="go"><b>↗</b></span></a>' for n, t, d in SERV)
+write("index.html", head("index.html", "FORM® — Studio creativo indipendente", "FORM® — Independent creative studio", "FORM è uno studio creativo indipendente: strategia, identità e digitale per brand e prodotti che non vogliono somigliare agli altri.") +
+f"""<section class="hh"><div class="in">
+<div class="g"><div>
+<span class="lbl">{T("Strategia · identità · digitale", "Strategy · identity · digital")}</span>
+<h1><span class="w"><span>{T("Idee che", "Ideas that")}</span></span><span class="w"><span><em>{T("cambiano", "change")}</em></span></span><span class="w"><span>{T("prospettiva", "perspective")}<span class="dot">.</span></span></span></h1>
+<p class="lead">{T("Strategia, identità e digitale per brand e prodotti che non vogliono somigliare agli altri.", "Strategy, identity and digital for brands and products that refuse to look like everyone else.")}</p>
+<div class="btns"><a class="btn" href="contatti.html">{T("Parliamo del progetto", "Talk about your project")} {ARROW}</a><a class="btn ghost" href="#lavori">{T("Guarda i lavori", "See the work")}</a></div>
+</div>{LAPTOP}</div>
+<div class="bar"><span>{T("Non seguiamo le forme. Le creiamo.", "We don’t follow forms. We create them.")}</span><span>{T("Scorri", "Scroll")} ↓</span></div>
+</div></section>
+{MQ}
+<section class="paper statement"><div class="in">
+<span class="lbl">{T("Lo studio", "The studio")}</span>
+<div class="g"><p class="big rv">{T("Non facciamo semplicemente <em>siti.</em> Costruiamo ciò che viene <em>dopo.</em>", "We don’t just make <em>websites.</em> We build what comes <em>next.</em>")}</p>
+<div class="rv"><p>{T("FORM unisce visione strategica, sensibilità estetica e competenza tecnologica. Diamo forma a brand, piattaforme ed esperienze digitali pensate per lasciare il segno.", "FORM brings together strategic vision, aesthetic sensitivity and technical skill. We shape brands, platforms and digital experiences designed to leave a mark.")}</p><p style="margin-top:24px"><a class="under" href="studio.html">{T("Scopri lo studio", "Meet the studio")} ↗</a></p></div></div>
+</div></section>
+<section id="lavori"><div class="in">
+<div class="sh"><span class="lbl">{T("Progetti", "Work")}</span><div><h2>{T("Ogni progetto ha una <em>forma</em> da scoprire.", "Every project has a <em>shape</em> to discover.")}</h2></div></div>
+<a class="card c1" href="case-study/traderguardians.html"><div class="txt"><span class="lbl">{T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3>Trader<br><em>Guardians</em></h3><p>{T("Come aiutare i trader a trasformare informazioni complesse in decisioni più consapevoli.", "Helping traders turn complex information into more deliberate decisions.")}</p><dl><dt>{T("Ambito", "Scope")}</dt><dd>Strategy · Identity · UX/UI</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art tg"><div class="t"><span>TG / 001</span><span>Fintech</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div></a>
+<a class="card c2" href="case-study/noi.html"><div class="txt"><span class="lbl">{T("Brand experience · App", "Brand experience · App")}</span><h3>noi<em>®</em></h3><p>{T("Un piccolo universo da condividere in due, per una vita di coppia più intenzionale.", "A small universe to share between two, for a more intentional life together.")}</p><dl><dt>{T("Stato", "Status")}</dt><dd>{T("Pre-lancio", "Pre-launch")}</dd></dl><span class="go">Case study <b>↗</b></span></div><div class="art nz"><div class="t"><span>NOI / 002</span><span>App</span></div><div class="sun"></div><div class="ph5"></div><div class="b"><span>{T("Un universo per due", "A universe for two")}</span><span>2026</span></div></div></a>
+<a class="card c3" href="progetti.html"><div class="txt"><span class="lbl">Creative technology</span><h3>{T("Esperimenti di <em>forma</em>", "Experiments in <em>form</em>")}</h3><p>{T("Il nostro laboratorio di 3D, motion e interazione. Il portatile qui sopra è nato qui.", "Our lab for 3D, motion and interaction. The laptop above was born here.")}</p><dl><dt>{T("Tipo", "Type")}</dt><dd>{T("Ricerca interna", "Internal research")}</dd></dl><span class="go">{T("Tutti i progetti", "All work")} <b>↗</b></span></div><div class="art lab"><div class="t"><span>LAB / 003</span><span>3D · Motion</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div></a>
+</div></section>
+<section class="man"><div class="in"><div class="ring" aria-hidden="true"></div>
+<p class="rv">{T("Meno rumore.<em>Più significato.</em>Meno convenzioni.<em>Più possibilità.</em>", "Less noise.<em>More meaning.</em>Fewer conventions.<em>More possibilities.</em>")}</p>
+</div></section>
+<section class="paper"><div class="in">
+<div class="sh"><span class="lbl">{T("Competenze", "Capabilities")}</span><div><h2>{T("Pensiamo. <em>Progettiamo.</em> Realizziamo.", "We think. <em>We design.</em> We build.")}</h2></div></div>
+<div class="slist">{slist}</div>
+</div></section>
+<section><div class="in">{offers_block()}<p style="margin-top:34px"><a class="under" href="servizi.html#offerte">{T("Tutti i servizi e i dettagli", "All services and details")} ↗</a></p></div></section>
+<section style="padding-top:0"><div class="in">
+<div class="sh"><span class="lbl">{T("Metodo", "Method")}</span><div><h2>{T("Quattro fasi.<br>Sempre <em>chiare</em>.", "Four phases.<br>Always <em>clear</em>.")}</h2></div></div>
+<div class="phases">
+<div class="phase rv"><span class="n">01 · {T("Ascolto", "Listen")}</span><h3>{T("Capire", "Understand")}</h3><p>{T("Contesto, persone, obiettivi. Le domande scomode all’inizio.", "Context, people, goals. The hard questions first.")}</p></div>
+<div class="phase rv"><span class="n">02 · {T("Direzione", "Direction")}</span><h3>{T("Decidere", "Decide")}</h3><p>{T("Posizionamento, concept e tono, prima della forma.", "Positioning, concept and tone, before the form.")}</p></div>
+<div class="phase rv"><span class="n">03 · {T("Forma", "Form")}</span><h3>{T("Progettare", "Design")}</h3><p>{T("Identità, interfacce e prototipi, iterati insieme.", "Identity, interfaces and prototypes, iterated together.")}</p></div>
+<div class="phase rv"><span class="n">04 · {T("Lancio", "Launch")}</span><h3>{T("Costruire", "Build")}</h3><p>{T("Sviluppo, test, messa online. Poi misuriamo e miglioriamo.", "Build, test, launch. Then we measure and improve.")}</p></div>
+</div></div></section>
+""" + cta() + foot())
+
+# ======================================================== 404
+write("404.html", head("404.html", "Pagina non trovata — FORM®", "Page not found — FORM®", "Pagina non trovata.", "/", intro=False) +
+f"""<section class="e404"><div><div class="num">4<span>0</span>4</div>
+<h1>{T("Questa forma non esiste.<br><em>Ancora.</em>", "This form doesn’t exist.<br><em>Yet.</em>")}</h1>
+<p>{T("La pagina che cerchi è stata spostata o non c’è mai stata. Ripartiamo da qualcosa che esiste.", "The page you’re looking for has moved or never existed. Let’s start again from something real.")}</p>
+<div class="btns"><a class="btn" href="/index.html">Home {ARROW}</a><a class="btn ghost" href="/contatti.html">{T("Contatti", "Contact")}</a></div></div></section>
+""" + foot("/"))
+
+(OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111014"/><g transform="rotate(35 32 32)"><rect x="19" y="12" width="26" height="40" rx="13" fill="none" stroke="#9b76ea" stroke-width="8"/></g></svg>', encoding="utf-8")
 print("ok")
