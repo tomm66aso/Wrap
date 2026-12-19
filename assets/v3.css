@@ -653,3 +653,91 @@ main>section,footer.vf{transition:none}
 @media(prefers-reduced-motion:reduce){::view-transition-new(root),::view-transition-old(root){animation:none!important}.mnav .mo{display:none}.vf .huge.rise b,.vf .huge.rise span{--y:0px}}
 .faq details.cl summary::after{transform:none;background:none;box-shadow:inset 0 0 0 1px var(--line-p)}
 @media(max-width:560px){.js-steps .nav .btn{padding:0 14px;white-space:nowrap;font-size:11px}}
+
+/* ===== v3.3 · desktop ===== */
+/* D1 · big screens use the space */
+@media(min-width:1700px){
+.in{max-width:1780px}
+body{font-size:17px}
+.sh h2{font-size:clamp(64px,4.6vw,96px)}
+.card{min-height:min(78vh,820px)}
+.vh{height:84px}
+}
+@media(min-width:2200px){.in{max-width:2100px}}
+
+/* D2 · stacked cards: the art takes over before the next card */
+@media(min-width:901px){
+.cards .card{position:sticky}
+.card{--e:0}
+.card .art{position:relative;z-index:2;transform-origin:100% 50%}
+.card .txt{transition:none;opacity:calc(1 - var(--e)*1.4)}
+.card.c1 .art,.card.c2 .art,.card.c3 .art{margin-left:calc(var(--e)*-82%)}
+}
+
+/* D3 · projects index with floating preview */
+.pidx{border-top:1px solid var(--line)}
+.pidx a{display:grid;grid-template-columns:70px minmax(0,1fr) auto 140px;align-items:baseline;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .45s var(--ease),color .3s}
+.pidx b{font:500 12px var(--mono);letter-spacing:.12em;color:var(--violet-l)}
+.pidx .nm{font:600 clamp(40px,6vw,104px)/.95 var(--display);letter-spacing:-.065em}
+.pidx .ty,.pidx .yr{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pidx .yr{text-align:right}
+.pidx.hov a{color:#ffffff40}.pidx.hov a:hover{color:var(--paper);padding-left:24px}
+.pprev{position:fixed;left:0;top:0;z-index:40;width:min(30vw,440px);aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate(var(--x,0),var(--y,0)) translate(-50%,-50%) scale(.7) rotate(var(--rt,0deg));transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.2,1)}
+.pprev.on{opacity:1;transform:translate(var(--x,0),var(--y,0)) translate(-50%,-50%) scale(1) rotate(var(--rt,0deg))}
+.pprev .pv{position:absolute;inset:0;border-radius:10px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.pprev .pv.on{clip-path:inset(0)}
+.pprev .art{height:100%;aspect-ratio:auto;border-radius:0}
+@media(max-width:900px),(pointer:coarse){.pprev{display:none}.pidx a{grid-template-columns:44px minmax(0,1fr);gap:6px 14px;padding:20px 0}.pidx .ty{grid-column:2}.pidx .yr{display:none}}
+
+/* D4 · header hides on the way down */
+@media(min-width:921px){.vh{transition:transform .5s var(--ease),background .4s}.vh.away{transform:translateY(-100%)}}
+
+/* D5 · offers tilt with a light */
+@media(min-width:1001px) and (pointer:fine){
+.offers{perspective:1200px}
+.offer{transform-style:preserve-3d;position:relative;overflow:hidden}
+.offer.tilt{transition:box-shadow .3s,transform .12s linear;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(-6px)}
+.offer::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),#ffffff26,transparent 60%)}
+.offer.tilt::after{opacity:1}
+.offer.hot::after{background:radial-gradient(420px circle at var(--lx,50%) var(--ly,50%),#ffffff55,transparent 60%)}
+}
+
+/* D6 · contact section opens like a curtain */
+@media(min-width:901px){
+.curtain{padding:0;height:210vh;position:relative}
+.curtain .cs{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.curtain .cs>.in{width:100%;transform:scale(calc(.86 + var(--c,0)*.14));opacity:calc(.2 + var(--c,0))}
+.curtain .lid{position:absolute;left:0;right:0;height:50%;background:var(--ink);display:flex;justify-content:center;z-index:3;will-change:transform}
+.curtain .lid.lt{top:0;bottom:auto;align-items:flex-end;transform:translateY(calc(var(--c,0)*-101%))}
+.curtain .lid.lb{top:auto;bottom:0;align-items:flex-start;transform:translateY(calc(var(--c,0)*101%))}
+.curtain .lid>span{font:600 clamp(60px,9vw,170px)/.9 var(--display);letter-spacing:-.07em;color:var(--paper);padding:0 var(--g)}
+.curtain .lid{overflow:hidden}.curtain .lid.lt>span{transform:translateY(50%)}.curtain .lid.lb>span{transform:translateY(-50%)}.curtain .lid>span{line-height:1;white-space:nowrap}
+.curtain .lid.lt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--violet);opacity:calc(1 - var(--c,0)*3)}
+}
+@media(max-width:900px){.curtain .lid{display:none}}
+
+/* E9 · method as a timeline */
+.phases{position:relative;padding-top:46px}
+.phases>.tl{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line);border-radius:2px}
+.phases>.tl>i{display:block;height:100%;width:calc(var(--tp,0)*100%);background:var(--violet);border-radius:2px;box-shadow:0 0 18px #9b76ea99}
+.phase{position:relative;transition:box-shadow .5s,transform .45s var(--ease),opacity .5s}
+.phase>.dot{position:absolute;left:24px;top:-41px;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px var(--line);transition:background .4s,box-shadow .4s,transform .5s cubic-bezier(.34,1.8,.5,1)}
+.phases.js .phase:not(.lit){opacity:.45}
+.phase.lit{box-shadow:inset 0 0 0 1px #9b76ea80}
+.phase.lit>.dot{background:var(--violet);box-shadow:0 0 0 6px #9b76ea33;transform:scale(1.15)}
+.paper .phases>.tl{background:var(--line-p)}
+@media(max-width:1000px){
+.phases{grid-template-columns:1fr;padding:0 0 0 38px}
+.phases>.tl{left:12px;right:auto;top:0;bottom:0;width:2px;height:auto}
+.phases>.tl>i{width:100%;height:calc(var(--tp,0)*100%)}
+.phase>.dot{left:-33px;top:28px}
+}
+
+/* E7 · playable 404 */
+.e404{position:relative;overflow:hidden}
+.e404 .play{position:absolute;inset:0;z-index:2;pointer-events:none}
+.e404 .ball{position:absolute;left:0;top:0;border:solid var(--violet);border-radius:999px;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform;box-sizing:border-box}
+.e404 .ball:active{cursor:grabbing}
+.e404 .slot{display:inline-block;width:.5em;height:.7em}
+.e404 .hint{display:inline-flex;margin:14px 0 0;color:var(--mute)}
+.e404 .slot{animation:none}

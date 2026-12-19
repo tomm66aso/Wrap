@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "10"
+V = "11"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
@@ -84,11 +84,11 @@ def noiart(d=""):
 def cta(depth="", h=None, p=None):
     h = h or T("Hai qualcosa<br>in <em>mente?</em>", "Got something<br>in <em>mind?</em>")
     p = p or T("Raccontaci cosa vorresti costruire. Ti rispondiamo con domande, una direzione e i prossimi passi.", "Tell us what you’d like to build. We’ll reply with questions, a direction and next steps.")
-    return f'''<section class="cta violet"><div class="in">
+    return f'''<section class="cta violet curtain"><div class="cs"><div class="in">
 <span class="lbl">{T("Contatti", "Contact")}</span>
 <h2 class="rv">{h}</h2>
 <div class="row rv"><p>{p}</p><a class="btn" href="{depth}contatti.html">{T("Parliamo del tuo progetto", "Talk about your project")} {ARROW}</a></div>
-</div></section>
+</div><i class="lid lt" aria-hidden="true"><span>{T("Hai un’idea?", "Got an idea?")}</span></i><i class="lid lb" aria-hidden="true"><span>{T("Hai un’idea?", "Got an idea?")}</span></i></div></section>
 '''
 
 def faq(items):
@@ -239,7 +239,13 @@ write("progetti.html", head("progetti.html", "Progetti — FORM®", "Work — FO
 hero(T("Progetti", "Work"), T("Selezione 2026", "Selection 2026"),
      T("Progetti con<br>una <em>ragione</em><br>d’essere.", "Work with<br>a <em>reason</em><br>to exist."),
      T("Ogni progetto nasce da una domanda precisa. Qui raccontiamo il problema, le scelte e il sistema che abbiamo costruito per rispondere.", "Every project starts from a precise question. Here we share the problem, the choices and the system we built to answer it."), vis=coversviz()) +
-f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
+f'''<section class="pidx-sec" style="padding:clamp(20px,3vw,40px) 0 0"><div class="in"><div class="pidx">
+<a href="case-study/traderguardians.html" data-prev="tg"><b>01</b><span class="nm">TraderGuardians</span><span class="ty">{T("Prodotto digitale", "Digital product")}</span><span class="yr">2026 ↗</span></a>
+<a href="case-study/noi.html" data-prev="noi"><b>02</b><span class="nm">Noi<em>.</em></span><span class="ty">Brand · App</span><span class="yr">2026 ↗</span></a>
+<a href="#lab" data-prev="lab"><b>03</b><span class="nm">{T("Esperimenti", "Experiments")}</span><span class="ty">Creative technology</span><span class="yr">{T("In corso", "Ongoing")} ↓</span></a>
+</div></div>
+<div class="pprev" aria-hidden="true"><div class="pv tg"><div class="art tg"><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div></div></div><div class="pv noi"><div class="art nreal">{noiart()}</div></div><div class="pv lab"><div class="art lab"><div class="gridl"></div><div class="cube"><span>F</span></div></div></div></div></section>
+<section style="padding-top:clamp(40px,5vw,80px)"><div class="in">
 <a class="proj" href="case-study/traderguardians.html">
 <div class="art tg rv"><div class="t"><span>TG / 001</span><span>Fintech — Digital product</span></div><div class="orbit"></div><div class="w">TRADE<br><em>beyond</em><br>NOISE.</div><div class="b"><span>Discipline is a system</span><span>2026</span></div></div>
 <div class="rv"><span class="lbl">01 / {T("Prodotto digitale · Fintech", "Digital product · Fintech")}</span><h3 style="margin-top:20px">Trader<br>Guardians</h3>
@@ -252,7 +258,7 @@ f'''<section style="padding-top:clamp(20px,3vw,40px)"><div class="in">
 <p class="q">{T("Come creare uno spazio digitale che faccia sentire due persone più vicine, ogni giorno?", "How do you create a digital space that makes two people feel closer, every day?")}</p>
 <dl><dt>{T("Ambito", "Scope")}</dt><dd>{T("Brand strategy · Identità · Product design", "Brand strategy · Identity · Product design")}</dd><dt>{T("Stato", "Status")}</dt><dd>{T("Web app attiva · store in arrivo", "Web app live · stores coming")}</dd></dl>
 <span class="go">Case study <b>↗</b></span></div></a>
-<div class="proj" style="cursor:default">
+<div class="proj" id="lab" style="cursor:default">
 <div class="art lab rv"><div class="t"><span>LAB / 003</span><span>Creative technology</span></div><div class="gridl"></div><div class="cube"><span>F</span></div><div class="b"><span>Digital matter</span><span>{T("In corso", "Ongoing")}</span></div></div>
 <div class="rv"><span class="lbl">03 / Creative technology</span><h3 style="margin-top:20px">{T("Esperimenti<br>di <em>forma</em>", "Experiments<br>in <em>form</em>")}</h3>
 <p class="q">{T("Il nostro laboratorio: prove di 3D, motion e interazione che poi diventano strumenti per i progetti. Il portatile della home è nato qui.", "Our lab: tests in 3D, motion and interaction that later become tools for client work. The laptop on our homepage was born here.")}</p>
@@ -460,7 +466,7 @@ f"""<section class="hh"><div class="in">
 
 # ======================================================== 404
 write("404.html", head("404.html", "Pagina non trovata — FORM®", "Page not found — FORM®", "Pagina non trovata.", "/", intro=False) +
-f"""<section class="e404"><div><div class="num">4<span>0</span>4</div>
+f"""<section class="e404"><div class="play" aria-hidden="true"><i class="ball"></i></div><div><div class="num">4<span class="slot"></span>4</div><p class="hint lbl">{T("Lancia la O", "Throw the O")}</p>
 <h1>{T("Questa forma non esiste.<br><em>Ancora.</em>", "This form doesn’t exist.<br><em>Yet.</em>")}</h1>
 <p>{T("La pagina che cerchi è stata spostata o non c’è mai stata. Ripartiamo da qualcosa che esiste.", "The page you’re looking for has moved or never existed. Let’s start again from something real.")}</p>
 <div class="btns"><a class="btn" href="/index.html">Home {ARROW}</a><a class="btn ghost" href="/contatti.html">{T("Contatti", "Contact")}</a></div></div></section>
