@@ -750,3 +750,4 @@ body{font-size:17px}
 .e404 .slot{animation:none}
 @media(max-width:900px){.curtain{height:190vh}.curtain .cs{height:100svh}.curtain .cs>.in{padding-top:40px}}
 @media(max-width:920px){.mnav .mfoot .mb a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:0;font:500 12px/1 var(--mono);letter-spacing:.12em;overflow:visible}}
+.code-computer{background:none;border-radius:0}

@@ -2,7 +2,7 @@
 """FORM — inner pages generator (IT/EN in the same markup, toggled by html[lang])."""
 import pathlib
 OUT = pathlib.Path(__file__).parent
-V = "14"
+V = "15"
 
 def T(it, en):
     return f'<span class="it">{it}</span><span class="en">{en}</span>'
